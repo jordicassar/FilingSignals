@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data: too large for GitHub; re-download with scripts/download.py
+data/
+*.zip
+
+# OS clutter
+.DS_Store
+Thumbs.db
