@@ -16,17 +16,17 @@ Develop each phase on 2023q1 first. Once it works there, run it on all eight qua
 
 ## Phase 0: Setup
 
-- [ ] Move the SEC quarters into the repo, at `data/raw/sec/2023q1/` … `data/raw/sec/2024q4/`. Git ignores `data/`, so nothing is uploaded.
-- [ ] Write `scripts/download.py`. It downloads and unzips into `data/raw/`, writes a small manifest of each file's URL and download date (for reproducibility), and does nothing else. It covers:
-  - [ ] The 8 SEC quarterly zips (`2023q1.zip` … `2024q4.zip`), skipping any that already exist. The SEC requires a User-Agent header that names you.
-  - [ ] `company_tickers_exchange.json` → `data/raw/tickers/`
-  - [ ] Stooq daily US prices → `data/raw/stooq/`. Check that the dates run into 2025, so late-2024 filings get a full 60-day window.
-- [ ] Create the database: `createdb filing_signals`
-- [ ] Write `sql/00_setup.sql`. It creates:
-  - [ ] Schemas: `staging`, `clean`, `reporting`
-  - [ ] `clean.audit_log`, recording run time, script, stage, table, rows in, rows kept, rows rejected and rows filtered out
-  - [ ] `clean.rejects`, recording source table, row key, reason, stage and the raw row as `jsonb`
-- [ ] Add a "How to run" section to the README.
+- [x] Move the SEC quarters into the repo, at `data/raw/sec/2023q1/` … `data/raw/sec/2024q4/`. Git ignores `data/`, so nothing is uploaded.
+- [x] Write `scripts/download.py`. It downloads and unzips into `data/raw/`, writes a small manifest of each file's URL and download date (for reproducibility), and does nothing else. It covers:
+  - [x] The 8 SEC quarterly zips (`2023q1.zip` … `2024q4.zip`), skipping any that already exist. The SEC requires a User-Agent header that names you.
+  - [x] `company_tickers_exchange.json` → `data/raw/tickers/`
+  - [x] Stooq daily US prices → `data/raw/stooq/`. Check that the dates run into 2025, so late-2024 filings get a full 60-day window.
+- [x] Create the database: `createdb filing_signals`
+- [x] Write `sql/00_setup.sql`. It creates:
+  - [x] Schemas: `staging`, `clean`, `reporting`
+  - [x] `clean.audit_log`, recording run time, script, stage, table, rows in, rows kept, rows rejected and rows filtered out
+  - [x] `clean.rejects`, recording source table, row key, reason, stage and the raw row as `jsonb`
+- [x] Add a "How to run" section to the README.
 
 **Done when:** `psql -d filing_signals -f sql/00_setup.sql` runs cleanly, and you can run it a second time with no errors.
 
