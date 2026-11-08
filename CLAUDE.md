@@ -51,7 +51,7 @@ Special cases that come up in the data or the workflow, and the agreed handling.
 - **All-text staging:** every staging column is `TEXT` so a malformed value can never abort a load. Typing and checking happen in `03_structure.sql`, with failures sent to rejects.
 - **Dates** in `sub.filed`, `sub.period` and `num.ddate` are `yyyymmdd` text. Convert them with `to_date(x, 'YYYYMMDD')` in structure, not on load.
 - **Empty `num.value`** *(verify)*: some facts have no value. Treat them as missing, not zero, and count them in discovery.
-- **Free-text fields** (`tag.doc`, `pre.plabel`, `sub.name`) can contain quotes and backslashes *(verify)*. Choose `\copy` options that do not treat them as escape or quote characters, and check that loaded row counts match the line counts of the files.
+- **Quoting (verified Nov 8, 2026, all 8 quarters):** `num`, `pre` and `tag` use standard CSV quoting. A field containing a tab or `"` is wrapped in `"…"` with inner quotes doubled (`""`). `num.segments` can contain embedded tabs (0–31 lines per quarter), and `tag.doc` contains backslashes. Load with `FORMAT csv, DELIMITER E'\t', QUOTE '"'`: CSV format treats backslashes as literal text. Do not use a never-occurring quote character such as `\x01`: it splits fields on embedded tabs and leaves `""` in the loaded text, while row counts can still match. `sub` contains no quotes.
 - **Fact uniqueness:** a `num` row is identified by `adsh, tag, version, ddate, qtrs, uom, segments, coreg` *(verify)*. Never deduplicate on fewer columns before the consolidated filter is applied.
 
 ### Filings and facts
