@@ -32,3 +32,45 @@ Review notes from Nov 2, 2026. Apply these when building, and fold them into the
 - Forms outside 10-K/10-Q/10-K/A/10-Q/A (20-F, 40-F, 10-KT, …) are out of scope: filter and count them in the audit table rather than sending them to rejects.
 - SIC 6770 (blank-check companies / SPACs) distorts finance-division margins: exclude or report separately. Handle filers with no SIC.
 - Supabase: copy materialized tables, not views, and only published outputs (free tier is 500 MB). Keep them out of the API-exposed `public` schema or enable row-level security with a read-only policy.
+
+## Edge cases and how to handle them
+
+Special cases that come up in the data or the workflow, and the agreed handling. Items marked *(verify)* are expected from the SEC/Stooq documentation but not yet confirmed against the files; confirm them in `02_discover.sql` and update this list.
+
+### Source files
+
+- **Raw data location:** `data/raw/sec/<quarter>/` (2023q1–2024q4), `data/raw/tickers/`, `data/raw/stooq/`. Each SEC quarter folder holds `sub.txt`, `num.txt`, `pre.txt`, `tag.txt` and a `readme.htm` (documentation only; never loaded).
+- **Size:** about 4.5 GB in total; `num.txt` is about 450 MB per quarter. `data/` is gitignored and must never be committed (GitHub rejects files over 100 MB). Don't ask for raw files as chat attachments (the request limit is 32 MB). Read them from disk, sampling a few lines at a time.
+- **No Excel or other conversion step:** Excel stops at 1,048,576 rows and silently reformats `yyyymmdd` dates, long numbers and IDs. The `.txt` files are loaded as-is with `\copy`.
+- **SEC User-Agent:** the SEC refuses requests without a User-Agent that names the requester. `download.py` reads it from the `SEC_USER_AGENT` environment variable; never hard-code a name or email in the repo.
+- **Stooq is a manual download:** the bulk file sits behind a browser page (https://stooq.com/db/h/ → Daily → U.S. → ASCII). It is saved by hand as `data/raw/stooq/d_us_txt.zip`. `download.py` only unzips it, and prints instructions instead of failing if it is missing.
+- **Partial downloads:** a quarter counts as present only if all four `.txt` files exist. If a download stops partway, the half-written files must not pass that check: write to a temporary file and rename it when the download completes.
+
+### Loading
+
+- **All-text staging:** every staging column is `TEXT` so a malformed value can never abort a load. Typing and checking happen in `03_structure.sql`, with failures sent to rejects.
+- **Dates** in `sub.filed`, `sub.period` and `num.ddate` are `yyyymmdd` text. Convert them with `to_date(x, 'YYYYMMDD')` in structure, not on load.
+- **Empty `num.value`** *(verify)*: some facts have no value. Treat them as missing, not zero, and count them in discovery.
+- **Free-text fields** (`tag.doc`, `pre.plabel`, `sub.name`) can contain quotes and backslashes *(verify)*. Choose `\copy` options that do not treat them as escape or quote characters, and check that loaded row counts match the line counts of the files.
+- **Fact uniqueness:** a `num` row is identified by `adsh, tag, version, ddate, qtrs, uom, segments, coreg` *(verify)*. Never deduplicate on fewer columns before the consolidated filter is applied.
+
+### Filings and facts
+
+- **Same fact in several filings:** a later 10-Q repeats prior-period values, and amendments restate them. Keep two versions: the latest filing (for `company_financials`) and the original filing (for returns).
+- **Fiscal calendars:** use `sub.fy`, `sub.fp` and `num.ddate`, never the quarter folder the file came from. A filing in `2023q1` can report fiscal 2022.
+- **Units:** keep only the unit the dictionary expects for each metric (`USD`, or `USD/shares` for EPS). Count other currencies and units; don't convert them.
+- **Banks and insurers** have no gross profit or current assets by design. Report these as structurally missing, not as data-quality failures.
+
+### Companies, tickers and prices
+
+- **No ticker** (delisted, acquired, bankrupt): count these filers at each join and compare them with matched filers to size the survivorship bias. Never drop them silently.
+- **Several tickers per CIK** (share classes): pick one primary ticker by average trading volume.
+- **Ticker formats** *(verify)*: Stooq symbols carry a `.US` suffix and may write share classes differently from the SEC file (for example `BRK-B` vs `BRK.B`). Normalize both sides before joining, and report the match rate.
+- **Weekend or holiday filings:** the return window starts on the first trading day strictly after `sub.filed`.
+- **Tickers with too little history** to fill a 20- or 60-day window: the return is NULL and counted, never computed over a shorter window.
+- **SPY** is the market benchmark. Confirm in discovery that it covers the whole window.
+
+### Workflow
+
+- **Who writes the code:** the user writes `scripts/` and `sql/` themselves. Claude explains the requirements, gives small snippets when asked, and reviews. It does not write those files unprompted.
+- **Git:** one PR at a time for changes to the same files. Start each branch from an up-to-date `main`. After merging on GitHub, run `git switch main && git pull` locally.
