@@ -23,12 +23,12 @@ The project is built primarily in SQL on PostgreSQL, with every transformation w
 
 ## Datasets
 
-SEC filings identify companies by CIK, while price data uses ticker symbols, so the SEC ticker file is the bridge that links the other two.
+The project uses three datasets from two sources. SEC filings identify companies by CIK, while price data uses ticker symbols, so the SEC ticker file is the bridge that links the other two.
 
 | Dataset | Source | Contents | Size | How it is used |
 |---|---|---|---|---|
-| Financial Statement Data Sets | SEC | Numeric facts from every 10-K and 10-Q, in four linked tables: sub (filings), num (facts), pre (statement placement), tag (tag definitions) | 45–54 MB zipped per quarter; millions of fact rows per quarter | All financial metrics, plus filing dates and filing-quality signals. Eight quarters, 2023 Q1 to 2024 Q4 |
-| Company tickers and exchanges | SEC | One row per listed security: CIK, company name, ticker, exchange | Thousands of rows | Bridge from CIK to ticker symbol |
+| Financial Statement Data Sets | U.S. Securities and Exchange Commission | Numeric facts from every 10-K and 10-Q, in four linked tables: sub (filings), num (facts), pre (statement placement), tag (tag definitions) | 45–54 MB zipped per quarter; millions of fact rows per quarter | All financial metrics, plus filing dates and filing-quality signals. Eight quarters, 2023 Q1 to 2024 Q4 |
+| Company tickers and exchanges | U.S. Securities and Exchange Commission | One row per listed security: CIK, company name, ticker, exchange | Thousands of rows | Bridge from CIK to ticker symbol |
 | Daily stock prices | Stooq | Open, high, low, close, and volume per trading day for U.S. stocks and ETFs; close is adjusted for splits | Over 1 GB unzipped; tens of millions of rows | Stock returns after each filing, and a market benchmark (an S&P 500 ETF) for excess returns |
 
 ## Methodologies
@@ -37,7 +37,7 @@ SEC filings identify companies by CIK, while price data uses ticker symbols, so 
 
 Each dataset is profiled with SQL before any cleaning: row counts, null counts per column, distinct values for categorical fields (form type, fiscal period, unit), the most frequent tags, and the share of tags that are custom. For prices, discovery checks date coverage per ticker, gaps in trading days, and zero or negative prices. For the bridge, it measures how many SEC filers have a ticker and how many of those tickers exist in the price data.
 
-Discovery also includes researching the tagging standard. The SEC tag table documents every tag: its data type (for example, monetary or shares), whether it is an instant (a balance on a date) or a duration (a total over a period), its natural balance (credit or debit), its label, and its definition. Standard tags come from the US-GAAP taxonomy. Custom tags are ones a company defines for itself, flagged with custom = 1. Tag definitions are read before any tag is mapped to a metric.
+Discovery also includes researching the tagging standard. The SEC tag table documents every tag: its data type (for example, monetary or shares), whether it is an instant (a balance on a date) or a duration (a total over a period), its natural balance (credit or debit), its label, and its definition. Standard tags come from the US-GAAP taxonomy, the reporting standard all filers share. Custom tags are ones a company defines for itself, flagged with custom = 1. Tag definitions are read before any tag is mapped to a metric.
 
 ### Structuring
 
@@ -82,7 +82,7 @@ Period: I = instant, D = duration. The SEC facts are then pivoted from one row p
 The SEC financials are strengthened with data from the other two datasets:
 
 - **Stock returns:** each filing is linked to its company's prices through the CIK-to-ticker bridge, adding 20- and 60-day returns and excess returns over the market benchmark.
-- **Industry groups:** each company's 4-digit SIC code is rolled up into SIC divisions, so results can be reported for individual companies (CIK), industries (SIC code), and divisions.
+- **Industry groups:** each company's 4-digit SIC code is rolled up into SIC divisions (manufacturing, finance, services, and so on), so results can be reported for individual companies (CIK), industries (SIC code), and divisions.
 - **Derived metrics:** margins, year-over-year changes (LAG), and balance-sheet ratios.
 - **Filing-quality flags:** each filing gets flags for failed validation checks, later amendment, and its share of custom tags. These flags become analysis variables for research question 3.
 
@@ -135,19 +135,33 @@ Final tables are published as views in a separate reporting schema of the databa
 
 ## Obstacles
 
-**Time obstacles.** The scope is fixed at eight quarters, 15 metrics, and two return windows. Mapping tags to metrics is the biggest time risk, so mapping stops at the tags that cover most companies, and the rest are reported as unmapped. Work follows the methodology order, and extra years or metrics are added only after the core pipeline is finished and validated.
+### Time obstacles
 
-**Data leaking in machine learning.** The main risk is look-ahead bias. A quarter's results are not public until the filing date, often 40 to 90 days after the period ends, so returns are always measured from the filing date (sub.filed), never the period end. Amended values were not known when the original report came out, so the return analysis uses the originally filed values while company_financials uses the latest ones. If a predictive model is added, training and test data are split by time, not at random.
+The scope is fixed at eight quarters, 15 metrics, and two return windows. Mapping tags to metrics is the biggest time risk, so mapping stops at the tags that cover most companies, and the rest are reported as unmapped. Work follows the methodology order, and extra years or metrics are added only after the core pipeline is finished and validated.
 
-**Scaling of data queries.** The facts table and the price table each run to tens of millions of rows. Queries filter as early as possible, load one quarter at a time, and use indexes on the join keys (adsh, tag, and ticker plus date). Execution plans (EXPLAIN ANALYZE) are checked for the heaviest queries, and SELECT * is never run against raw tables.
+### Data leaking in machine learning
 
-**Data quality evaluations.** Data quality is measured, not assumed. The data_quality_report records completeness (share of companies with each metric), validity (share passing allowed-value rules), consistency (share passing formula checks), and match rate (share of filers linked to prices), by industry and quarter.
+The main risk is look-ahead bias. A quarter's results are not public until the filing date, often 40 to 90 days after the period ends, so returns are always measured from the filing date (sub.filed), never the period end. Amended values were not known when the original report came out, so the return analysis uses the originally filed values while company_financials uses the latest ones. If a predictive model is added, training and test data are split by time, not at random.
 
-**Reproducibility and documentation.** Numbered SQL scripts rebuild everything from the raw files when run in order. Download dates and file versions are recorded, every stage writes to the audit table, and the scripts, data dictionary, and a README live in a Git repository.
+### Scaling of data queries
 
-**Avoiding selection bias.** The SEC ticker file lists currently listed securities, so companies acquired, delisted, or bankrupt during 2023–2024 may have no ticker. Dropping them would leave only survivors and inflate average returns. The project reports how many filers drop out at each join and compares their financials with matched companies, so the size of this bias is visible. Results are also compared within industries, because banks and insurers lack some metrics by design.
+The facts table and the price table each run to tens of millions of rows. Queries filter as early as possible, load one quarter at a time, and use indexes on the join keys (adsh, tag, and ticker plus date). Execution plans (EXPLAIN ANALYZE) are checked for the heaviest queries, and SELECT * is never run against raw tables.
 
-**Data combining and integration challenges.** The datasets share no common key: CIK links to ticker, and ticker links to the Stooq symbol. One company can have several tickers (share classes such as GOOGL and GOOG), so one primary ticker per company is chosen by trading volume. Tickers also change and get reused over time. Filing dates do not line up with trading days, so a filing made on a weekend or holiday is matched to the next trading day.
+### Data quality evaluations
+
+Data quality is measured, not assumed. The data_quality_report records completeness (share of companies with each metric), validity (share passing allowed-value rules), consistency (share passing formula checks), and match rate (share of filers linked to prices), by industry and quarter.
+
+### Reproducibility and documentation
+
+Numbered SQL scripts rebuild everything from the raw files when run in order. Download dates and file versions are recorded, every stage writes to the audit table, and the scripts, data dictionary, and a README live in a Git repository.
+
+### Avoiding selection bias
+
+The SEC ticker file lists currently listed securities, so companies acquired, delisted, or bankrupt during 2023–2024 may have no ticker. Dropping them would leave only survivors and inflate average returns. The project reports how many filers drop out at each join and compares their financials with matched companies, so the size of this bias is visible. Results are also compared within industries, because banks and insurers lack some metrics by design.
+
+### Data combining and integration challenges
+
+The datasets share no common key: CIK links to ticker, and ticker links to the Stooq symbol. One company can have several tickers (share classes such as GOOGL and GOOG), so one primary ticker per company is chosen by trading volume. Tickers also change and get reused over time. Filing dates do not line up with trading days, so a filing made on a weekend or holiday is matched to the next trading day.
 
 ## Deliverables
 
