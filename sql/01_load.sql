@@ -4,6 +4,23 @@
 -- Run from the repo root: psql -d filing_signals -f sql/01_load.sql
 \set ON_ERROR_STOP on 
 
+DROP TABLE IF EXISTS staging.tickers;
+CREATE UNLOGGED TABLE staging.tickers (
+    raw JSONB
+);
+
+-- Tickers
+\set ticker_rows `LC_ALL=C grep -o '\],\[' data/raw/tickers/company_tickers_exchange.json | wc -l`
+
+BEGIN;
+\copy staging.tickers (raw) FROM 'data/raw/tickers/company_tickers_exchange.json' WITH (FORMAT csv, DELIMITER E'\x02', QUOTE E'\x01')
+
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
+SELECT '01_load.sql', 'load', 'staging.tickers', :ticker_rows + 1, jsonb_array_length(raw -> 'data')
+FROM staging.tickers;
+
+COMMIT;
+
 DROP TABLE IF EXISTS staging.num;
 CREATE UNLOGGED TABLE staging.num (
     adsh            TEXT,

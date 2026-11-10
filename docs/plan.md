@@ -32,13 +32,13 @@ Develop each phase on 2023q1 first. Once it works there, run it on all eight qua
 
 ## Phase 1: Load (`sql/01_load.sql`)
 
-- [ ] Create staging tables for `sub`, `num`, `pre` and `tag`. Store every column as `TEXT` and add a `source_quarter` column. Typing comes later, so a bad value can never stop a load.
-- [ ] Load each file with `\copy`. The files are tab-delimited with a header row.
-- [ ] Wrap each quarter's load in `BEGIN … COMMIT`, so a failure leaves nothing half-loaded.
-- [ ] Load the ticker JSON into a staging `jsonb` table.
-- [ ] Load the Stooq files into `staging.prices` (all text).
-- [ ] After each load, write the row count to `audit_log`. Check that it matches `wc -l` minus the header line.
-- [ ] Add indexes on `num(adsh)`, `num(tag, version)` and `sub(adsh)`.
+- [x] Create staging tables for `sub`, `num`, `pre` and `tag`. Store every column as `TEXT` and add a `source_quarter` column. Typing comes later, so a bad value can never stop a load.
+- [x] Load each file with `\copy`. The files are tab-delimited with a header row.
+- [x] Wrap each quarter's load in `BEGIN … COMMIT`, so a failure leaves nothing half-loaded.
+- [] Load the ticker JSON into a staging `jsonb` table.
+- [] Load the Stooq files into `staging.prices` (all text).
+- [x] After each load, write the row count to `audit_log`. Check that it matches `wc -l` minus the header line.
+- [] Add indexes on `num(adsh)`, `num(tag, version)` and `sub(adsh)`.
 
 **Done when:** all 8 quarters, the tickers and the prices are loaded, and the audit counts match the files.
 
