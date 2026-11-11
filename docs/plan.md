@@ -33,14 +33,21 @@ Develop each phase on 2023q1 first. Once it works there, run it on all eight qua
 ## Phase 1: Load (`sql/01_load.sql`)
 
 - [x] Create staging tables for `sub`, `num`, `pre` and `tag`. Store every column as `TEXT` and add a `source_quarter` column. Typing comes later, so a bad value can never stop a load.
-- [x] Load each file with `\copy`. The files are tab-delimited with a header row.
+- [x] Load each file with `\copy`. The files are tab-delimited with a header row, and use CSV quoting (`QUOTE '"'`) for fields that contain tabs or quotes.
 - [x] Wrap each quarter's load in `BEGIN … COMMIT`, so a failure leaves nothing half-loaded.
-- [] Load the ticker JSON into a staging `jsonb` table.
-- [] Load the Stooq files into `staging.prices` (all text).
+- [x] Load the ticker JSON into a staging `jsonb` table.
+- [x] Load the Stooq files into `staging.prices` (all text).
 - [x] After each load, write the row count to `audit_log`. Check that it matches `wc -l` minus the header line.
-- [] Add indexes on `num(adsh)`, `num(tag, version)` and `sub(adsh)`.
+- [x] Add indexes on `num(adsh)`, `num(tag, version)` and `sub(adsh)`.
 
 **Done when:** all 8 quarters, the tickers and the prices are loaded, and the audit counts match the files.
+
+**Result (Nov 11, 2026):** done. 63.4M rows loaded, and every `audit_log` row reconciles against its source files. Full run 3 min 15 s; details in [benchmarks.md](benchmarks.md). What turned out differently from the plan:
+
+- **Quoting:** the SEC files use CSV quoting, so `QUOTE '"'` is required. A never-occurring quote character split rows with embedded tabs, and left `""` in the text while row counts still matched.
+- **Row counts:** the SEC files use `wc -l` minus the header. The ticker file is a single line, so it's counted by its `],[` separators; the prices are counted as total lines minus one header per non-empty file.
+- **Stooq:** each of the 13,344 non-empty files has its own header, so `\copy … FROM PROGRAM` strips line 1 of each file with `awk` before loading. 23 files are empty.
+- **Collation:** identifier columns (`adsh`, `tag`, `version`, `cik`, `form`, `fp`, `uom`, `ticker`, `date`) are `COLLATE "C"`. With the database default, `en_US.UTF-8`, the two `num` indexes took about 85 s each; with `"C"`, 15 s and 25 s.
 
 ## Phase 2: Discover (`sql/02_discover.sql`)
 
@@ -58,6 +65,8 @@ Run the profiling queries and write what you find in `docs/discovery.md`. That f
 - [ ] For each of the 15 metrics, read the tag definitions (`tlabel`, `doc`, `iord`, `crdr`) for its candidate tags
 - [ ] Coverage of each candidate tag: how many filers use it
 - [ ] Prices: date range per ticker, gaps, zero or negative closes, and whether SPY is present
+  - [ ] Duplicate `(ticker, date)` rows: 13,344 non-empty files hold only 13,343 distinct tickers, so one ticker appears in two files
+  - [ ] Rows outside the analysis window: history starts in 1962, while the project needs about 2022–2025
 - [ ] Bridge: how many filers have a ticker, and how many of those tickers appear in the prices
 - [ ] SIC: filers with no SIC, and the count of SIC 6770 (SPACs)
 
@@ -70,6 +79,7 @@ Run the profiling queries and write what you find in `docs/discovery.md`. That f
   - [ ] Dates are converted to `DATE`.
   - [ ] The Stooq `.US` suffix is stripped.
   - [ ] The `adsh` regex CHECK, NOT NULLs and a foreign key from `num` to `sub` are in place.
+  - [ ] Identifier columns use `COLLATE "C"`, as in staging, so joins and indexes stay fast. Free-text columns such as company names keep the default.
 - [ ] Insert from staging to clean. Rows that fail a type or constraint check go to `rejects` with a reason. Forms outside scope are filtered out and only counted in `audit_log`, not rejected.
 - [ ] Create `clean.metric_dictionary`: the 15 metrics, each with its period type, expected sign and expected unit.
 - [ ] Create `clean.tag_map`, a many-tags-to-one-metric lookup with a priority order. It has foreign keys to the tag table and the dictionary. Use your Phase 2 coverage results to choose the tags.
