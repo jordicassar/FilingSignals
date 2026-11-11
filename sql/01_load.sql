@@ -23,12 +23,12 @@ COMMIT;
 
 DROP TABLE IF EXISTS staging.num;
 CREATE UNLOGGED TABLE staging.num (
-    adsh            TEXT,
-    tag             TEXT,
-    version         TEXT,
+    adsh            TEXT    COLLATE "C",
+    tag             TEXT    COLLATE "C",
+    version         TEXT    COLLATE "C",
     ddate           TEXT,
     qtrs            TEXT,
-    uom             TEXT,
+    uom             TEXT    COLLATE "C",
     segments        TEXT,
     coreg           TEXT,
     value           TEXT,
@@ -38,14 +38,14 @@ CREATE UNLOGGED TABLE staging.num (
 
 DROP TABLE IF EXISTS staging.pre;
 CREATE UNLOGGED TABLE staging.pre (
-    adsh            TEXT,
+    adsh            TEXT    COLLATE "C",
     report          TEXT,
     line            TEXT,
     stmt            TEXT,
     inpth           TEXT,
     rfile           TEXT,
-    tag             TEXT,
-    version         TEXT,
+    tag             TEXT    COLLATE "C",
+    version         TEXT    COLLATE "C",
     plabel          TEXT,
     negating        TEXT,
     source_quarter  TEXT
@@ -53,8 +53,8 @@ CREATE UNLOGGED TABLE staging.pre (
 
 DROP TABLE IF EXISTS staging.tag;
 CREATE UNLOGGED TABLE staging.tag (
-    tag             TEXT,
-    version         TEXT,
+    tag             TEXT    COLLATE "C",
+    version         TEXT    COLLATE "C",
     custom          TEXT,
     abstract        TEXT,
     datatype        TEXT,
@@ -67,8 +67,8 @@ CREATE UNLOGGED TABLE staging.tag (
 
 DROP TABLE IF EXISTS staging.sub;
 CREATE UNLOGGED TABLE staging.sub (
-    adsh            TEXT,
-    cik             TEXT,
+    adsh            TEXT    COLLATE "C",
+    cik             TEXT    COLLATE "C",
     name            TEXT,
     sic             TEXT,
     countryba       TEXT,
@@ -92,10 +92,10 @@ CREATE UNLOGGED TABLE staging.sub (
     afs             TEXT,
     wksi            TEXT,
     fye             TEXT,
-    form            TEXT,
+    form            TEXT    COLLATE "C",
     period          TEXT,
     fy              TEXT,
-    fp              TEXT,
+    fp              TEXT    COLLATE "C",
     filed           TEXT,
     accepted        TEXT,
     prevrpt         TEXT,
@@ -514,3 +514,38 @@ ALTER TABLE staging.sub ALTER COLUMN source_quarter DROP DEFAULT;
 ALTER TABLE staging.pre ALTER COLUMN source_quarter DROP DEFAULT;
 ALTER TABLE staging.tag ALTER COLUMN source_quarter DROP DEFAULT;
 ALTER TABLE staging.num ALTER COLUMN source_quarter DROP DEFAULT;
+
+DROP TABLE IF EXISTS staging.prices;
+CREATE UNLOGGED TABLE staging.prices (
+    ticker      TEXT    COLLATE "C",
+    per         TEXT,
+    date        TEXT    COLLATE "C",
+    time        TEXT,
+    open        TEXT,
+    high        TEXT,
+    low         TEXT,
+    close       TEXT,
+    vol         TEXT,
+    openint     TEXT
+);
+
+-- Prices
+\set price_lines `find data/raw/stooq/d_us_txt -type f -name '*.txt' -exec cat {} + | wc -l`
+\set price_files `find data/raw/stooq/d_us_txt -type f -name '*.txt' -size +0 | wc -l`
+
+BEGIN;
+\copy staging.prices FROM PROGRAM 'find data/raw/stooq/d_us_txt -type f -name "*.txt" -exec awk "FNR>1" {} +' WITH (FORMAT csv)
+
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
+SELECT '01_load.sql', 'load', 'staging.prices', :price_lines - :price_files, count(*)
+FROM staging.prices;
+
+COMMIT;
+
+\timing on
+CREATE INDEX ON staging.num (adsh);
+CREATE INDEX ON staging.num (tag, version);
+CREATE INDEX ON staging.sub (adsh);
+
+ANALYZE staging.sub, staging.num, staging.pre, staging.tag, staging.tickers, staging.prices;
+
