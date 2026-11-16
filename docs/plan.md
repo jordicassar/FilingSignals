@@ -110,7 +110,7 @@ Each phase is built on its own branch:
   - [x] `filed`, `period` and `ddate` use the `yyyymmdd` format
   - [x] `prevrpt` values
   - [x] `segments` and `coreg` are present
-- [ ] Tags: most frequent tags, and the custom-tag share (`tag.custom = 1`), by distinct tags and by facts
+- [x] Tags: most frequent tags, and the custom-tag share (`tag.custom = 1`), by distinct tags and by facts
 - [ ] Tag definitions: for each of the 15 metrics, the `tlabel`, `doc`, `iord`, `crdr` and `datatype` of its candidate tags
 - [ ] Tag coverage: how many in-scope filers use each candidate tag
 - [ ] Prices:
