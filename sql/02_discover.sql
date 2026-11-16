@@ -115,3 +115,31 @@ ORDER BY count(*) DESC LIMIT 20;
 
 SELECT count(DISTINCT uom) AS distinct_units
 FROM staging.num;
+
+--  Confirm corrections
+SELECT count(*) FILTER (WHERE cik ~ '^0') AS leading_zeros,  
+    min(length(cik))                      AS min_length,
+    max(length(cik))                      AS max_length
+FROM staging.sub;
+
+SELECT jsonb_typeof(e -> 0) AS cik_type, count(*) AS securities
+FROM staging.tickers
+    CROSS JOIN LATERAL jsonb_array_elements(raw -> 'data') AS e
+GROUP BY jsonb_typeof(e -> 0);
+
+SELECT count(*) FILTER (WHERE filed !~ '^\d{8}$') AS filed_bad, count(*) FILTER (WHERE period !~ '^\d{8}$') AS period_bad
+FROM staging.sub;
+
+SELECT count(*) FILTER (WHERE ddate !~ '^\d{8}$') AS ddate_bad
+FROM staging.num;
+
+SELECT prevrpt, count(*) AS filings
+FROM staging.sub
+GROUP BY prevrpt
+ORDER BY count(*) DESC;
+
+SELECT prevrpt, count(*) AS filings
+FROM staging.sub
+WHERE form IN ('10-K', '10-Q', '10-K/A', '10-Q/A')
+GROUP BY prevrpt
+ORDER BY count(*) DESC;
