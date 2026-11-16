@@ -8,6 +8,7 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 2. [0. Source file formats](#0-source-file-formats)
 3. [1. Row counts and missing values](#1-row-counts-and-missing-values)
 4. [2. Distinct values](#2-distinct-values)
+5. [3. Corrections to the proposal](#3-corrections-to-the-proposal)
 
 ## Summary
 
@@ -17,6 +18,8 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 - 1,243,800 facts (4.4%) have no value. They are treated as missing, never zero.
 - Diluted EPS is stored in `USD`, not `USD/shares`, so the metric dictionary expects `USD` for every monetary metric.
 - 10-Qs report Q1–Q3 only; there is no Q4 filing, so Q4 must be derived from the annual report.
+- CIK is a plain number (4–7 digits, no leading zeros) in both the filings and the ticker file.
+- 954 in-scope filings (1.9%) were later amended, falling from 3.4% of 2023q1 filings to 0.25% of 2024q4 filings, so the amendment flag must be compared within filing quarters.
 
 ---
 
@@ -177,3 +180,58 @@ There is no `Q4`: companies file 10-Qs for the first three quarters only, and th
 - Keep the four in-scope forms (49,084 filings); count every other form in `audit_log` as filtered, including 10-KT and 10-QT.
 - In `v_facts`, use `qtrs = 0` for instant metrics, `qtrs = 1` for quarterly duration metrics and `qtrs = 4` for annual ones, and keep `qtrs = 3` only to derive Q4. Filter `qtrs = 2` and everything above 4.
 - The metric dictionary expects `USD` for every monetary metric, including diluted EPS. Facts in other currencies are counted, not converted.
+
+---
+
+## 3. Corrections to the proposal
+
+**Question:** do the assumptions corrected after review hold in the data: CIK format, date formats and the amendment flag?
+
+### CIK format
+
+| Source | Check | Result |
+|---|---|---|
+| `sub.cik` | Values starting with `0` | 0 |
+| `sub.cik` | Length range | 4 to 7 digits |
+| Ticker file | JSON type of the CIK | `number` for all 10,419 securities |
+
+CIKs are stored as plain numbers without zero-padding on both sides, although the SEC's official format is 10 digits.
+
+### Date formats
+
+| Column | Values that aren't 8 digits |
+|---|---|
+| `sub.filed` | 0 |
+| `sub.period` | 0 (plus the 6 missing values from section 1) |
+| `num.ddate` | 0 |
+
+Matching 8 digits doesn't prove a date is valid (for example `20230231`); the conversion to `DATE` in Phase 3 is the final check.
+
+### Amendment flag (`sub.prevrpt`)
+
+`prevrpt = 1` marks a filing that was **later amended**. It is set on the original filing, not on the amendment.
+
+| | `prevrpt = 0` | `prevrpt = 1` |
+|---|---|---|
+| All filings | 53,127 | 2,508 |
+| In-scope filings | 48,130 | 954 (1.9%) |
+
+Of the 954 in-scope filings later amended, 841 are originals (424 10-Ks, 417 10-Qs) and 113 are amendments that were amended again (77 10-K/As, 36 10-Q/As).
+
+The share later amended falls steadily with filing date, because later filings had less time to be amended before the data was captured:
+
+| Quarter | In-scope filings | Later amended | Share |
+|---|---|---|---|
+| 2023q1 | 5,902 | 201 | 3.41% |
+| 2023q2 | 6,928 | 196 | 2.83% |
+| 2023q3 | 6,297 | 134 | 2.13% |
+| 2023q4 | 6,280 | 105 | 1.67% |
+| 2024q1 | 5,162 | 114 | 2.21% |
+| 2024q2 | 6,635 | 141 | 2.13% |
+| 2024q3 | 5,974 | 48 | 0.80% |
+| 2024q4 | 5,906 | 15 | 0.25% |
+
+**Decisions:**
+- Store CIK as `BIGINT` with a range check, not as 10-digit text. A 10-digit format check would reject every row. The CIK-to-ticker bridge joins on the numeric value.
+- Convert `filed`, `period` and `ddate` with `to_date(x, 'YYYYMMDD')` in Phase 3; any value that fails goes to `rejects`.
+- The RQ3 amendment flag is `prevrpt = 1`, not the `/A` form types. Because the flag depends on how much time a filing had to be amended, RQ3 compares amended and non-amended filings within the same filing quarter, or limits the comparison to quarters with enough follow-up time.

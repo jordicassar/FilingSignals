@@ -102,24 +102,26 @@ Each phase is built on its own branch:
 
 **Script:** `sql/02_discover.sql` · **Findings:** [discovery.md](discovery.md)
 
-- [ ] Row counts and null counts per column for each staging table
-- [ ] Distinct values and counts for `form`, `fp`, `uom` and `qtrs`
-- [ ] Confirm the corrections to the proposal:
-  - [ ] CIK has no leading zeros
-  - [ ] `filed` and `ddate` use the `yyyymmdd` format
-  - [ ] `segments` and `coreg` are present
-  - [ ] `prevrpt` values
-  - [ ] Forms outside scope (20-F, 40-F, 10-KT, …) and how many there are
-- [ ] Most frequent tags, and the custom-tag share (`tag.custom = 1`)
-- [ ] For each of the 15 metrics, the tag definitions (`tlabel`, `doc`, `iord`, `crdr`) of its candidate tags
-- [ ] Coverage of each candidate tag: how many filers use it
-- [ ] Prices: date range per ticker, gaps, zero or negative closes, and whether SPY is present
+- [x] Source file formats: quoting, line endings, headers and empty files, recorded while building the load
+- [x] Row counts and missing values for every column of `sub`, `num`, `pre` and `tag`
+- [x] Distinct values of `form`, `fp`, `qtrs` and `uom`, including the forms outside scope and how many there are
+- [x] Confirm the corrections to the proposal:
+  - [x] CIK has no leading zeros, in `sub` and in the ticker file
+  - [x] `filed`, `period` and `ddate` use the `yyyymmdd` format
+  - [x] `prevrpt` values
+  - [x] `segments` and `coreg` are present
+- [ ] Tags: most frequent tags, and the custom-tag share (`tag.custom = 1`), by distinct tags and by facts
+- [ ] Tag definitions: for each of the 15 metrics, the `tlabel`, `doc`, `iord`, `crdr` and `datatype` of its candidate tags
+- [ ] Tag coverage: how many in-scope filers use each candidate tag
+- [ ] Prices:
+  - [ ] Missing values per column
+  - [ ] Date range per ticker, gaps, zero or negative closes, and SPY coverage
   - [ ] Duplicate `(ticker, date)` rows: 13,344 non-empty files hold only 13,343 distinct tickers, so one ticker appears in two files
   - [ ] Rows outside the analysis window: history starts in 1962, while the project needs about 2022–2025
-- [ ] Bridge: how many filers have a ticker, and how many of those tickers appear in the prices
-- [ ] SIC: filers with no SIC, and the count of SIC 6770 (SPACs)
+- [ ] Bridge: how many in-scope filers have a ticker, how many of those tickers appear in the prices, and how share classes are written on each side
+- [ ] SIC codes: companies with no SIC, and the count of SIC 6770 (SPACs)
 
-**Done when:** [discovery.md](discovery.md) answers each item above with numbers.
+**Done when:** [discovery.md](discovery.md) answers each item above with numbers and ends each finding with its decisions.
 
 ## Phase 3: Structure
 
@@ -132,15 +134,16 @@ Each phase is built on its own branch:
   - [ ] The `adsh` regex CHECK, NOT NULLs and a foreign key from `num` to `sub` are in place.
   - [ ] Identifier columns use `COLLATE "C"`, as in staging, so joins and indexes stay fast. Free-text columns such as company names keep the default.
 - [ ] Insert from staging to clean. Rows that fail a type or constraint check go to `rejects` with a reason. Forms outside scope are filtered out and only counted in `audit_log`, not rejected.
-- [ ] Create `clean.metric_dictionary`: the 15 metrics, each with its period type, expected sign and expected unit.
+- [ ] Create `clean.metric_dictionary`: the 15 metrics, each with its period type, expected sign and expected unit. The expected unit is `USD` for every monetary metric, including diluted EPS, which the SEC stores as `USD` rather than `USD/shares`.
 - [ ] Create `clean.tag_map`, a many-tags-to-one-metric lookup with a priority order, with foreign keys to the tag table and the dictionary. The Phase 2 coverage results decide which tags go in.
 - [ ] Create `clean.sic_division`, holding the 10 ranges from the proposal.
 - [ ] Create a `v_facts` view that:
   - [ ] keeps consolidated totals only (`segments IS NULL AND coreg IS NULL`)
   - [ ] keeps mapped tags only
   - [ ] matches each metric's expected unit
-  - [ ] uses `qtrs = 0` for instant metrics, and `qtrs = 1` for duration metrics in 10-Qs
-- [ ] Derive Q4 duration values as FY (`qtrs = 4`) minus 9 months (`qtrs = 3`).
+  - [ ] uses `qtrs = 0` for instant metrics, `qtrs = 1` for quarterly duration metrics and `qtrs = 4` for annual ones
+  - [ ] filters `qtrs = 2` and every value above 4, counting them in `audit_log`
+- [ ] Derive Q4 duration values as FY (`qtrs = 4`) minus 9 months (`qtrs = 3`). The 10-Qs cover Q1–Q3 only, so this is the only source of Q4 figures.
 
 **Done when:** every staging row is accounted for as kept, rejected or filtered, and the `audit_log` totals reconcile.
 
