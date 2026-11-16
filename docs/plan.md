@@ -37,8 +37,6 @@ The step-by-step order for building the project described in [proposal.md](propo
 
 ## Corrections to the proposal
 
-Review notes from Nov 2, 2026, applied throughout this plan.
-
 - **CIK format:** CIK is stored as an integer without leading zeros in both `sub.txt` and the ticker file. Store it as `BIGINT` with a range check, or pad it to 10 digits before a format check.
 - **Consolidated totals:** filter `num` to `segments IS NULL AND coreg IS NULL` to get company-wide figures.
 - **Q4 values:** 10-Ks report the full year (`qtrs = 4`), not Q4. Derive Q4 as the full year minus the first nine months (`qtrs = 3`), or compare the same quarter year over year.
