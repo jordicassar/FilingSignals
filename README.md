@@ -19,7 +19,6 @@ A PostgreSQL pipeline that cleans raw SEC XBRL filings, standardizes 15 core fin
 | Scope | SEC filings 2023 Q1 – 2024 Q4, 15 financial metrics, 20- and 60-trading-day returns |
 | Scale | 63.4M source rows loaded and reconciled against the raw files |
 | Stack | PostgreSQL 17 for every transformation; Python only to download source files |
-| Status | Load complete; discovery in progress ([build plan](docs/plan.md#summary)) |
 
 ---
 
@@ -128,6 +127,6 @@ The full load takes about 3–4 minutes. To rebuild everything from scratch, run
 | Document | Contents |
 |---|---|
 | [Proposal](docs/proposal.md) | Objective, datasets, methodology and deliverables, as submitted |
-| [Build plan](docs/plan.md) | Phase-by-phase checklist, status and corrections to the proposal |
+| [Build plan](docs/plan.md) | Phase-by-phase checklist and corrections to the proposal |
 | [Discovery](docs/discovery.md) | What profiling the raw data revealed, and the decisions it led to |
 | [Benchmarks](docs/benchmarks.md) | Load and query timings, and what made them faster |
