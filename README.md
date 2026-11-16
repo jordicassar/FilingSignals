@@ -1,8 +1,72 @@
 # filing-signals
 
-PostgreSQL pipeline that cleans raw SEC XBRL filings, standardizes 15 core financial metrics across thousands of public companies, links them to daily stock prices, and tests whether reported results and filing quality (failed checks, amendments, custom tags) predict post-filing stock returns. 2023–2024.
+A PostgreSQL pipeline that cleans raw SEC XBRL filings, standardizes 15 core financial metrics across thousands of public companies, links them to daily stock prices, and tests whether reported results and filing quality (failed checks, amendments, custom tags) predict post-filing stock returns. Covers 2023–2024.
 
-See [docs/proposal.md](docs/proposal.md) for the full project scope and [docs/plan.md](docs/plan.md) for the build order.
+## Contents
+
+1. [Summary](#summary)
+2. [Research questions](#research-questions)
+3. [Data sources](#data-sources)
+4. [Pipeline](#pipeline)
+5. [Repository layout](#repository-layout)
+6. [How to run](#how-to-run)
+7. [Documentation](#documentation)
+
+## Summary
+
+| Item | Detail |
+|---|---|
+| Scope | SEC filings 2023 Q1 – 2024 Q4, 15 financial metrics, 20- and 60-trading-day returns |
+| Scale | 63.4M source rows loaded and reconciled against the raw files |
+| Stack | PostgreSQL 17 for every transformation; Python only to download source files |
+| Status | Load complete; discovery in progress ([build plan](docs/plan.md#summary)) |
+
+---
+
+## Research questions
+
+1. How do profit margins differ across industries, and how did they change from 2023 to 2024?
+2. Do companies whose margins improve outperform other companies in the 60 trading days after their filing?
+3. Do companies whose filings fail validation checks, are later amended, or rely heavily on custom tags show different stock returns after filing?
+4. Which industries rely most on custom tags instead of the US-GAAP standard, and what are those tags used for?
+
+## Data sources
+
+| Dataset | Source | Used for |
+|---|---|---|
+| [Financial Statement Data Sets](https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets) | SEC | Financial metrics, filing dates and filing-quality signals |
+| [Company tickers and exchanges](https://www.sec.gov/files/company_tickers_exchange.json) | SEC | Bridge from company ID (CIK) to ticker |
+| [Daily U.S. prices](https://stooq.com/db/h/) | Stooq | Post-filing returns, and SPY as the market benchmark |
+
+Raw data is downloaded locally and never committed to the repository.
+
+## Pipeline
+
+Numbered SQL scripts, run in order, one per stage. Every transformation is a table expression (derived table, CTE, view or table-returning function), and every stage logs its row counts to an audit table.
+
+| # | Script | Stage |
+|---|---|---|
+| 0 | `sql/00_setup.sql` | Schemas, audit log and rejects table |
+| 1 | `sql/01_load.sql` | Load raw files into all-text staging tables |
+| 2 | `sql/02_discover.sql` | Profile the raw data before cleaning |
+| 3 | `sql/03_structure.sql` | Typed tables, metric dictionary and tag map |
+| 4 | `sql/04_clean.sql` | Deduplicate, pivot and flag outliers |
+| 5 | `sql/05_improve.sql` | Ticker bridge, returns, derived metrics and quality flags |
+| 6 | `sql/06_validate.sql` | Validation rules and reconciliation |
+| 7 | `sql/07_publish.sql` | Published views in the `reporting` schema |
+| 8 | `sql/08_analyze.sql` | Queries answering the research questions |
+
+Rows that fail a check go to a rejects table with a reason; nothing is silently dropped.
+
+## Repository layout
+
+```
+filing-signals/
+├── docs/       proposal, build plan, discovery findings, benchmarks
+├── scripts/    download.py: downloads and unzips the source data
+├── sql/        numbered pipeline scripts
+└── data/       raw source files (local only, git-ignored)
+```
 
 ## How to run
 
@@ -14,7 +78,7 @@ See [docs/proposal.md](docs/proposal.md) for the full project scope and [docs/pl
 
 ### 1. Connect to PostgreSQL
 
-The scripts never hard-code connection details. `psql` and `createdb` read the standard `PGHOST`, `PGPORT` and `PGUSER` environment variables, and use the PostgreSQL defaults (local socket, port 5432, your OS user) when those are unset. If your server runs on a different port, set it before running anything:
+The scripts never hard-code connection details. `psql` and `createdb` read the standard `PGHOST`, `PGPORT` and `PGUSER` environment variables, and use the PostgreSQL defaults (local socket, port 5432, your OS user) when those are unset. If your server runs on a different port, set it first:
 
 ```bash
 export PGPORT=5434
@@ -22,14 +86,14 @@ export PGPORT=5434
 
 ### 2. Download the source data
 
-The SEC rejects requests without a User-Agent that names the requester. Set it to your own name and email; it is read from the environment and never stored in the repo:
+The SEC rejects requests without a User-Agent that names the requester. Set it to your own name and email; it is read from the environment and never stored in the repository:
 
 ```bash
 export SEC_USER_AGENT="Your Name you@example.com"
 python3 scripts/download.py
 ```
 
-The script downloads and unzips into `data/raw/` (which git ignores):
+The script downloads and unzips into `data/raw/`:
 
 | Source | Location |
 |---|---|
@@ -50,11 +114,20 @@ psql -d filing_signals -f sql/00_setup.sql
 
 `00_setup.sql` creates the `staging`, `clean` and `reporting` schemas and the `clean.audit_log` and `clean.rejects` tables. It is safe to run more than once.
 
-The remaining scripts in `sql/` run in numbered order, one per stage (load, discover, structure, clean, improve, validate, publish, analyze):
+Then run the remaining scripts in numbered order:
 
 ```bash
 psql -d filing_signals -f sql/01_load.sql
-# … through 08_analyze.sql
+# … through sql/08_analyze.sql
 ```
 
-To rebuild everything from scratch, `dropdb filing_signals` and repeat this step.
+The full load takes about 3–4 minutes. To rebuild everything from scratch, run `dropdb filing_signals` and repeat this step.
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [Proposal](docs/proposal.md) | Objective, datasets, methodology and deliverables, as submitted |
+| [Build plan](docs/plan.md) | Phase-by-phase checklist, status and corrections to the proposal |
+| [Discovery](docs/discovery.md) | What profiling the raw data revealed, and the decisions it led to |
+| [Benchmarks](docs/benchmarks.md) | Load and query timings, and what made them faster |

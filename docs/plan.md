@@ -1,43 +1,94 @@
 # Build Plan
 
-A step-by-step order for building the project described in [proposal.md](proposal.md), with the corrections from [CLAUDE.md](../CLAUDE.md) applied. Work through the phases in order. Each phase ends with a "Done when" check. Don't start the next phase until that check passes.
+The step-by-step order for building the project described in [proposal.md](proposal.md), with the review corrections below applied. Phases run in order, and each ends with a **Done when** check that must pass before the next phase starts. Each phase is developed on 2023q1 first, then run on all eight quarters.
 
-Develop each phase on 2023q1 first. Once it works there, run it on all eight quarters.
+## Contents
 
-## Git routine (every phase)
+1. [Summary](#summary)
+2. [Corrections to the proposal](#corrections-to-the-proposal)
+3. [Workflow](#workflow)
+4. [Phase 0: Setup](#phase-0-setup)
+5. [Phase 1: Load](#phase-1-load)
+6. [Phase 2: Discover](#phase-2-discover)
+7. [Phase 3: Structure](#phase-3-structure)
+8. [Phase 4: Clean](#phase-4-clean)
+9. [Phase 5: Improve](#phase-5-improve)
+10. [Phase 6: Validate](#phase-6-validate)
+11. [Phase 7: Publish](#phase-7-publish)
+12. [Phase 8: Analyze](#phase-8-analyze)
+13. [Phase 9: Finish](#phase-9-finish)
+
+## Summary
+
+| Phase | Script | Status |
+|---|---|---|
+| 0. Setup | `scripts/download.py`, `sql/00_setup.sql` | Done |
+| 1. Load | `sql/01_load.sql` | Done (Nov 11, 2026) |
+| 2. Discover | `sql/02_discover.sql` | In progress |
+| 3. Structure | `sql/03_structure.sql` | Not started |
+| 4. Clean | `sql/04_clean.sql` | Not started |
+| 5. Improve | `sql/05_improve.sql` | Not started |
+| 6. Validate | `sql/06_validate.sql` | Not started |
+| 7. Publish | `sql/07_publish.sql` | Not started |
+| 8. Analyze | `sql/08_analyze.sql` | Not started |
+| 9. Finish | none | Not started |
+
+---
+
+## Corrections to the proposal
+
+Review notes from Nov 2, 2026, applied throughout this plan.
+
+- **CIK format:** CIK is stored as an integer without leading zeros in both `sub.txt` and the ticker file. Store it as `BIGINT` with a range check, or pad it to 10 digits before a format check.
+- **Consolidated totals:** filter `num` to `segments IS NULL AND coreg IS NULL` to get company-wide figures.
+- **Q4 values:** 10-Ks report the full year (`qtrs = 4`), not Q4. Derive Q4 as the full year minus the first nine months (`qtrs = 3`), or compare the same quarter year over year.
+- **Price coverage:** price data must extend into 2025, so late-2024 filings get a full 60-trading-day window.
+- **Amendments:** use `sub.prevrpt` for the amendment flag, and account for later filings having less time to be amended.
+- **Cross-table rules:** CHECK constraints can't reference other tables. The dictionary-driven sign rule and the no-look-ahead rule are validation queries or triggers that route failures to rejects.
+- **Out-of-scope forms:** forms other than 10-K, 10-Q, 10-K/A and 10-Q/A (20-F, 40-F, 10-KT, …) are filtered and counted in the audit table, not sent to rejects.
+- **SPACs:** SIC 6770 (blank-check companies) distorts finance-division margins, so it's excluded or reported separately. Filers with no SIC get their own group.
+- **Hosted copy:** Supabase receives materialized tables (not views), and only the published outputs, within the 500 MB free tier. They sit outside the API-exposed `public` schema, or behind row-level security with a read-only policy.
+
+## Workflow
+
+Each phase is built on its own branch:
 
 1. `git switch main && git pull`
-2. `git switch -c <phase-name>` (for example `load-stage`)
+2. `git switch -c <phase-name>`, for example `load-stage`
 3. Build the phase, then commit.
-4. Push and open a PR. Merge it on GitHub.
-5. Return to step 1. Start the next branch only after the last PR is merged.
+4. Push, open a PR and merge it on GitHub.
+5. Return to step 1. The next branch starts only after the last PR is merged.
 
 ---
 
 ## Phase 0: Setup
 
-- [x] Move the SEC quarters into the repo, at `data/raw/sec/2023q1/` … `data/raw/sec/2024q4/`. Git ignores `data/`, so nothing is uploaded.
-- [x] Write `scripts/download.py`. It downloads and unzips into `data/raw/`, writes a small manifest of each file's URL and download date (for reproducibility), and does nothing else. It covers:
-  - [x] The 8 SEC quarterly zips (`2023q1.zip` … `2024q4.zip`), skipping any that already exist. The SEC requires a User-Agent header that names you.
+**Scripts:** `scripts/download.py`, `sql/00_setup.sql`
+
+- [x] Place the SEC quarters at `data/raw/sec/2023q1/` … `data/raw/sec/2024q4/`. Git ignores `data/`, so nothing is uploaded.
+- [x] Write `scripts/download.py`. It downloads and unzips into `data/raw/`, writes a manifest of each file's URL and download date for reproducibility, and does nothing else. It covers:
+  - [x] The 8 SEC quarterly zips (`2023q1.zip` … `2024q4.zip`), skipping any that already exist. The SEC requires a User-Agent header naming the requester.
   - [x] `company_tickers_exchange.json` → `data/raw/tickers/`
-  - [x] Stooq daily US prices → `data/raw/stooq/`. Check that the dates run into 2025, so late-2024 filings get a full 60-day window.
+  - [x] Stooq daily U.S. prices → `data/raw/stooq/`, with dates running into 2025.
 - [x] Create the database: `createdb filing_signals`
 - [x] Write `sql/00_setup.sql`. It creates:
   - [x] Schemas: `staging`, `clean`, `reporting`
-  - [x] `clean.audit_log`, recording run time, script, stage, table, rows in, rows kept, rows rejected and rows filtered out
-  - [x] `clean.rejects`, recording source table, row key, reason, stage and the raw row as `jsonb`
+  - [x] `clean.audit_log`: run time, script, stage, table, rows in, kept, rejected and filtered
+  - [x] `clean.rejects`: source table, row key, reason, stage and the raw row as `jsonb`
 - [x] Add a "How to run" section to the README.
 
-**Done when:** `psql -d filing_signals -f sql/00_setup.sql` runs cleanly, and you can run it a second time with no errors.
+**Done when:** `psql -d filing_signals -f sql/00_setup.sql` runs cleanly, and runs a second time with no errors.
 
-## Phase 1: Load (`sql/01_load.sql`)
+## Phase 1: Load
 
-- [x] Create staging tables for `sub`, `num`, `pre` and `tag`. Store every column as `TEXT` and add a `source_quarter` column. Typing comes later, so a bad value can never stop a load.
+**Script:** `sql/01_load.sql`
+
+- [x] Create staging tables for `sub`, `num`, `pre` and `tag`. Every column is `TEXT`, plus a `source_quarter` column, so a bad value can never stop a load.
 - [x] Load each file with `\copy`. The files are tab-delimited with a header row, and use CSV quoting (`QUOTE '"'`) for fields that contain tabs or quotes.
 - [x] Wrap each quarter's load in `BEGIN … COMMIT`, so a failure leaves nothing half-loaded.
 - [x] Load the ticker JSON into a staging `jsonb` table.
 - [x] Load the Stooq files into `staging.prices` (all text).
-- [x] After each load, write the row count to `audit_log`. Check that it matches `wc -l` minus the header line.
+- [x] After each load, write the row count to `audit_log` and check it against the source file.
 - [x] Add indexes on `num(adsh)`, `num(tag, version)` and `sub(adsh)`.
 
 **Done when:** all 8 quarters, the tickers and the prices are loaded, and the audit counts match the files.
@@ -45,24 +96,24 @@ Develop each phase on 2023q1 first. Once it works there, run it on all eight qua
 **Result (Nov 11, 2026):** done. 63.4M rows loaded, and every `audit_log` row reconciles against its source files. Full run 3 min 15 s; details in [benchmarks.md](benchmarks.md). What turned out differently from the plan:
 
 - **Quoting:** the SEC files use CSV quoting, so `QUOTE '"'` is required. A never-occurring quote character split rows with embedded tabs, and left `""` in the text while row counts still matched.
-- **Row counts:** the SEC files use `wc -l` minus the header. The ticker file is a single line, so it's counted by its `],[` separators; the prices are counted as total lines minus one header per non-empty file.
+- **Row counts:** the SEC files are counted with `wc -l` minus the header. The ticker file is a single line, so it's counted by its `],[` separators. The prices are counted as total lines minus one header per non-empty file.
 - **Stooq:** each of the 13,344 non-empty files has its own header, so `\copy … FROM PROGRAM` strips line 1 of each file with `awk` before loading. 23 files are empty.
 - **Collation:** identifier columns (`adsh`, `tag`, `version`, `cik`, `form`, `fp`, `uom`, `ticker`, `date`) are `COLLATE "C"`. With the database default, `en_US.UTF-8`, the two `num` indexes took about 85 s each; with `"C"`, 15 s and 25 s.
 
-## Phase 2: Discover (`sql/02_discover.sql`)
+## Phase 2: Discover
 
-Run the profiling queries and write what you find in `docs/discovery.md`. That file becomes evidence for your write-up.
+**Script:** `sql/02_discover.sql` · **Findings:** [discovery.md](discovery.md)
 
 - [ ] Row counts and null counts per column for each staging table
 - [ ] Distinct values and counts for `form`, `fp`, `uom` and `qtrs`
-- [ ] Confirm the corrections from CLAUDE.md:
+- [ ] Confirm the corrections to the proposal:
   - [ ] CIK has no leading zeros
   - [ ] `filed` and `ddate` use the `yyyymmdd` format
   - [ ] `segments` and `coreg` are present
   - [ ] `prevrpt` values
   - [ ] Forms outside scope (20-F, 40-F, 10-KT, …) and how many there are
 - [ ] Most frequent tags, and the custom-tag share (`tag.custom = 1`)
-- [ ] For each of the 15 metrics, read the tag definitions (`tlabel`, `doc`, `iord`, `crdr`) for its candidate tags
+- [ ] For each of the 15 metrics, the tag definitions (`tlabel`, `doc`, `iord`, `crdr`) of its candidate tags
 - [ ] Coverage of each candidate tag: how many filers use it
 - [ ] Prices: date range per ticker, gaps, zero or negative closes, and whether SPY is present
   - [ ] Duplicate `(ticker, date)` rows: 13,344 non-empty files hold only 13,343 distinct tickers, so one ticker appears in two files
@@ -70,9 +121,11 @@ Run the profiling queries and write what you find in `docs/discovery.md`. That f
 - [ ] Bridge: how many filers have a ticker, and how many of those tickers appear in the prices
 - [ ] SIC: filers with no SIC, and the count of SIC 6770 (SPACs)
 
-**Done when:** `docs/discovery.md` answers each item above with numbers.
+**Done when:** [discovery.md](discovery.md) answers each item above with numbers.
 
-## Phase 3: Structure (`sql/03_structure.sql`)
+## Phase 3: Structure
+
+**Script:** `sql/03_structure.sql`
 
 - [ ] Create typed `clean` tables for `sub`, `num`, `tag`, `tickers` and `prices`.
   - [ ] `cik` is `BIGINT` with a range check.
@@ -82,7 +135,7 @@ Run the profiling queries and write what you find in `docs/discovery.md`. That f
   - [ ] Identifier columns use `COLLATE "C"`, as in staging, so joins and indexes stay fast. Free-text columns such as company names keep the default.
 - [ ] Insert from staging to clean. Rows that fail a type or constraint check go to `rejects` with a reason. Forms outside scope are filtered out and only counted in `audit_log`, not rejected.
 - [ ] Create `clean.metric_dictionary`: the 15 metrics, each with its period type, expected sign and expected unit.
-- [ ] Create `clean.tag_map`, a many-tags-to-one-metric lookup with a priority order. It has foreign keys to the tag table and the dictionary. Use your Phase 2 coverage results to choose the tags.
+- [ ] Create `clean.tag_map`, a many-tags-to-one-metric lookup with a priority order, with foreign keys to the tag table and the dictionary. The Phase 2 coverage results decide which tags go in.
 - [ ] Create `clean.sic_division`, holding the 10 ranges from the proposal.
 - [ ] Create a `v_facts` view that:
   - [ ] keeps consolidated totals only (`segments IS NULL AND coreg IS NULL`)
@@ -93,7 +146,9 @@ Run the profiling queries and write what you find in `docs/discovery.md`. That f
 
 **Done when:** every staging row is accounted for as kept, rejected or filtered, and the `audit_log` totals reconcile.
 
-## Phase 4: Clean (`sql/04_clean.sql`)
+## Phase 4: Clean
+
+**Script:** `sql/04_clean.sql`
 
 - [ ] Deduplicate with `ROW_NUMBER() OVER (PARTITION BY cik, period, metric …)`, building two versions:
   - [ ] **latest** (`ORDER BY filed DESC`), used for `company_financials`
@@ -106,7 +161,9 @@ Run the profiling queries and write what you find in `docs/discovery.md`. That f
 
 **Done when:** each (cik, period) appears once in each version, and the outlier and missing-value counts are logged.
 
-## Phase 5: Improve (`sql/05_improve.sql`)
+## Phase 5: Improve
+
+**Script:** `sql/05_improve.sql`
 
 - [ ] Bridge: map each CIK to one primary ticker, picking the ticker with the highest average volume when there are several share classes.
 - [ ] Returns, computed with `LEAD` over each ticker's trading days:
@@ -123,9 +180,11 @@ Run the profiling queries and write what you find in `docs/discovery.md`. That f
   - [ ] **Custom-tag share**
   - [ ] **Failed validation:** filled in during Phase 6
 
-**Done when:** you have one row per filing with returns, division and flags, and the match rates are logged.
+**Done when:** there is one row per filing with returns, division and flags, and the match rates are logged.
 
-## Phase 6: Validate (`sql/06_validate.sql`)
+## Phase 6: Validate
+
+**Script:** `sql/06_validate.sql`
 
 - [ ] Store every rule in a `clean.validation_rules` table (rule ID, description, SQL check). This table is a deliverable.
 - [ ] Use CHECK constraints for single-row rules: identifier formats, allowed forms and `fp`, NOT NULLs.
@@ -144,7 +203,9 @@ Run the profiling queries and write what you find in `docs/discovery.md`. That f
 
 **Done when:** every check returns a result, and the reconciliation query shows zero unexplained rows.
 
-## Phase 7: Publish (`sql/07_publish.sql`)
+## Phase 7: Publish
+
+**Script:** `sql/07_publish.sql`
 
 - [ ] Create these views in `reporting`:
   - [ ] `company_financials`, using the latest values
@@ -152,19 +213,21 @@ Run the profiling queries and write what you find in `docs/discovery.md`. That f
   - [ ] `data_quality_report`, showing completeness, validity, consistency and match rate by industry and quarter
 - [ ] Create `reporting.data_dictionary`, describing each column of each view.
 - [ ] Create an `analyst` role with `GRANT SELECT` on `reporting` only.
-- [ ] Export each view to CSV with `\copy (SELECT …) TO 'exports/…csv' CSV HEADER`. First decide whether `exports/` is committed to git or ignored.
+- [ ] Export each view to CSV with `\copy (SELECT …) TO 'exports/…csv' CSV HEADER`, after deciding whether `exports/` is committed or ignored.
 - [ ] Supabase:
-  - [ ] Copy materialized tables (not views), and only the published outputs. Check that they fit in 500 MB.
+  - [ ] Copy materialized tables (not views), and only the published outputs, within 500 MB.
   - [ ] Put them in a non-`public` schema, or turn on RLS with a read-only policy.
 
 **Done when:** the `analyst` role can query `reporting` but not `staging`, and the CSVs and Supabase tables match the row counts.
 
-## Phase 8: Analyze (`sql/08_analyze.sql`)
+## Phase 8: Analyze
+
+**Script:** `sql/08_analyze.sql` · **Findings:** `analysis.md`
 
 - [ ] Write SQL functions that `RETURNS TABLE` for financials and returns, taking industry and fiscal year as parameters.
 - [ ] Write one query per research question:
   - [ ] **RQ1:** margins by division and industry, 2023 compared with 2024
-  - [ ] **RQ2:** 60-day excess returns for companies whose margins improved compared with the rest
+  - [ ] **RQ2:** 60-day excess returns for companies whose margins improved, compared with the rest
   - [ ] **RQ3:** returns grouped by the quality flags (failed validation, amended, high custom-tag share)
   - [ ] **RQ4:** custom-tag share by industry, and what the most common custom tags are used for
 - [ ] Write `docs/analysis.md`: a short answer to each question, with the query behind it, and a note on limitations such as survivorship and SPACs.
@@ -173,7 +236,9 @@ Run the profiling queries and write what you find in `docs/discovery.md`. That f
 
 ## Phase 9: Finish
 
-- [ ] Rebuild from scratch: `dropdb`, then `createdb`, then run scripts `00` through `08` in order. Everything should rebuild.
+- [ ] Rebuild from scratch: `dropdb`, `createdb`, then run scripts `00` through `08` in order.
 - [ ] Run `EXPLAIN ANALYZE` on the heaviest queries and add any missing indexes.
 - [ ] Make sure the README covers the purpose, data sources, how to run the project, the script order and where the outputs are.
-- [ ] Do a final review against the deliverables list in the proposal.
+- [ ] Final review against the deliverables list in the proposal.
+
+**Done when:** a clean rebuild reproduces every published output, and every deliverable in the proposal is present.
