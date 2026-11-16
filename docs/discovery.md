@@ -10,21 +10,6 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 
 ## Summary
 
-| # | Section | Status |
-|---|---|---|
-| 0 | Source file formats | Done (found during loading) |
-| 1 | Row counts and missing values | Done for the SEC tables |
-| 2 | Distinct values of `form`, `fp`, `uom` and `qtrs` | To do |
-| 3 | Review corrections: CIK format, dates, `prevrpt`, out-of-scope forms | To do |
-| 4 | Most frequent tags and custom-tag share | To do |
-| 5 | Definitions of the candidate tags | To do |
-| 6 | Coverage of the candidate tags | To do |
-| 7 | Prices | To do |
-| 8 | Bridge: CIK → ticker → prices | To do |
-| 9 | SIC codes | To do |
-
-**Key findings so far:**
-
 - Every identifier is complete in all four SEC tables. Rejects in Phase 3 will come from bad formats and values, not missing keys.
 - 49,084 of 55,635 filings (88.2%) are in scope (10-K, 10-Q and their amendments).
 - More than half of all facts (53.8%) are segment breakdowns, which the consolidated filter removes.

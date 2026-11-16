@@ -20,18 +20,18 @@ The step-by-step order for building the project described in [proposal.md](propo
 
 ## Summary
 
-| Phase | Script | Status |
+| Phase | Script | Purpose |
 |---|---|---|
-| 0. Setup | `scripts/download.py`, `sql/00_setup.sql` | Done |
-| 1. Load | `sql/01_load.sql` | Done (Nov 11, 2026) |
-| 2. Discover | `sql/02_discover.sql` | In progress |
-| 3. Structure | `sql/03_structure.sql` | Not started |
-| 4. Clean | `sql/04_clean.sql` | Not started |
-| 5. Improve | `sql/05_improve.sql` | Not started |
-| 6. Validate | `sql/06_validate.sql` | Not started |
-| 7. Publish | `sql/07_publish.sql` | Not started |
-| 8. Analyze | `sql/08_analyze.sql` | Not started |
-| 9. Finish | none | Not started |
+| 0. Setup | `scripts/download.py`, `sql/00_setup.sql` | Download the sources; create schemas, audit log and rejects table |
+| 1. Load | `sql/01_load.sql` | Load raw files into all-text staging tables |
+| 2. Discover | `sql/02_discover.sql` | Profile the raw data before cleaning |
+| 3. Structure | `sql/03_structure.sql` | Typed tables, metric dictionary and tag map |
+| 4. Clean | `sql/04_clean.sql` | Deduplicate, pivot and flag outliers |
+| 5. Improve | `sql/05_improve.sql` | Ticker bridge, returns, derived metrics and quality flags |
+| 6. Validate | `sql/06_validate.sql` | Validation rules and reconciliation |
+| 7. Publish | `sql/07_publish.sql` | Published views in the `reporting` schema |
+| 8. Analyze | `sql/08_analyze.sql` | Queries answering the research questions |
+| 9. Finish | none | Clean rebuild and final review |
 
 ---
 
@@ -93,7 +93,7 @@ Each phase is built on its own branch:
 
 **Done when:** all 8 quarters, the tickers and the prices are loaded, and the audit counts match the files.
 
-**Result (Nov 11, 2026):** done. 63.4M rows loaded, and every `audit_log` row reconciles against its source files. Full run 3 min 15 s; details in [benchmarks.md](benchmarks.md). What turned out differently from the plan:
+**Implementation notes:** 63.4M rows load in 3 min 15 s, and every `audit_log` row reconciles against its source files ([benchmarks.md](benchmarks.md)). What turned out differently from the plan:
 
 - **Quoting:** the SEC files use CSV quoting, so `QUOTE '"'` is required. A never-occurring quote character split rows with embedded tabs, and left `""` in the text while row counts still matched.
 - **Row counts:** the SEC files are counted with `wc -l` minus the header. The ticker file is a single line, so it's counted by its `],[` separators. The prices are counted as total lines minus one header per non-empty file.
