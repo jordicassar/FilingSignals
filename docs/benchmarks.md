@@ -10,6 +10,7 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 4. [Load: full pipeline](#load-full-pipeline)
 5. [Index builds](#index-builds)
 6. [Query: one filing's facts](#query-one-filings-facts)
+7. [Query: custom-tag share join](#query-custom-tag-share-join)
 
 ## Summary
 
@@ -104,3 +105,23 @@ AMD's 10-K: 422 matching rows out of 28,176,038.
 | Same, `COLLATE "C"` | Bitmap Index Scan | 422 | 678 | 5.2 ms |
 
 **Finding:** the index cut the lookup by about 140×. The table had no statistics before `ANALYZE`, so the planner overestimated the matching rows by 160×; afterwards its estimate was within a factor of two. The load script ends with `ANALYZE` so later stages start with accurate statistics.
+
+## Query: custom-tag share join
+
+```sql
+SELECT count(*) AS facts, count(*) FILTER (WHERE t.custom = '1') AS custom_facts
+FROM staging.num AS n
+JOIN (SELECT DISTINCT tag, version, custom FROM staging.tag) AS t
+  ON t.tag = n.tag AND t.version = n.version;
+```
+
+Joins all 28,176,038 facts to the 694,320 distinct tags, from discovery's tags check.
+
+| Measure | Value |
+|---|---|
+| Time (two runs) | 3.7 s, 3.8 s |
+| Plan | Nested Loop: deduplicate `tag`, then an Index Only Scan on `num(tag, version)` per tag |
+| Index lookups | 694,320, about 41 facts each |
+| Heap fetches | 0 |
+
+**Finding:** the planner answers the join entirely from the `num(tag, version)` index without reading the 5.0 GB table, because the index holds every column the query needs. This is the first query to use that index, which justifies its 262 MB. The deduplication step sorts about 714,000 rows and spills about 56 MB to disk; it accounts for 0.65 s of the total. Under `EXPLAIN ANALYZE` the query takes 8.1 s, because timing each of the 694,320 lookups adds overhead, so the plain runs are the reliable figure.
