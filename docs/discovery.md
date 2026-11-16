@@ -7,6 +7,7 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 1. [Summary](#summary)
 2. [0. Source file formats](#0-source-file-formats)
 3. [1. Row counts and missing values](#1-row-counts-and-missing-values)
+4. [2. Distinct values](#2-distinct-values)
 
 ## Summary
 
@@ -14,6 +15,8 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 - 49,084 of 55,635 filings (88.2%) are in scope (10-K, 10-Q and their amendments).
 - More than half of all facts (53.8%) are segment breakdowns, which the consolidated filter removes.
 - 1,243,800 facts (4.4%) have no value. They are treated as missing, never zero.
+- Diluted EPS is stored in `USD`, not `USD/shares`, so the metric dictionary expects `USD` for every monetary metric.
+- 10-Qs report Q1–Q3 only; there is no Q4 filing, so Q4 must be derived from the annual report.
 
 ---
 
@@ -111,3 +114,66 @@ I counted missing values in every column of the four SEC staging tables:
 - **`doc`:** possibly concentrated among custom tags, which would matter for RQ4 (what custom tags are used for). *To check in section 4.*
 
 **Decision:** no action for Phase 3. The `crdr` and `doc` gaps are followed up in sections 4 and 5.
+
+---
+
+## 2. Distinct values
+
+**Question:** which values do the categorical columns `form`, `fp`, `qtrs` and `uom` take, and how often?
+
+### Form type (`sub.form`)
+
+| Group | Forms | Filings |
+|---|---|---|
+| In scope | 10-Q 35,687 · 10-K 11,985 · 10-Q/A 762 · 10-K/A 650 | 49,084 (88.2%) |
+| Foreign private issuers | 20-F, 20-F/A, 40-F, 40-F/A, 6-K, 6-K/A | 3,473 |
+| Registration statements | S-1, S-4, F-1, F-4, S-11, F-3 and their amendments, POS AM | 2,877 |
+| Transition reports | 10-KT, 10-QT and their amendments | 39 |
+| Other | 8-K, prospectuses (424B), proxy statements, fund reports, … | 162 |
+
+- 48 distinct forms appear in total; 44 of them are out of scope.
+- Amendments are 1,412 of the in-scope filings (2.9%).
+- Transition reports (10-KT, 10-QT) cover an irregular period after a change of fiscal year, so they stay out of scope with the other forms.
+
+### Fiscal period (`sub.fp`)
+
+| `fp` | All filings | In-scope filings |
+|---|---|---|
+| FY | 15,155 | 12,633 |
+| Q1 | 12,411 | 12,312 |
+| Q2 | 12,875 | 12,122 |
+| Q3 | 12,160 | 12,016 |
+| (blank) | 3,034 | 1 |
+
+There is no `Q4`: companies file 10-Qs for the first three quarters only, and the fourth quarter is part of the annual 10-K (`FY`).
+
+### Period length (`num.qtrs`)
+
+| `qtrs` | Meaning | Facts | Share |
+|---|---|---|---|
+| 0 | Instant (a balance on a date) | 12,907,306 | 45.8% |
+| 1 | One quarter | 5,818,024 | 20.6% |
+| 4 | Full year | 5,111,534 | 18.1% |
+| 2 | Six months, year to date | 2,206,311 | 7.8% |
+| 3 | Nine months, year to date | 2,127,975 | 7.6% |
+| 5 or more | Multi-year or cumulative | 4,888 | 0.02% |
+
+- 107 distinct values appear. Everything above 4 is rare, and some values are implausible (up to 3,604 quarters), most likely cumulative "since inception" figures or tagging errors.
+- Nine-month values (`qtrs = 3`) are plentiful, so Q4 can be derived as full year minus nine months.
+
+### Unit (`num.uom`)
+
+| Unit | Facts | Share |
+|---|---|---|
+| USD | 23,648,052 | 83.9% |
+| shares | 2,062,461 | 7.3% |
+| pure (ratios and percentages) | 1,272,621 | 4.5% |
+| Foreign currencies (CAD, CNY, EUR, GBP, BRL, JPY, …) | the next largest, each under 1% | |
+
+- 180 distinct units appear in total.
+- **Diluted EPS is stored in `USD`**, not `USD/shares`: `EarningsPerShareDiluted` has 180,653 `USD` facts, and the unit `USD/shares` does not occur anywhere in `num`.
+
+**Decisions:**
+- Keep the four in-scope forms (49,084 filings); count every other form in `audit_log` as filtered, including 10-KT and 10-QT.
+- In `v_facts`, use `qtrs = 0` for instant metrics, `qtrs = 1` for quarterly duration metrics and `qtrs = 4` for annual ones, and keep `qtrs = 3` only to derive Q4. Filter `qtrs = 2` and everything above 4.
+- The metric dictionary expects `USD` for every monetary metric, including diluted EPS. Facts in other currencies are counted, not converted.

@@ -91,3 +91,27 @@ SELECT count(*)                         AS total_rows,
        count(*) - count(doc)            AS doc_missing
 
 FROM staging.tag;
+
+-- Distinct values of form, fp, qtrs, and uom
+SELECT form, count(*) AS filings
+FROM staging.sub
+GROUP BY form
+ORDER BY count(*) DESC;
+
+SELECT fp, count(*) AS filings
+FROM staging.sub
+GROUP BY fp
+ORDER BY count(*) DESC;
+
+SELECT qtrs, count(*) AS facts
+FROM staging.num
+GROUP BY qtrs
+ORDER BY count(*) DESC;
+
+SELECT uom, count(*) AS facts
+FROM staging.num
+GROUP BY uom
+ORDER BY count(*) DESC LIMIT 20;
+
+SELECT count(DISTINCT uom) AS distinct_units
+FROM staging.num;
