@@ -177,7 +177,7 @@ Each phase is built on its own branch:
   - [ ] Year-over-year change with `LAG`, comparing the same quarter a year earlier
   - [ ] Current ratio and debt-to-assets
 - [ ] Filing-quality flags per filing:
-  - [ ] **Amended:** a later filing's `prevrpt` points back to it. Record the days left until the end of the data, so late filings, which had less time to be amended, can be accounted for.
+  - [ ] **Amended:** `sub.prevrpt = 1`, which the SEC sets on the original filing once it has been amended (954 in-scope filings). Record the filing quarter and the days left until the end of the data, because the amended share falls from 3.4% of 2023q1 filings to 0.25% of 2024q4 filings.
   - [ ] **Custom-tag share**
   - [ ] **Failed validation:** filled in during Phase 6
 
@@ -229,7 +229,7 @@ Each phase is built on its own branch:
 - [ ] Write one query per research question:
   - [ ] **RQ1:** margins by division and industry, 2023 compared with 2024
   - [ ] **RQ2:** 60-day excess returns for companies whose margins improved, compared with the rest
-  - [ ] **RQ3:** returns grouped by the quality flags (failed validation, amended, high custom-tag share)
+  - [ ] **RQ3:** returns grouped by the quality flags (failed validation, amended, high custom-tag share). Compare amended and non-amended filings within the same filing quarter, since later filings had less time to be amended.
   - [ ] **RQ4:** custom-tag share by industry, and what the most common custom tags are used for
 - [ ] Write `docs/analysis.md`: a short answer to each question, with the query behind it, and a note on limitations such as survivorship and SPACs.
 
