@@ -2,7 +2,29 @@
 
 Jordi Cassar · BIS 379-01 Data Wrangling · November 2, 2026
 
-Text version of [proposal.pdf](proposal.pdf). The PDF is the submitted original; this file exists so the plan is searchable and diffable.
+Text version of [proposal.pdf](proposal.pdf). The PDF is the submitted original; this file exists so the plan is searchable and diffable. Corrections made after review are listed in [plan.md](plan.md#corrections-to-the-proposal).
+
+## Contents
+
+1. [Summary](#summary)
+2. [Objective](#objective)
+3. [Datasets](#datasets)
+4. [Methodologies](#methodologies)
+5. [Obstacles](#obstacles)
+6. [Deliverables](#deliverables)
+7. [Sources](#sources)
+
+## Summary
+
+| Item | Detail |
+|---|---|
+| Question | Do reported financials and filing quality explain stock returns after an SEC filing? |
+| Data | SEC Financial Statement Data Sets, SEC company tickers, Stooq daily prices |
+| Scope | 2023 Q1 – 2024 Q4, 15 financial metrics, 20- and 60-trading-day return windows |
+| Stack | PostgreSQL; Python only for downloading |
+| Outputs | `company_financials`, `filing_returns` and `data_quality_report`, plus a written analysis of four research questions |
+
+---
 
 ## Objective
 
@@ -21,6 +43,8 @@ This project asks whether the financial results companies report to the SEC expl
 
 The project is built primarily in SQL on PostgreSQL, with every transformation written as a table expression (derived tables, CTEs, views, and SQL functions that return tables). Python is used only to download and unzip the source files.
 
+---
+
 ## Datasets
 
 The project uses three datasets from two sources. SEC filings identify companies by CIK, while price data uses ticker symbols, so the SEC ticker file is the bridge that links the other two.
@@ -30,6 +54,8 @@ The project uses three datasets from two sources. SEC filings identify companies
 | Financial Statement Data Sets | U.S. Securities and Exchange Commission | Numeric facts from every 10-K and 10-Q, in four linked tables: sub (filings), num (facts), pre (statement placement), tag (tag definitions) | 45–54 MB zipped per quarter; millions of fact rows per quarter | All financial metrics, plus filing dates and filing-quality signals. Eight quarters, 2023 Q1 to 2024 Q4 |
 | Company tickers and exchanges | U.S. Securities and Exchange Commission | One row per listed security: CIK, company name, ticker, exchange | Thousands of rows | Bridge from CIK to ticker symbol |
 | Daily stock prices | Stooq | Open, high, low, close, and volume per trading day for U.S. stocks and ETFs; close is adjusted for splits | Over 1 GB unzipped; tens of millions of rows | Stock returns after each filing, and a market benchmark (an S&P 500 ETF) for excess returns |
+
+---
 
 ## Methodologies
 
@@ -133,6 +159,8 @@ Final tables are published as views in a separate reporting schema of the databa
 | View | Filtered facts and every published table |
 | Table-returning SQL function | Financials and returns for a given industry and fiscal year, used by the analysis queries |
 
+---
+
 ## Obstacles
 
 ### Time obstacles
@@ -163,12 +191,16 @@ The SEC ticker file lists currently listed securities, so companies acquired, de
 
 The datasets share no common key: CIK links to ticker, and ticker links to the Stooq symbol. One company can have several tickers (share classes such as GOOGL and GOOG), so one primary ticker per company is chosen by trading volume. Tickers also change and get reused over time. Filing dates do not line up with trading days, so a filing made on a weekend or holiday is matched to the next trading day.
 
+---
+
 ## Deliverables
 
 - Numbered SQL scripts for every stage (load, discover, structure, clean, improve, validate, publish, analyze), commented and run in order
 - Published views company_financials, filing_returns, and data_quality_report, also exported as CSV
 - The metric dictionary, tag map, and validation rules stored as database tables
 - A short written analysis answering the four research questions, with the queries behind each result
+
+---
 
 ## Sources
 

@@ -1,0 +1,128 @@
+# Discovery
+
+Findings from profiling the raw data before any cleaning. Every number comes from `sql/02_discover.sql`, run against the staging tables loaded by `sql/01_load.sql`, unless marked as found during loading. Each section ends with the decisions it leads to in later phases.
+
+## Contents
+
+1. [Summary](#summary)
+2. [0. Source file formats](#0-source-file-formats)
+3. [1. Row counts and missing values](#1-row-counts-and-missing-values)
+
+## Summary
+
+| # | Section | Status |
+|---|---|---|
+| 0 | Source file formats | Done (found during loading) |
+| 1 | Row counts and missing values | Done for the SEC tables |
+| 2 | Distinct values of `form`, `fp`, `uom` and `qtrs` | To do |
+| 3 | Review corrections: CIK format, dates, `prevrpt`, out-of-scope forms | To do |
+| 4 | Most frequent tags and custom-tag share | To do |
+| 5 | Definitions of the candidate tags | To do |
+| 6 | Coverage of the candidate tags | To do |
+| 7 | Prices | To do |
+| 8 | Bridge: CIK → ticker → prices | To do |
+| 9 | SIC codes | To do |
+
+**Key findings so far:**
+
+- Every identifier is complete in all four SEC tables. Rejects in Phase 3 will come from bad formats and values, not missing keys.
+- 49,084 of 55,635 filings (88.2%) are in scope (10-K, 10-Q and their amendments).
+- More than half of all facts (53.8%) are segment breakdowns, which the consolidated filter removes.
+- 1,243,800 facts (4.4%) have no value. They are treated as missing, never zero.
+
+---
+
+## 0. Source file formats
+
+Found while building `sql/01_load.sql`, and verified across all eight quarters.
+
+| Source | Format | Notes |
+|---|---|---|
+| SEC `sub`, `num`, `pre`, `tag` | Tab-delimited, header row, CSV quoting | Fields containing a tab or `"` are wrapped in `"…"`, with inner quotes doubled. 110 `num.segments` values contain embedded tabs. `tag.doc` contains backslashes. `sub` contains no quotes |
+| SEC tickers | One JSON document on a single line | 10,419 securities as `[cik, name, ticker, exchange]` arrays. CIKs are integers |
+| Stooq prices | One comma-separated file per ticker, with its own header | 13,367 files, of which 23 are empty. Windows (CRLF) line endings. History runs from 1962; SPY covers 2005-02-25 to 2026-11-06 |
+
+**Decisions:**
+- Load SEC files with `FORMAT csv, DELIMITER E'\t', QUOTE '"'`. CSV format treats backslashes as plain text.
+- Load the ticker file into a single `JSONB` column, with control characters as delimiter and quote so the whole line lands in one field.
+- Strip each Stooq file's header before loading, and count expected rows as total lines minus one header per non-empty file.
+
+---
+
+## 1. Row counts and missing values
+
+**Question:** how many rows does each staging table hold, and how many values are missing in each column?
+
+I counted missing values in every column of the four SEC staging tables:
+
+| Table | Columns | Rows |
+|---|---|---|
+| `sub` | 36 | 55,635 |
+| `num` | 10 | 28,176,038 |
+| `pre` | 10 | 6,260,136 |
+| `tag` | 9 | 739,205 |
+
+**Overall:** every identifier is complete in all four tables. No fact or filing needs rejecting for a missing key.
+
+### `staging.sub`
+
+| Finding | Count |
+|---|---|
+| Complete: `adsh`, `cik`, `name`, `form`, `filed`, `accepted`, `prevrpt` | 0 missing |
+| Missing `fy` / `fp` | 3,032 / 3,034 |
+| …of which in-scope filings | 1 (a 10-K) |
+| Missing `period` | 6, all out of scope |
+| Missing `sic` | 1,160 filings; 172 in-scope companies |
+
+- **Fiscal year and period:** almost all filings without `fy` are out-of-scope forms that don't report a fiscal period: mainly registration statements for new securities (S-1, S-4, F-1, POS AM and their amendments, 2,675 filings) and current reports (8-K, 6-K, 248).
+- **Expected gaps:** state fields are blank for foreign filers (`stprba` 6,129, `stprinc` 10,502). Second address lines (`bas2`, `mas2`) are blank on about 30,700 filings. `former` and `changed` are both blank on 23,629 filings, for companies that never changed their name. `aciks` is blank on 54,784 (98.5%), because it only applies to filings with several registrants.
+
+**Decisions:**
+- The in-scope 10-K without `fy`/`fp` goes to `rejects` with reason `missing_fy`.
+- Companies without a SIC code are grouped as "Unclassified".
+- Out-of-scope forms are filtered and counted in `audit_log`, not rejected.
+
+### `staging.num`
+
+| Finding | Rows | Share |
+|---|---|---|
+| Complete: `adsh`, `tag`, `version`, `ddate`, `qtrs`, `uom` | 0 missing | 0% |
+| No segment (company-wide totals) | 13,031,109 | 46.2% |
+| Segment breakdowns (business line, region, …) | 15,144,929 | 53.8% |
+| Co-registrant facts | 327,162 | 1.2% |
+| No `value` | 1,243,800 | 4.4% |
+| With a footnote | 56,875 | 0.2% |
+
+- **Segments:** a blank `segments` value is good here: it marks a company-wide total.
+- **Co-registrants:** facts reported for a subsidiary filing together with its parent. A blank `coreg` means the fact belongs to the parent company.
+- **Missing values:** confirms that some facts exist with no number attached.
+
+**Decisions:**
+- The consolidated filter (`segments IS NULL AND coreg IS NULL`) removes at least 53.8% of `num` before any tag mapping. These rows are counted as filtered, not rejected.
+- Facts with no `value` are treated as missing, never zero, and counted separately in `audit_log`.
+- Footnotes are not used in the analysis.
+
+### `staging.pre`
+
+| Finding | Rows |
+|---|---|
+| Complete: `adsh`, `report`, `line`, `inpth`, `rfile`, `tag`, `version`, `negating` | 0 missing |
+| Missing `stmt` (statement type) | 916 |
+| Missing `plabel` (company's label) | 1,089 |
+
+**Decision:** no action needed. `pre` shows which statement a fact appears on, and isn't an input to the metrics.
+
+### `staging.tag`
+
+| Finding | Rows | Share |
+|---|---|---|
+| Complete: `tag`, `version`, `custom`, `abstract`, `datatype`, `iord` | 0 missing | 0% |
+| Missing `crdr` (debit or credit) | 77,614 | 10.5% |
+| Missing `doc` (definition) | 93,021 | 12.6% |
+| Missing `tlabel` | 5 | ~0% |
+
+- **Complete classification fields:** every tag can be classed as standard or custom, and as instant or duration, which the metric dictionary and RQ4 need.
+- **`crdr`:** likely expected, since debit and credit only apply to monetary amounts, not to share counts or ratios. *To confirm by `datatype` in section 5.*
+- **`doc`:** possibly concentrated among custom tags, which would matter for RQ4 (what custom tags are used for). *To check in section 4.*
+
+**Decision:** no action for Phase 3. The `crdr` and `doc` gaps are followed up in sections 4 and 5.
