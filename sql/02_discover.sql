@@ -143,3 +143,21 @@ FROM staging.sub
 WHERE form IN ('10-K', '10-Q', '10-K/A', '10-Q/A')
 GROUP BY prevrpt
 ORDER BY count(*) DESC;
+
+-- Tags
+SELECT tag, count(*) AS facts
+FROM staging.num
+GROUP BY tag
+ORDER BY count(*) DESC LIMIT 20;
+
+SELECT count(*) AS tags, count(*) FILTER (WHERE custom = '1') AS custom_tags, round(100.0 * count(*) FILTER (WHERE custom = '1') / count(*), 1) AS custom_pct
+FROM (SELECT DISTINCT tag, version, custom FROM staging.tag) AS t;
+
+SELECT count(*) AS facts, count(*) FILTER (WHERE t.custom = '1') AS custom_facts
+FROM staging.num AS n JOIN (SELECT DISTINCT tag, version, custom FROM staging.tag) AS t ON t.tag = n.tag AND t.version = n.version;
+
+SELECT custom, count(*) AS tags, count(*) - count(doc) AS doc_missing
+FROM (SELECT DISTINCT tag, version, custom, doc FROM staging.tag) AS t
+GROUP BY custom
+ORDER BY custom;
+

@@ -9,6 +9,7 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 3. [1. Row counts and missing values](#1-row-counts-and-missing-values)
 4. [2. Distinct values](#2-distinct-values)
 5. [3. Corrections to the proposal](#3-corrections-to-the-proposal)
+6. [4. Tags](#4-tags)
 
 ## Summary
 
@@ -20,6 +21,7 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 - 10-Qs report Q1–Q3 only; there is no Q4 filing, so Q4 must be derived from the annual report.
 - CIK is a plain number (4–7 digits, no leading zeros) in both the filings and the ticker file.
 - 954 in-scope filings (1.9%) were later amended, falling from 3.4% of 2023q1 filings to 0.25% of 2024q4 filings, so the amendment flag must be compared within filing quarters.
+- 97.3% of distinct tags are custom, but they carry only 8.8% of facts; nearly all missing tag definitions belong to custom tags.
 
 ---
 
@@ -114,7 +116,7 @@ I counted missing values in every column of the four SEC staging tables:
 
 - **Complete classification fields:** every tag can be classed as standard or custom, and as instant or duration, which the metric dictionary and RQ4 need.
 - **`crdr`:** likely expected, since debit and credit only apply to monetary amounts, not to share counts or ratios. *To confirm by `datatype` in section 5.*
-- **`doc`:** possibly concentrated among custom tags, which would matter for RQ4 (what custom tags are used for). *To check in section 4.*
+- **`doc`:** almost entirely custom tags: 93,019 of the 93,021 missing definitions (see section 4).
 
 **Decision:** no action for Phase 3. The `crdr` and `doc` gaps are followed up in sections 4 and 5.
 
@@ -235,3 +237,54 @@ The share later amended falls steadily with filing date, because later filings h
 - Store CIK as `BIGINT` with a range check, not as 10-digit text. A 10-digit format check would reject every row. The CIK-to-ticker bridge joins on the numeric value.
 - Convert `filed`, `period` and `ddate` with `to_date(x, 'YYYYMMDD')` in Phase 3; any value that fails goes to `rejects`.
 - The RQ3 amendment flag is `prevrpt = 1`, not the `/A` form types. Because the flag depends on how much time a filing had to be amended, RQ3 compares amended and non-amended filings within the same filing quarter, or limits the comparison to quarters with enough follow-up time.
+
+---
+
+## 4. Tags
+
+**Question:** which tags are used most, and how much of the data relies on custom tags instead of the US-GAAP standard?
+
+`staging.tag` holds 739,205 rows but only 694,320 distinct `(tag, version)` pairs, because each quarter's file repeats definitions. Every query below counts the distinct pairs, through a derived table. No pair changes its `custom` flag or definition between quarters.
+
+### Most-used tags
+
+| Tag | Facts |
+|---|---|
+| StockholdersEquity | 1,093,631 |
+| RevenueFromContractWithCustomerExcludingAssessedTax | 790,200 |
+| InvestmentOwnedAtFairValue | 724,661 |
+| InvestmentOwnedAtCost | 620,443 |
+| StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest | 611,948 |
+| NetIncomeLoss | 561,978 |
+| InvestmentOwnedBalancePrincipalAmount | 449,163 |
+| InvestmentOwnedPercentOfNetAssets | 376,910 |
+| InvestmentBasisSpreadVariableRate | 368,345 |
+| Revenues | 364,610 |
+
+The top 20 also include `ProfitLoss`, `Assets`, `OperatingIncomeLoss`, `EarningsPerShareBasic` and `EarningsPerShareDiluted`. Most of the metric dictionary's candidate tags are among the most-used tags in the data.
+
+- **Investment-schedule tags:** six of the top 11 (`InvestmentOwned…`, `InvestmentBasisSpreadVariableRate`, `InvestmentInterestRate`) come from 319 investment funds that report every holding in their portfolio as a separate fact. Together they account for 2,980,792 facts (10.6% of `num`), and 99.7% of those are segment rows.
+
+### Custom-tag share
+
+| Measure | Custom | Total | Share |
+|---|---|---|---|
+| Distinct tags | 675,247 | 694,320 | 97.3% |
+| Facts | 2,489,350 | 28,176,038 | 8.8% |
+
+Almost every distinct tag is custom, but custom tags carry less than a tenth of the data. Each company's custom tags count as separate tags, while a standard tag is shared by thousands of filers.
+
+### Missing definitions
+
+| Tag type | Tags | No definition (`doc`) | Share |
+|---|---|---|---|
+| Standard | 19,073 | 2 | ~0% |
+| Custom | 675,247 | 93,019 | 13.8% |
+
+This closes the follow-up from section 1: the missing definitions are almost entirely custom tags.
+
+**Decisions:**
+- Always deduplicate `staging.tag` on `(tag, version)` before joining or counting; in Phase 3, `clean.tag` holds one row per pair.
+- Investment-schedule facts need no special handling: the consolidated filter removes 99.7% of them, and none of their tags map to a dictionary metric.
+- RQ4 measures custom-tag use by share of facts, not share of distinct tags, which would overstate it.
+- For the 13.8% of custom tags with no definition, RQ4 relies on the tag name and label (`tlabel`) to describe what they're used for.
