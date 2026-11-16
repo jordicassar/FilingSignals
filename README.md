@@ -126,7 +126,7 @@ The full load takes about 3–4 minutes. To rebuild everything from scratch, run
 
 | Document | Contents |
 |---|---|
-| [Proposal](docs/proposal.md) | Objective, datasets, methodology and deliverables, as submitted |
+| [Proposal](docs/proposal.md) | Objective, datasets, methodology, risks and deliverables |
 | [Build plan](docs/plan.md) | Phase-by-phase checklist and corrections to the proposal |
 | [Discovery](docs/discovery.md) | What profiling the raw data revealed, and the decisions it led to |
 | [Benchmarks](docs/benchmarks.md) | Load and query timings, and what made them faster |
