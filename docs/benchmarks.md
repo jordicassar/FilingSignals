@@ -11,6 +11,8 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 5. [Index builds](#index-builds)
 6. [Query: one filing's facts](#query-one-filings-facts)
 7. [Query: custom-tag share join](#query-custom-tag-share-join)
+8. [Query: tag coverage join](#query-tag-coverage-join)
+9. [Queries: prices and bridge](#queries-prices-and-bridge)
 
 ## Summary
 
@@ -125,3 +127,45 @@ Joins all 28,176,038 facts to the 694,320 distinct tags, from discovery's tags c
 | Heap fetches | 0 |
 
 **Finding:** the planner answers the join entirely from the `num(tag, version)` index without reading the 5.0 GB table, because the index holds every column the query needs. This is the first query to use that index, which justifies its 262 MB. The deduplication step sorts about 714,000 rows and spills about 56 MB to disk; it accounts for 0.65 s of the total. Under `EXPLAIN ANALYZE` the query takes 8.1 s, because timing each of the 694,320 lookups adds overhead, so the plain runs are the reliable figure.
+
+## Query: tag coverage join
+
+```sql
+SELECT n.tag, count(DISTINCT s.cik) AS filers, count(*) AS facts
+FROM staging.num AS n
+JOIN staging.sub AS s ON s.adsh = n.adsh
+WHERE n.tag IN (…20 candidate tags…)
+  AND n.version LIKE 'us-gaap/%'
+  AND s.form IN ('10-K', '10-Q', '10-K/A', '10-Q/A')
+  AND n.segments IS NULL AND n.coreg IS NULL
+GROUP BY n.tag
+ORDER BY filers DESC;
+```
+
+Counts in-scope filers per candidate tag, from discovery's tag coverage check.
+
+| Measure | Value |
+|---|---|
+| Time | 4.5 s (plain run), 4.8 s (`EXPLAIN ANALYZE`) |
+| Plan | Parallel Seq Scan on `num` (2 workers), Parallel Hash Join to `sub`, sort, Group Aggregate |
+| Pages read | 641,080 (5.0 GB, the whole table) |
+| Rows kept by the filter | 1,705,695 of 28,176,038 |
+| Sort spill | About 70 MB across three processes |
+
+**Finding:** unlike the custom-tag join, this query doesn't use the `num(tag, version)` index. The filter also needs `segments`, `coreg` and `adsh`, which the index doesn't hold, so every match would cost a visit to the table, and the 1.7M matches are spread across most of its pages. Reading the whole table once, in parallel, is cheaper, and the scan accounts for about 3.2 s of the total. An index that includes those columns could serve this query, but Phase 3 filters `num` to consolidated facts once, so later queries start from a much smaller table instead.
+
+## Queries: prices and bridge
+
+Single plain runs of the remaining discovery queries, timed with `time psql`.
+
+| Query | Rows read | Time |
+|---|---|---|
+| Missing values per column | 28.2M | A few seconds (not timed) |
+| Date range, distinct tickers and bad values | 28.2M | 38.2 s |
+| SPY coverage | 28.2M | 1.0 s |
+| Duplicate `(ticker, date)` pairs | 28.2M | 26.8 s |
+| Rows outside the window | 28.2M | 1.4 s |
+| In-scope filers with a ticker | 55,635 filings, 10,419 tickers | 0.15 s |
+| SEC tickers with prices | 28.2M, 10,419 tickers | 7.9 s |
+
+**Finding:** queries that only filter and count finish in about a second, while queries that group or deduplicate all 28.2M rows by ticker take 8–38 s. `staging.prices` has no index, and every `ticker` and `date` comparison runs over the full history. Keeping only 2022–2025 in `clean.prices` cuts the table to 30% of its rows before any return calculation.

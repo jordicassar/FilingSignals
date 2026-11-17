@@ -1,6 +1,6 @@
 # Discovery
 
-Findings from profiling the raw data before any cleaning. Every number comes from `sql/02_discover.sql`, run against the staging tables loaded by `sql/01_load.sql`, unless marked as found during loading. Each section ends with the decisions it leads to in later phases.
+Findings from profiling the raw data before any cleaning. Every number comes from `sql/02_discover.sql`, run against the staging tables loaded by `sql/01_load.sql`, unless marked as found during loading or as a supplementary check. Each section ends with the decisions it leads to in later phases.
 
 ## Contents
 
@@ -10,6 +10,9 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 4. [2. Distinct values](#2-distinct-values)
 5. [3. Corrections to the proposal](#3-corrections-to-the-proposal)
 6. [4. Tags](#4-tags)
+7. [5. Tag definitions and coverage](#5-tag-definitions-and-coverage)
+8. [6. Prices](#6-prices)
+9. [7. Ticker bridge and industry codes](#7-ticker-bridge-and-industry-codes)
 
 ## Summary
 
@@ -22,6 +25,10 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 - CIK is a plain number (4–7 digits, no leading zeros) in both the filings and the ticker file.
 - 954 in-scope filings (1.9%) were later amended, falling from 3.4% of 2023q1 filings to 0.25% of 2024q4 filings, so the amendment flag must be compared within filing quarters.
 - 97.3% of distinct tags are custom, but they carry only 8.8% of facts; nearly all missing tag definitions belong to custom tags.
+- 19 of the 20 candidate tags exist, with definitions unchanged from 2021 to 2024; `SalesRevenueNet` has been retired. Balance-sheet totals reach 90–100% of in-scope filers, but revenue reaches only 71.8% and cost of revenue 47.8%.
+- Prices are complete and valid: 28.2M rows with no missing values, bad dates or non-positive closes. SPY has all 562 trading days from January 2023 to March 2025, and 30% of rows fall in the 2022–2025 window.
+- 66.8% of in-scope filers have a ticker, and 56.2% have one with Stooq prices. The gap is coverage, not format: Stooq omits OTC securities, and ticker formats match once `.US` is stripped.
+- 172 in-scope filers have no SIC code and 525 are SPACs (SIC 6770); 198 changed SIC during the window, most of them SPACs after a merger.
 
 ---
 
@@ -115,10 +122,10 @@ I counted missing values in every column of the four SEC staging tables:
 | Missing `tlabel` | 5 | ~0% |
 
 - **Complete classification fields:** every tag can be classed as standard or custom, and as instant or duration, which the metric dictionary and RQ4 need.
-- **`crdr`:** likely expected, since debit and credit only apply to monetary amounts, not to share counts or ratios. *To confirm by `datatype` in section 5.*
+- **`crdr`:** expected, since debit and credit only apply to balances. Section 5 confirms it for the candidate tags: only diluted EPS (a per-share amount) and operating cash flow (which can go either way) have no `crdr`.
 - **`doc`:** almost entirely custom tags: 93,019 of the 93,021 missing definitions (see section 4).
 
-**Decision:** no action for Phase 3. The `crdr` and `doc` gaps are followed up in sections 4 and 5.
+**Decision:** no action for Phase 3. The `doc` gap is followed up in section 4 and the `crdr` gap in section 5.
 
 ---
 
@@ -288,3 +295,181 @@ This closes the follow-up from section 1: the missing definitions are almost ent
 - Investment-schedule facts need no special handling: the consolidated filter removes 99.7% of them, and none of their tags map to a dictionary metric.
 - RQ4 measures custom-tag use by share of facts, not share of distinct tags, which would overstate it.
 - For the 13.8% of custom tags with no definition, RQ4 relies on the tag name and label (`tlabel`) to describe what they're used for.
+
+---
+
+## 5. Tag definitions and coverage
+
+**Question:** does each candidate tag in the metric dictionary mean what its metric needs, and how many in-scope filers actually report it?
+
+The candidate tags are the 20 US-GAAP tags listed in the proposal's metric dictionary, with up to three per metric. Coverage is measured against the 6,867 companies with at least one in-scope filing, counting consolidated facts only (`segments IS NULL AND coreg IS NULL`).
+
+### Definitions
+
+From the 2024 taxonomy (`version = 'us-gaap/2024'`):
+
+| Metric | Tag | `iord` | `crdr` | `datatype` |
+|---|---|---|---|---|
+| Revenue | `Revenues` | D | C | monetary |
+| Revenue | `RevenueFromContractWithCustomerExcludingAssessedTax` | D | C | monetary |
+| Revenue | `SalesRevenueNet` | not in any loaded taxonomy | | |
+| Cost of revenue | `CostOfRevenue` | D | D | monetary |
+| Cost of revenue | `CostOfGoodsAndServicesSold` | D | D | monetary |
+| Gross profit | `GrossProfit` | D | C | monetary |
+| Operating income | `OperatingIncomeLoss` | D | C | monetary |
+| Net income | `NetIncomeLoss` | D | C | monetary |
+| Net income | `ProfitLoss` | D | C | monetary |
+| Diluted EPS | `EarningsPerShareDiluted` | D | (none) | perShare |
+| Total assets | `Assets` | I | D | monetary |
+| Current assets | `AssetsCurrent` | I | D | monetary |
+| Total liabilities | `Liabilities` | I | C | monetary |
+| Current liabilities | `LiabilitiesCurrent` | I | C | monetary |
+| Stockholders' equity | `StockholdersEquity` | I | C | monetary |
+| Stockholders' equity | `StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest` | I | C | monetary |
+| Liabilities and equity | `LiabilitiesAndStockholdersEquity` | I | C | monetary |
+| Cash | `CashAndCashEquivalentsAtCarryingValue` | I | D | monetary |
+| Operating cash flow | `NetCashProvidedByUsedInOperatingActivities` | D | (none) | monetary |
+| Capital expenditures | `PaymentsToAcquirePropertyPlantAndEquipment` | D | C | monetary |
+
+- **Retired tag:** `SalesRevenueNet` was withdrawn with the 2018 revenue standard (ASC 606), and `RevenueFromContractWithCustomerExcludingAssessedTax` replaced it.
+- **Period type:** every balance-sheet tag is an instant (`I`) and every income and cash-flow tag a duration (`D`), matching the `qtrs` rule from section 2.
+- **Parent vs. consolidated:** `NetIncomeLoss` and `StockholdersEquity` are attributable to the parent company. `ProfitLoss` and the long equity tag include noncontrolling interests, so they measure a larger amount and are not exact substitutes.
+- **Signs:** the definitions allow negative values for income, equity ("equity (deficit)") and operating cash flow. Capital expenditures are reported as a positive outflow.
+- **Stable definitions:** all 19 tags appear in all four taxonomy versions (2021–2024), and none changes its `iord`, `crdr` or `datatype` between them.
+
+### Coverage
+
+| Tag | Filers | Coverage | Facts |
+|---|---|---|---|
+| `Assets` | 6,839 | 99.6% | 101,257 |
+| `NetCashProvidedByUsedInOperatingActivities` | 6,790 | 98.9% | 103,703 |
+| `LiabilitiesAndStockholdersEquity` | 6,758 | 98.4% | 97,887 |
+| `NetIncomeLoss` | 6,567 | 95.6% | 176,397 |
+| `StockholdersEquity` | 6,469 | 94.2% | 189,992 |
+| `Liabilities` | 6,152 | 89.6% | 87,180 |
+| `EarningsPerShareDiluted` | 5,661 | 82.4% | 126,812 |
+| `CashAndCashEquivalentsAtCarryingValue` | 5,592 | 81.4% | 85,539 |
+| `AssetsCurrent` | 5,491 | 80.0% | 78,610 |
+| `LiabilitiesCurrent` | 5,468 | 79.6% | 78,288 |
+| `OperatingIncomeLoss` | 5,383 | 78.4% | 120,372 |
+| `PaymentsToAcquirePropertyPlantAndEquipment` | 4,282 | 62.4% | 63,095 |
+| `ProfitLoss` | 3,799 | 55.3% | 76,052 |
+| `RevenueFromContractWithCustomerExcludingAssessedTax` | 2,868 | 41.8% | 64,357 |
+| `GrossProfit` | 2,588 | 37.7% | 58,734 |
+| `Revenues` | 2,465 | 35.9% | 51,839 |
+| `StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest` | 2,289 | 33.3% | 73,306 |
+| `CostOfGoodsAndServicesSold` | 1,943 | 28.3% | 42,565 |
+| `CostOfRevenue` | 1,492 | 21.7% | 29,710 |
+
+Many companies report both tags of a pair, so the coverage of a metric with several tags isn't the sum of its rows. Counting filers with any of the metric's tags (supplementary check):
+
+| Metric | Filers with any candidate tag | Coverage |
+|---|---|---|
+| Net income | 6,821 | 99.3% |
+| Stockholders' equity | 6,674 | 97.2% |
+| Revenue | 4,929 | 71.8% |
+| Cost of revenue | 3,281 | 47.8% |
+
+- **Strong coverage:** total assets, operating cash flow, liabilities and equity, net income and equity reach 94–100% of filers.
+- **Revenue gap:** 28% of filers report none of the revenue candidates. Banks report interest income instead, and some companies use other revenue tags.
+- **Structural gaps:** gross profit (37.7%) and cost of revenue (47.8%) are missing for most service companies, banks and insurers, which don't present them.
+- **Total liabilities** (89.6%) trails liabilities and equity (98.4%): about 1 in 10 companies doesn't report the total directly.
+
+**Decisions:**
+- Remove `SalesRevenueNet` from the tag map. Revenue uses `RevenueFromContractWithCustomerExcludingAssessedTax`, then `Revenues`.
+- Net income and equity use the parent-only tags first (`NetIncomeLoss`, `StockholdersEquity`). The consolidated tags are fallbacks only, and facts taken from them are flagged.
+- The sign rule follows the definitions, not `crdr` alone: assets, liabilities, cash, revenue, costs and capital expenditures must be zero or positive; net income, operating income, gross profit, equity, EPS and operating cash flow may take either sign.
+- Metrics with no candidate tag for a filer stay missing and are counted per industry. They are not derived from other metrics (for example gross profit as revenue minus cost, or liabilities as liabilities and equity minus equity), which keeps every value as reported.
+
+---
+
+## 6. Prices
+
+**Question:** is the Stooq price history complete and valid, does SPY cover the analysis window, and how much of the history is needed?
+
+| Check | Result |
+|---|---|
+| Rows | 28,219,090 |
+| Missing values, all 10 columns | 0 |
+| Distinct tickers | 13,343 |
+| Date range | 1962-01-02 to 2026-11-06 |
+| Dates that aren't 8 digits | 0 |
+| Closes that aren't numbers | 0 |
+| Closes of zero or less | 0 |
+
+### SPY coverage
+
+| Ticker | First date | Last date | Trading days | Days from Jan 2023 to Mar 2025 |
+|---|---|---|---|---|
+| `SPY.US` | 2005-02-25 | 2026-11-06 | 5,459 | 562 |
+
+562 is the full count of NYSE trading days in that span (250 in 2023, 252 in 2024, 60 in the first quarter of 2025), so the benchmark has no gaps. The symbol must match exactly: similar ETFs such as `SPYG.US` and `SPYV.US` also exist.
+
+### Duplicates
+
+4 `(ticker, date)` pairs occur twice, all for one ETF, `VTVX.US`, on 3–6 November 2026. Its file appears in two exchange folders of the download (`nysemkt etfs` and `nyse etfs`), and the duplicated rows are identical in every column.
+
+### Rows by date
+
+| Period | Rows | Share |
+|---|---|---|
+| Before 2022 | 17,325,518 | 61.4% |
+| 2022–2025 | 8,454,506 | 30.0% |
+| After 2025 | 2,439,066 | 8.6% |
+
+**Decisions:**
+- `clean.prices` keeps 2022–2025 only, about 8.5M rows. Rows outside the window are filtered and counted in `audit_log`.
+- `clean.prices` has `UNIQUE (ticker, date)`. Exact duplicates are reduced to one row and counted; rows that share a key but differ in value would go to `rejects`.
+- The zero-or-negative close rule stays in Phase 4 as a safeguard, although it currently matches no rows.
+- `SPY.US` is the benchmark for every return window; no fallback is needed.
+- Gaps in individual tickers' histories are counted in Phase 4, where a window that runs past a ticker's last trading day produces a NULL return.
+
+---
+
+## 7. Ticker bridge and industry codes
+
+**Question:** how many in-scope filers can be linked to a ticker with prices, and how are their industries coded?
+
+### Bridge
+
+| Step | Count | Share |
+|---|---|---|
+| In-scope filers | 6,867 | 100% |
+| …with a ticker in the SEC file | 4,590 | 66.8% |
+| …with a ticker that has Stooq prices (supplementary check) | 3,858 | 56.2% |
+
+| Ticker file | Tickers | With prices | Share |
+|---|---|---|---|
+| All tickers | 10,419 | 7,080 | 68.0% |
+
+Matching joins the SEC ticker to the Stooq symbol with `.US` removed. By exchange (supplementary check):
+
+| Exchange | Tickers | With prices | Share |
+|---|---|---|---|
+| Nasdaq | 4,362 | 4,273 | 98.0% |
+| NYSE | 3,263 | 2,754 | 84.4% |
+| OTC | 2,572 | 14 | 0.5% |
+| (none) | 166 | 1 | 0.6% |
+| CBOE | 44 | 28 | 63.6% |
+| TXSE | 12 | 10 | 83.3% |
+
+- **Coverage, not format:** Stooq's U.S. file covers listed exchanges, not the OTC market, so almost no OTC ticker can match.
+- **Share classes:** both sources write classes with a dash (`BRK-B`, `BF-B.US`). Of the 509 unmatched tickers containing a dash, replacing it with an underscore matches only 2, so no further normalization is needed. They include preferred shares and units such as `PCG-PA`, which Stooq doesn't carry.
+
+### Industry codes (`sub.sic`)
+
+| Check | Filers | Share |
+|---|---|---|
+| In-scope filers | 6,867 | 100% |
+| No SIC code | 172 | 2.5% |
+| SIC 6770 (SPACs) | 525 | 7.6% |
+| SIC changed within the window (supplementary check) | 198 | 2.9% |
+| …of which were SPACs at some point | 96 | |
+
+Every SIC code present is a four-digit number. A SPAC that merges with an operating company takes on that company's code, which explains about half of the changes.
+
+**Decisions:**
+- The bridge joins on the numeric CIK and on the Stooq symbol with `.US` removed. Filers without a ticker or without prices are counted at each step and kept for the survivorship comparison in Phase 6.
+- The return analysis covers exchange-listed companies only. This limitation is stated with the results in `analysis.md`.
+- Industry comes from each filing's own `sub.sic`, not one code per company, so a SPAC's filings before its merger are classified as SPAC and its later filings by the new industry.
+- SPAC filings are flagged and excluded from the division margins (RQ1), or reported separately; filings with no SIC are grouped as "Unclassified".
