@@ -161,4 +161,64 @@ FROM (SELECT DISTINCT tag, version, custom, doc FROM staging.tag) AS t
 GROUP BY custom
 ORDER BY custom;
 
+-- Definitions
+SELECT tag, tlabel, iord, crdr, datatype, left(doc, 120) AS doc_start
+FROM (SELECT DISTINCT tag, version, tlabel, iord, crdr, datatype, doc FROM staging.tag) AS t
+WHERE tag IN ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet', 'CostOfRevenue', 'CostOfGoodsAndServicesSold', 'GrossProfit', 'OperatingIncomeLoss', 'NetIncomeLoss', 'ProfitLoss', 'EarningsPerShareDiluted', 'Assets', 'AssetsCurrent', 'Liabilities', 'LiabilitiesCurrent', 'StockholdersEquity', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'LiabilitiesAndStockholdersEquity', 'CashAndCashEquivalentsAtCarryingValue', 'NetCashProvidedByUsedInOperatingActivities', 'PaymentsToAcquirePropertyPlantAndEquipment') AND version='us-gaap/2024'
+ORDER BY tag;
 
+-- Consistency Check
+SELECT tag, count(DISTINCT version) AS versions, count(DISTINCT iord) AS iord_values, count(DISTINCT crdr) AS crdr_values, count(DISTINCT datatype) AS datatype_values
+FROM (SELECT DISTINCT tag, version, iord, crdr, datatype FROM staging.tag) AS t
+WHERE tag IN ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet', 'CostOfRevenue', 'CostOfGoodsAndServicesSold', 'GrossProfit', 'OperatingIncomeLoss', 'NetIncomeLoss', 'ProfitLoss', 'EarningsPerShareDiluted', 'Assets', 'AssetsCurrent', 'Liabilities', 'LiabilitiesCurrent', 'StockholdersEquity', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'LiabilitiesAndStockholdersEquity', 'CashAndCashEquivalentsAtCarryingValue', 'NetCashProvidedByUsedInOperatingActivities', 'PaymentsToAcquirePropertyPlantAndEquipment') AND version LIKE 'us-gaap/%'
+GROUP BY tag
+ORDER BY tag;
+
+-- Tag Coverage
+SELECT n.tag, count(DISTINCT s.cik) AS filers, count(*) AS facts
+FROM staging.num AS n JOIN staging.sub AS s ON s.adsh = n.adsh
+WHERE n.tag IN ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet', 'CostOfRevenue', 'CostOfGoodsAndServicesSold', 'GrossProfit', 'OperatingIncomeLoss', 'NetIncomeLoss', 'ProfitLoss', 'EarningsPerShareDiluted', 'Assets', 'AssetsCurrent', 'Liabilities', 'LiabilitiesCurrent', 'StockholdersEquity', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'LiabilitiesAndStockholdersEquity', 'CashAndCashEquivalentsAtCarryingValue', 'NetCashProvidedByUsedInOperatingActivities', 'PaymentsToAcquirePropertyPlantAndEquipment') AND n.version LIKE 'us-gaap/%' AND s.form IN ('10-K', '10-Q', '10-K/A', '10-Q/A') AND n.segments IS NULL AND n.coreg IS NULL
+GROUP BY n.tag
+ORDER BY filers DESC;
+
+-- Denominator
+SELECT count(DISTINCT cik) AS filers
+FROM staging.sub
+WHERE form IN ('10-K', '10-Q', '10-K/A', '10-Q/A');
+
+-- Prices
+SELECT count(*) AS total_rows, count(*) - count(ticker) AS ticker_missing, count(*) - count(per) AS per_missing, count(*) - count(date) AS date_missing, count(*) - count(time) AS time_missing, count(*) - count(open) AS open_missing, count(*) - count(high) AS high_missing, count(*) - count(low) AS low_missing, count(*) - count(close) AS close_missing, count(*) - count(vol) AS vol_missing, count(*) - count(openint) AS openint_missing
+FROM staging.prices;
+
+-- Date Range & Bad Values
+SELECT min(date) AS first_date, max(date) AS last_date, count(DISTINCT ticker) AS tickers, count(*) FILTER (WHERE date !~ '^\d{8}$') AS date_bad, count(*) FILTER (WHERE close !~ '^[0-9.]+$') AS close_not_number, count(*) FILTER (WHERE close::numeric <= 0) AS close_zero_or_negative
+FROM staging.prices;
+
+-- SPY Coverage
+SELECT min(date) AS first_date, max(date) AS last_date, count(*) AS trading_days, count(*) FILTER (WHERE date BETWEEN '20230101' AND '20250331') AS days_in_window
+FROM staging.prices
+WHERE ticker = 'SPY.US';
+
+-- Duplicate (ticker, date) rows
+SELECT count(*) AS duplicate_pairs
+FROM (SELECT ticker, date FROM staging.prices
+GROUP BY ticker, date
+HAVING count(*) > 1) AS d;
+
+-- Rows outside the window
+SELECT count(*) AS total_rows, count(*) FILTER (WHERE date < '20220101') AS before_window, count(*) FILTER (WHERE date BETWEEN '20220101' AND '20251231') AS in_window, count(*) FILTER (WHERE date > '20251231') AS after_window
+FROM staging.prices;
+
+-- The bridge
+SELECT count(DISTINCT s.cik) AS filers, count(DISTINCT s.cik) FILTER (WHERE t.cik IS NOT NULL) AS with_ticker
+FROM staging.sub AS s LEFT JOIN (SELECT DISTINCT e ->> 0 AS cik FROM staging.tickers CROSS JOIN LATERAL jsonb_array_elements(raw -> 'data') AS e) AS t ON t.cik = s.cik
+WHERE s.form IN ('10-K', '10-Q', '10-K/A', '10-Q/A');
+
+-- Tickers with prices
+SELECT count(*) AS sec_tickers, count(p.ticker) AS with_prices
+FROM (SELECT DISTINCT e ->> 2 AS ticker FROM staging.tickers CROSS JOIN LATERAL jsonb_array_elements(raw -> 'data') AS e) AS t LEFT JOIN (SELECT DISTINCT regexp_replace(ticker, '\.US$', '') AS ticker FROM staging.prices) AS p ON p.ticker=t.ticker;
+
+-- SIC
+SELECT count(DISTINCT cik) AS filers, count(DISTINCT cik) FILTER (WHERE sic IS NULL) AS no_sic, count(DISTINCT cik) FILTER (WHERE sic = '6770') AS spacs
+FROM staging.sub
+WHERE form IN ('10-K', '10-Q', '10-K/A', '10-Q/A');

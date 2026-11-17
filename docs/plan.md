@@ -111,15 +111,15 @@ Each phase is built on its own branch:
   - [x] `prevrpt` values
   - [x] `segments` and `coreg` are present
 - [x] Tags: most frequent tags, and the custom-tag share (`tag.custom = 1`), by distinct tags and by facts
-- [ ] Tag definitions: for each of the 15 metrics, the `tlabel`, `doc`, `iord`, `crdr` and `datatype` of its candidate tags
-- [ ] Tag coverage: how many in-scope filers use each candidate tag
-- [ ] Prices:
-  - [ ] Missing values per column
-  - [ ] Date range per ticker, gaps, zero or negative closes, and SPY coverage
-  - [ ] Duplicate `(ticker, date)` rows: 13,344 non-empty files hold only 13,343 distinct tickers, so one ticker appears in two files
-  - [ ] Rows outside the analysis window: history starts in 1962, while the project needs about 2022–2025
-- [ ] Bridge: how many in-scope filers have a ticker, how many of those tickers appear in the prices, and how share classes are written on each side
-- [ ] SIC codes: companies with no SIC, and the count of SIC 6770 (SPACs)
+- [x] Tag definitions: for each of the 15 metrics, the `tlabel`, `doc`, `iord`, `crdr` and `datatype` of its candidate tags, and whether they change between taxonomy versions
+- [x] Tag coverage: how many in-scope filers use each candidate tag
+- [x] Prices:
+  - [x] Missing values per column
+  - [x] Date range, invalid dates, non-numeric and zero or negative closes, and SPY coverage. Gaps in individual tickers are counted in Phase 4.
+  - [x] Duplicate `(ticker, date)` rows
+  - [x] Rows outside the 2022–2025 analysis window
+- [x] Bridge: how many in-scope filers have a ticker, how many of those tickers appear in the prices, and how share classes are written on each side
+- [x] SIC codes: companies with no SIC, and the count of SIC 6770 (SPACs)
 
 **Done when:** [discovery.md](discovery.md) answers each item above with numbers and ends each finding with its decisions.
 
@@ -130,12 +130,18 @@ Each phase is built on its own branch:
 - [ ] Create typed `clean` tables for `sub`, `num`, `tag`, `tickers` and `prices`.
   - [ ] `cik` is `BIGINT` with a range check.
   - [ ] Dates are converted to `DATE`.
-  - [ ] The Stooq `.US` suffix is stripped.
+  - [ ] The Stooq `.US` suffix is stripped. Ticker formats otherwise match the SEC file, so no other normalization is needed.
+  - [ ] `clean.prices` keeps 2022–2025 only (about 8.5M of 28.2M rows), with `UNIQUE (ticker, date)`. Rows outside the window and exact duplicates are counted as filtered.
   - [ ] The `adsh` regex CHECK, NOT NULLs and a foreign key from `num` to `sub` are in place.
   - [ ] Identifier columns use `COLLATE "C"`, as in staging, so joins and indexes stay fast. Free-text columns such as company names keep the default.
 - [ ] Insert from staging to clean. Rows that fail a type or constraint check go to `rejects` with a reason. Forms outside scope are filtered out and only counted in `audit_log`, not rejected.
-- [ ] Create `clean.metric_dictionary`: the 15 metrics, each with its period type, expected sign and expected unit. The expected unit is `USD` for every monetary metric, including diluted EPS, which the SEC stores as `USD` rather than `USD/shares`.
-- [ ] Create `clean.tag_map`, a many-tags-to-one-metric lookup with a priority order, with foreign keys to the tag table and the dictionary. The Phase 2 coverage results decide which tags go in.
+- [ ] Create `clean.metric_dictionary`: the 15 metrics, each with its period type, expected sign and expected unit.
+  - [ ] The expected unit is `USD` for every monetary metric, including diluted EPS, which the SEC stores as `USD` rather than `USD/shares`.
+  - [ ] Expected sign: zero or positive for assets, liabilities, cash, revenue, costs and capital expenditures; either sign for net income, operating income, gross profit, equity, EPS and operating cash flow.
+- [ ] Create `clean.tag_map`, a many-tags-to-one-metric lookup with a priority order, with foreign keys to the tag table and the dictionary.
+  - [ ] 19 tags: the proposal's candidates without `SalesRevenueNet`, which no loaded taxonomy defines.
+  - [ ] Revenue: `RevenueFromContractWithCustomerExcludingAssessedTax`, then `Revenues`.
+  - [ ] Net income and equity: the parent-only tag first (`NetIncomeLoss`, `StockholdersEquity`), the tag including noncontrolling interests as a flagged fallback.
 - [ ] Create `clean.sic_division`, holding the 10 ranges from the proposal.
 - [ ] Create a `v_facts` view that:
   - [ ] keeps consolidated totals only (`segments IS NULL AND coreg IS NULL`)
@@ -155,9 +161,9 @@ Each phase is built on its own branch:
   - [ ] **latest** (`ORDER BY filed DESC`), used for `company_financials`
   - [ ] **original** (`ORDER BY filed ASC`), used for the return analysis
 - [ ] Pivot from long to wide (one row per company per period) with a CTE and `MAX(...) FILTER (WHERE metric = …)`.
-- [ ] Count missing values per metric and industry. Use `COALESCE` with the fallback tags in priority order.
+- [ ] Count missing values per metric and industry. Use `COALESCE` with the fallback tags in priority order. Metrics without a tag stay missing rather than being derived from other metrics; revenue is expected to be missing for about 28% of filers and cost of revenue for about half.
 - [ ] Use the period-end date and fiscal-year fields, not the file's quarter label.
-- [ ] Prices: exclude closes of zero or less, and count gaps per ticker.
+- [ ] Prices: exclude closes of zero or less (none at discovery, kept as a safeguard), and count gaps per ticker.
 - [ ] Outliers: flag one-day price moves over 50% and margins beyond ±1,000% using `PERCENT_RANK()`. Flag them, never delete them.
 
 **Done when:** each (cik, period) appears once in each version, and the outlier and missing-value counts are logged.
@@ -166,12 +172,12 @@ Each phase is built on its own branch:
 
 **Script:** `sql/05_improve.sql`
 
-- [ ] Bridge: map each CIK to one primary ticker, picking the ticker with the highest average volume when there are several share classes.
+- [ ] Bridge: map each CIK to one primary ticker, picking the ticker with the highest average volume when there are several share classes. At discovery, 66.8% of in-scope filers had a ticker and 56.2% one with prices; OTC securities have no Stooq prices, so the return analysis covers exchange-listed companies.
 - [ ] Returns, computed with `LEAD` over each ticker's trading days:
   - [ ] The start is the first trading day strictly after `filed`. Weekend and holiday filings roll forward to the next trading day.
   - [ ] 20- and 60-trading-day returns
   - [ ] Excess returns over SPY
-- [ ] Join each company's SIC to its division. Mark SIC 6770 as SPAC so it can be excluded or reported on its own, and give filers with no SIC an "Unclassified" group.
+- [ ] Join each filing's own SIC (`sub.sic`) to its division, not one code per company: 198 filers changed SIC during the window, mostly SPACs after a merger. Mark SIC 6770 as SPAC (525 filers) so it can be excluded or reported on its own, and give filers with no SIC (172) an "Unclassified" group.
 - [ ] Derived metrics:
   - [ ] Gross, operating and net margins
   - [ ] Year-over-year change with `LAG`, comparing the same quarter a year earlier
