@@ -6,9 +6,11 @@
 
 \set ON_ERROR_STOP on
 
--- Clean.sub
+-- Drop num before sub: num's foreign key depends on sub
+DROP TABLE IF EXISTS clean.num;
 DROP TABLE IF EXISTS clean.sub;
 
+-- clean.sub
 CREATE TABLE clean.sub (
     adsh                TEXT            COLLATE "C" PRIMARY KEY CHECK (adsh ~ '^\d{10}-\d{2}-\d{6}$'),
     cik                 BIGINT          NOT NULL CHECK (cik BETWEEN 1 AND 9999999999),
@@ -51,7 +53,7 @@ CREATE TEMP VIEW sub_checked AS SELECT
     END AS reason
 FROM staging.sub;
 
--- Route each in-scope row: clear old rejects, write new ones, then clean rows and audit the row 
+-- Route each in-scope row: clear old rejects, write new ones, then clean rows and audit the row
 BEGIN;
 
 -- Clear rejects from earlier runs of this step
@@ -91,3 +93,88 @@ SELECT '03_structure.sql', 'structure', 'clean.sub', count(*), (SELECT count(*) 
 FROM sub_checked;
 
 COMMIT;
+
+-- clean.num
+CREATE TABLE clean.num (
+    adsh                TEXT COLLATE "C"        NOT NULL,
+    tag                 TEXT COLLATE "C"        NOT NULL,
+    version             TEXT COLLATE "C"        NOT NULL,
+    ddate               DATE                    NOT NULL,
+    qtrs                SMALLINT                NOT NULL CHECK (qtrs >= 0),
+    uom                 TEXT COLLATE "C"        NOT NULL,
+    segments            TEXT                    NULL,
+    coreg               TEXT                    NULL,
+    value               NUMERIC                 NULL,
+    source_quarter      TEXT                    NOT NULL
+);
+
+-- Check each staging fact; in_scope when its filing is in clean.sub; reason is NULL when the fact is clean
+CREATE TEMP VIEW num_checked AS SELECT
+    n.adsh,
+    n.tag,
+    n.version,
+    n.ddate,
+    n.qtrs,
+    n.uom,
+    n.segments,
+    n.coreg,
+    n.value,
+    n.source_quarter,
+    s.adsh IS NOT NULL AS in_scope,
+    CASE
+        WHEN n.tag IS NULL OR n.version IS NULL OR n.uom IS NULL                    THEN 'missing_key'
+        WHEN n.ddate IS NULL OR NOT pg_input_is_valid(n.ddate, 'date')              THEN 'bad_ddate'
+        WHEN n.qtrs IS NULL OR n.qtrs !~ '^\d{1,4}$'                                THEN 'bad_qtrs'
+        WHEN n.value IS NOT NULL AND NOT pg_input_is_valid(n.value, 'numeric')      THEN 'bad_value'
+        ELSE NULL
+    END AS reason
+FROM staging.num AS n LEFT JOIN clean.sub AS s ON s.adsh = n.adsh;
+
+-- Route each fact: clear old rejects, write new ones, then clean rows, and then the audit row
+\timing on
+BEGIN;
+
+-- Clear rejects from earlier runs of this step
+DELETE FROM clean.rejects WHERE stage = 'structure' AND source_table = 'staging.num';
+
+-- In-scope facts that fail a check go to rejects with their reason
+INSERT INTO clean.rejects (
+    stage,
+    source_table,
+    row_key,
+    reason,
+    raw_row
+) SELECT 'structure', 'staging.num', adsh || ' ' || tag, reason, to_jsonb(c)
+  FROM num_checked AS c
+  WHERE in_scope AND reason IS NOT NULL;
+
+-- In-scope facts that pass every check, converted to their types
+INSERT INTO clean.num (
+    adsh,
+    tag,
+    version,
+    ddate,
+    qtrs,
+    uom,
+    segments,
+    coreg,
+    value,
+    source_quarter
+) SELECT adsh, tag, version, ddate::date, qtrs::smallint, uom, segments, coreg, value::numeric, source_quarter
+  FROM num_checked
+  WHERE in_scope AND reason IS NULL;
+
+-- Rows in = kept + rejected + filtered
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '03_structure.sql', 'structure', 'clean.num', count(*), (SELECT count(*) FROM clean.num), count(*) FILTER (WHERE in_scope AND reason IS NOT NULL), count(*) FILTER (WHERE NOT in_scope)
+FROM num_checked;
+
+-- Constraints are added after the load: validating 24M rows once is faster than row by row
+ALTER TABLE clean.num ADD FOREIGN KEY (adsh) REFERENCES clean.sub (adsh);
+
+CREATE UNIQUE INDEX ON clean.num (adsh, tag, version, ddate, qtrs, uom) WHERE segments IS NULL AND coreg IS NULL;
+
+COMMIT;
+
+-- Gather statistics for the planner, as after the load
+ANALYZE clean.sub, clean.num;

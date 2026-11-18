@@ -13,6 +13,7 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 7. [Query: custom-tag share join](#query-custom-tag-share-join)
 8. [Query: tag coverage join](#query-tag-coverage-join)
 9. [Queries: prices and bridge](#queries-prices-and-bridge)
+10. [Structure: typed filings and facts](#structure-typed-filings-and-facts)
 
 ## Summary
 
@@ -152,7 +153,7 @@ Counts in-scope filers per candidate tag, from discovery's tag coverage check.
 | Rows kept by the filter | 1,705,695 of 28,176,038 |
 | Sort spill | About 70 MB across three processes |
 
-**Finding:** unlike the custom-tag join, this query doesn't use the `num(tag, version)` index. The filter also needs `segments`, `coreg` and `adsh`, which the index doesn't hold, so every match would cost a visit to the table, and the 1.7M matches are spread across most of its pages. Reading the whole table once, in parallel, is cheaper, and the scan accounts for about 3.2 s of the total. An index that includes those columns could serve this query, but Phase 3 filters `num` to consolidated facts once, so later queries start from a much smaller table instead.
+**Finding:** unlike the custom-tag join, this query doesn't use the `num(tag, version)` index. The filter also needs `segments`, `coreg` and `adsh`, which the index doesn't hold, so every match would cost a visit to the table, and the 1.7M matches are spread across most of its pages. Reading the whole table once, in parallel, is cheaper, and the scan accounts for about 3.2 s of the total. An index that includes those columns could serve this query; Phase 3 instead indexes consolidated facts in `clean.num` directly, so later queries on them don't scan the segment rows.
 
 ## Queries: prices and bridge
 
@@ -169,3 +170,26 @@ Single plain runs of the remaining discovery queries, timed with `time psql`.
 | SEC tickers with prices | 28.2M, 10,419 tickers | 7.9 s |
 
 **Finding:** queries that only filter and count finish in about a second, while queries that group or deduplicate all 28.2M rows by ticker take 8–38 s. `staging.prices` has no index, and every `ticker` and `date` comparison runs over the full history. Keeping only 2022–2025 in `clean.prices` cuts the table to 30% of its rows before any return calculation.
+
+## Structure: typed filings and facts
+
+One run of `sql/03_structure.sql` with `clean.sub` and `clean.num`, timed with `\timing` and `time psql`.
+
+| Step | Rows | Time |
+|---|---|---|
+| `clean.sub`: check, rejects, insert, audit | 55,635 in, 49,083 kept | Under 1 s |
+| `clean.num`: rejects insert | 0 written | 17.0 s |
+| `clean.num`: typed insert | 24,046,216 | 1 min 47 s |
+| `clean.num`: audit row | 28,176,038 counted | 22.0 s |
+| Foreign key to `clean.sub` | 24,046,216 checked | 4.3 s |
+| Partial unique index (consolidated facts) | 11,168,544 | 36.3 s |
+| `ANALYZE` | | 1.0 s |
+| Full script | | 3 min 9 s |
+
+| Object | Size |
+|---|---|
+| `clean.num` table | 4.1 GB |
+| Partial unique index on `clean.num` | 1.2 GB |
+| `clean.sub` with its primary key | 8.4 MB |
+
+**Finding:** the rejects insert and the audit row write almost nothing but take 39 s together, because the check view is a plain view: every statement that reads it re-runs the scan of the 28.2M staging facts and the join to `clean.sub`. Adding the foreign key after the insert costs 4.3 s for one validation pass over all facts. Building the unique index costs more, because it sorts the 11.2M consolidated facts on six text and date columns.
