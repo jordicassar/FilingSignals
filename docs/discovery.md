@@ -96,11 +96,13 @@ I counted missing values in every column of the four SEC staging tables:
 - **Segments:** a blank `segments` value is good here: it marks a company-wide total.
 - **Co-registrants:** facts reported for a subsidiary filing together with its parent. A blank `coreg` means the fact belongs to the parent company.
 - **Missing values:** confirms that some facts exist with no number attached.
+- **Fact key** (supplementary check): `adsh, tag, version, ddate, qtrs, uom, segments, coreg` identifies a fact uniquely except in 16 groups, all of them segment rows (derivative and investment details from two filers) with two different values each. Consolidated facts never repeat on this key.
 
 **Decisions:**
 - The consolidated filter (`segments IS NULL AND coreg IS NULL`) removes at least 53.8% of `num` before any tag mapping. These rows are counted as filtered, not rejected.
 - Facts with no `value` are treated as missing, never zero, and counted separately in `audit_log`.
 - Footnotes are not used in the analysis.
+- `clean.num` enforces the fact key with a unique index limited to consolidated facts (`WHERE segments IS NULL AND coreg IS NULL`), the only rows the metrics use. The 16 conflicting segment groups are kept as they are.
 
 ### `staging.pre`
 

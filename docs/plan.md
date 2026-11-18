@@ -49,11 +49,11 @@ The step-by-step order for building the project described in [proposal.md](propo
 
 ## Workflow
 
-Each phase is built on its own branch:
+Each phase, or each part of a larger phase, is built on its own branch:
 
 1. `git switch main && git pull`
-2. `git switch -c <phase-name>`, for example `load-stage`
-3. Build the phase, then commit.
+2. `git switch -c <branch-name>`, for example `load-stage` or `structure-sub`
+3. Build the phase or part, then commit.
 4. Push, open a PR and merge it on GitHub.
 5. Return to step 1. The next branch starts only after the last PR is merged.
 
@@ -127,12 +127,17 @@ Each phase is built on its own branch:
 
 **Script:** `sql/03_structure.sql`
 
-- [ ] Create typed `clean` tables for `sub`, `num`, `tag`, `tickers` and `prices`.
+- [ ] Create typed `clean` tables. Each is built in its own part, in this order, because `num`'s foreign key needs `sub`:
+  - [x] `clean.sub`
+  - [x] `clean.num`
+  - [ ] `clean.tag`, `clean.tickers` and `clean.prices`
+- [ ] Rules for the typed tables:
   - [ ] `cik` is `BIGINT` with a range check.
   - [ ] Dates are converted to `DATE`.
   - [ ] The Stooq `.US` suffix is stripped. Ticker formats otherwise match the SEC file, so no other normalization is needed.
   - [ ] `clean.prices` keeps 2022–2025 only (about 8.5M of 28.2M rows), with `UNIQUE (ticker, date)`. Rows outside the window and exact duplicates are counted as filtered.
   - [ ] The `adsh` regex CHECK, NOT NULLs and a foreign key from `num` to `sub` are in place.
+  - [x] `clean.num` has a unique index on the fact key (`adsh, tag, version, ddate, qtrs, uom`) for consolidated facts only (`WHERE segments IS NULL AND coreg IS NULL`), which also serves `v_facts`.
   - [ ] Identifier columns use `COLLATE "C"`, as in staging, so joins and indexes stay fast. Free-text columns such as company names keep the default.
 - [ ] Insert from staging to clean. Rows that fail a type or constraint check go to `rejects` with a reason. Forms outside scope are filtered out and only counted in `audit_log`, not rejected.
 - [ ] Create `clean.metric_dictionary`: the 15 metrics, each with its period type, expected sign and expected unit.
@@ -152,6 +157,20 @@ Each phase is built on its own branch:
 - [ ] Derive Q4 duration values as FY (`qtrs = 4`) minus 9 months (`qtrs = 3`). The 10-Qs cover Q1–Q3 only, so this is the only source of Q4 figures.
 
 **Done when:** every staging row is accounted for as kept, rejected or filtered, and the `audit_log` totals reconcile.
+
+**Implementation notes:** each table is moved from staging in the same pattern, inside one transaction:
+
+- **Check view:** a temporary view labels every staging row with a `reason` from a `CASE` expression, or NULL when the row is clean. Each check tests for NULL explicitly, because a comparison with NULL is never true. `pg_input_is_valid(x, 'date')` tests a date without raising an error, so an invalid value such as `20230231` becomes a reject rather than stopping the load.
+- **Scope first:** out-of-scope rows are filtered before any check, so a 20-F with no fiscal year counts as filtered, not rejected.
+- **Re-runnable:** the transaction first deletes the step's rejects from earlier runs, so running the script again replaces them instead of duplicating them. `audit_log` keeps one row per run.
+- **Real reconciliation:** `rows_kept` counts the rows that actually landed in the clean table, not the view, so the `audit_log_reconciles` CHECK would catch an insert that lost or added rows.
+- **Scope by filing:** a fact is in scope when its filing is in `clean.sub`, tested with a `LEFT JOIN` in the check view. Facts of filtered or rejected filings count as filtered.
+- **Constraints after the load:** `clean.num`'s foreign key and unique index are added after the insert, inside the same transaction, so they are validated once rather than row by row, and a violation rolls back the whole table. `clean.num` is dropped before `clean.sub`, because its foreign key depends on it.
+
+| Table | Rows in | Kept | Rejected | Filtered |
+|---|---|---|---|---|
+| `clean.sub` | 55,635 | 49,083 | 1 (`missing_fy`) | 6,551 (out-of-scope forms) |
+| `clean.num` | 28,176,038 | 24,046,216 | 0 | 4,129,822 (facts of filings not in `clean.sub`) |
 
 ## Phase 4: Clean
 
