@@ -419,10 +419,16 @@ Many companies report both tags of a pair, so the coverage of a metric with seve
 | 2022–2025 | 8,454,506 | 30.0% |
 | After 2025 | 2,439,066 | 8.6% |
 
+### Adjusted prices
+
+Found while building `clean.prices`. Stooq's history is adjusted for dividends and splits: past prices are scaled so that price changes include dividends. SPY's close on 3 January 2022 is 448.37 in the data, against a closing price of about 477.7 reported that day. The adjustment also explains the 5.6M volumes in the window that aren't whole numbers.
+
 **Decisions:**
 - `clean.prices` keeps 2022–2025 only, about 8.5M rows. Rows outside the window are filtered and counted in `audit_log`.
-- `clean.prices` has `UNIQUE (ticker, date)`. Exact duplicates are reduced to one row and counted; rows that share a key but differ in value would go to `rejects`.
-- The zero-or-negative close rule stays in Phase 4 as a safeguard, although it currently matches no rows.
+- `clean.prices` has primary key `(ticker, date)`. The window has no duplicate pairs (the only ones are in November 2026), so the key holds; a duplicate in a future load would fail it and roll back the prices load.
+- `clean.prices` enforces `close > 0` with a CHECK, and the check view sends any such row to `rejects`. It currently matches no rows.
+- `volume` is `NUMERIC`, not an integer type, because adjusted volumes have decimals.
+- Returns are computed from the adjusted closes, so they are total returns including dividends, for SPY and companies alike.
 - `SPY.US` is the benchmark for every return window; no fallback is needed.
 - Gaps in individual tickers' histories are counted in Phase 4, where a window that runs past a ticker's last trading day produces a NULL return.
 

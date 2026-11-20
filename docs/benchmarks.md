@@ -13,7 +13,7 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 7. [Query: custom-tag share join](#query-custom-tag-share-join)
 8. [Query: tag coverage join](#query-tag-coverage-join)
 9. [Queries: prices and bridge](#queries-prices-and-bridge)
-10. [Structure: typed filings and facts](#structure-typed-filings-and-facts)
+10. [Structure: typed tables](#structure-typed-tables)
 
 ## Summary
 
@@ -171,25 +171,36 @@ Single plain runs of the remaining discovery queries, timed with `time psql`.
 
 **Finding:** queries that only filter and count finish in about a second, while queries that group or deduplicate all 28.2M rows by ticker take 8–38 s. `staging.prices` has no index, and every `ticker` and `date` comparison runs over the full history. Keeping only 2022–2025 in `clean.prices` cuts the table to 30% of its rows before any return calculation.
 
-## Structure: typed filings and facts
+## Structure: typed tables
 
-One run of `sql/03_structure.sql` with `clean.sub` and `clean.num`, timed with `\timing` and `time psql`.
+One run of `sql/03_structure.sql` building all five typed tables, timed with `\timing` and `time psql`.
 
 | Step | Rows | Time |
 |---|---|---|
-| `clean.sub`: check, rejects, insert, audit | 55,635 in, 49,083 kept | Under 1 s |
-| `clean.num`: rejects insert | 0 written | 17.0 s |
-| `clean.num`: typed insert | 24,046,216 | 1 min 47 s |
-| `clean.num`: audit row | 28,176,038 counted | 22.0 s |
+| `clean.sub`: rejects, insert, audit | 55,635 in, 49,083 kept | 0.8 s |
+| `clean.num`: rejects insert | 0 written | 17.3 s |
+| `clean.num`: typed insert | 24,046,216 | 2 min 2 s |
+| `clean.num`: audit row | 28,176,038 counted | 22.3 s |
 | Foreign key to `clean.sub` | 24,046,216 checked | 4.3 s |
-| Partial unique index (consolidated facts) | 11,168,544 | 36.3 s |
-| `ANALYZE` | | 1.0 s |
-| Full script | | 3 min 9 s |
+| Partial unique index (consolidated facts) | 11,168,544 | 35.2 s |
+| `clean.tag`: rejects, insert, audit | 739,205 in, 694,320 kept | 9.5 s |
+| `clean.tickers`: rejects, insert, audit | 10,419 | 0.07 s |
+| `clean.prices`: rejects insert | 0 written | 20.5 s |
+| `clean.prices`: typed insert | 8,454,506 | 44.1 s |
+| `clean.prices`: audit row | 28,219,090 counted | 22.0 s |
+| `clean.prices` primary key | 8,454,506 | 8.6 s |
+| `ANALYZE`, all tables | | 2.1 s |
+| Full script | | 5 min 9 s |
+
+The `clean.num` insert ranged from 1 min 41 s to 2 min 2 s across three runs.
 
 | Object | Size |
 |---|---|
 | `clean.num` table | 4.1 GB |
 | Partial unique index on `clean.num` | 1.2 GB |
+| `clean.prices` with its primary key | 890 MB |
+| `clean.tag` with its primary key | 217 MB |
 | `clean.sub` with its primary key | 8.4 MB |
+| `clean.tickers` with its primary key | 1.1 MB |
 
-**Finding:** the rejects insert and the audit row write almost nothing but take 39 s together, because the check view is a plain view: every statement that reads it re-runs the scan of the 28.2M staging facts and the join to `clean.sub`. Adding the foreign key after the insert costs 4.3 s for one validation pass over all facts. Building the unique index costs more, because it sorts the 11.2M consolidated facts on six text and date columns.
+**Finding:** for `num` and `prices`, the rejects insert and the audit row write almost nothing but take about 40 s each table, because the check view is a plain view: every statement that reads it re-runs the scan of the 28M staging rows (and, for `num`, the join to `clean.sub`). Adding the foreign key after the insert costs 4.3 s for one validation pass over all facts. Building the unique index costs more, because it sorts the 11.2M consolidated facts on six text and date columns.
