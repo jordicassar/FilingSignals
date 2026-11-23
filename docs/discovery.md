@@ -380,7 +380,7 @@ Many companies report both tags of a pair, so the coverage of a metric with seve
 **Decisions:**
 - Remove `SalesRevenueNet` from the tag map. Revenue uses `RevenueFromContractWithCustomerExcludingAssessedTax`, then `Revenues`.
 - Net income and equity use the parent-only tags first (`NetIncomeLoss`, `StockholdersEquity`). The consolidated tags are fallbacks only, and facts taken from them are flagged.
-- The sign rule follows the definitions, not `crdr` alone: assets, liabilities, cash, revenue, costs and capital expenditures must be zero or positive; net income, operating income, gross profit, equity, EPS and operating cash flow may take either sign.
+- The sign rule follows the definitions, not `crdr` alone: total assets and liabilities and equity must be positive, as in the proposal; current assets, liabilities, cash, revenue, costs and capital expenditures must be zero or positive; net income, operating income, gross profit, equity, EPS and operating cash flow may take either sign.
 - Metrics with no candidate tag for a filer stay missing and are counted per industry. They are not derived from other metrics (for example gross profit as revenue minus cost, or liabilities as liabilities and equity minus equity), which keeps every value as reported.
 
 ---

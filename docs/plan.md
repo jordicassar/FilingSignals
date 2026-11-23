@@ -140,14 +140,14 @@ Each phase, or each part of a larger phase, is built on its own branch:
   - [x] `clean.num` has a unique index on the fact key (`adsh, tag, version, ddate, qtrs, uom`) for consolidated facts only (`WHERE segments IS NULL AND coreg IS NULL`), which also serves `v_facts`.
   - [x] Identifier columns use `COLLATE "C"`, as in staging, so joins and indexes stay fast. Free-text columns such as company names keep the default.
 - [x] Insert from staging to clean. Rows that fail a type or constraint check go to `rejects` with a reason. Forms outside scope are filtered out and only counted in `audit_log`, not rejected.
-- [ ] Create `clean.metric_dictionary`: the 15 metrics, each with its period type, expected sign and expected unit.
-  - [ ] The expected unit is `USD` for every monetary metric, including diluted EPS, which the SEC stores as `USD` rather than `USD/shares`.
-  - [ ] Expected sign: zero or positive for assets, liabilities, cash, revenue, costs and capital expenditures; either sign for net income, operating income, gross profit, equity, EPS and operating cash flow.
-- [ ] Create `clean.tag_map`, a many-tags-to-one-metric lookup with a priority order, with foreign keys to the tag table and the dictionary.
-  - [ ] 19 tags: the proposal's candidates without `SalesRevenueNet`, which no loaded taxonomy defines.
-  - [ ] Revenue: `RevenueFromContractWithCustomerExcludingAssessedTax`, then `Revenues`.
-  - [ ] Net income and equity: the parent-only tag first (`NetIncomeLoss`, `StockholdersEquity`), the tag including noncontrolling interests as a flagged fallback.
-- [ ] Create `clean.sic_division`, holding the 10 ranges from the proposal.
+- [x] Create `clean.metric_dictionary`: the 15 metrics, each with its period type, expected sign and expected unit.
+  - [x] The expected unit is `USD` for every monetary metric, including diluted EPS, which the SEC stores as `USD` rather than `USD/shares`.
+  - [x] Expected sign, as in the proposal: positive for total assets and liabilities and equity; zero or positive for current assets, total and current liabilities, cash, revenue, cost of revenue and capital expenditures; either sign for net income, operating income, gross profit, equity, EPS and operating cash flow.
+- [x] Create `clean.tag_map`, a many-tags-to-one-metric lookup with a priority order, with foreign keys to the tag table and the dictionary.
+  - [x] 19 tags: the proposal's candidates without `SalesRevenueNet`, which no loaded taxonomy defines. Each tag is mapped for every taxonomy version it appears in (76 rows), because the tag table's key is `(tag, version)`.
+  - [x] Revenue: `RevenueFromContractWithCustomerExcludingAssessedTax`, then `Revenues`. Cost of revenue: `CostOfRevenue`, then `CostOfGoodsAndServicesSold`.
+  - [x] Net income and equity: the parent-only tag first (`NetIncomeLoss`, `StockholdersEquity`), the tag including noncontrolling interests as a fallback flagged by `includes_nci`.
+- [x] Create `clean.sic_division`, holding the 10 ranges from the proposal. Every SIC code among in-scope filers falls in one of them.
 - [ ] Create a `v_facts` view that:
   - [ ] keeps consolidated totals only (`segments IS NULL AND coreg IS NULL`)
   - [ ] keeps mapped tags only
@@ -171,6 +171,7 @@ Each phase, or each part of a larger phase, is built on its own branch:
 - **Repeated definitions:** `staging.tag` repeats each definition in every quarter's file, so the check view reads `SELECT DISTINCT` rows, and the 44,885 repeats are counted as filtered.
 - **Tickers:** the ticker file is one JSON document. The check view unpacks it with `jsonb_array_elements`, and each security counts as one input row.
 - **Prices:** the check view strips `.US`, renames `vol` to `volume`, and marks rows dated 2022–2025 as `in_window`; the rest are filtered.
+- **Lookup tables:** the dictionary and SIC divisions are typed in with `INSERT … VALUES`, and CHECK constraints catch invalid period types and sign rules. The tag map types each of the 19 mappings once in a `VALUES` list used as a table, and joins it to `clean.tag` to add a row for each taxonomy version. `tag_map` is dropped first, because it references both `clean.tag` and the dictionary.
 
 | Table | Rows in | Kept | Rejected | Filtered |
 |---|---|---|---|---|
