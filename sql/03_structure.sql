@@ -7,7 +7,9 @@
 \set ON_ERROR_STOP on
 \timing on
 
--- Drop clean tables, dependents first: tag_map depends on tag and metric_dictionary, num on sub
+-- Drop clean objects, dependents first: v_facts reads several tables, tag_map depends
+-- on tag and metric_dictionary, num on sub
+DROP VIEW IF EXISTS clean.v_facts;
 DROP TABLE IF EXISTS clean.tag_map;
 DROP TABLE IF EXISTS clean.num;
 DROP TABLE IF EXISTS clean.sub;
@@ -456,3 +458,37 @@ FROM (VALUES
     ('capex', 'PaymentsToAcquirePropertyPlantAndEquipment', 1, false)
 ) AS m (metric, tag, priority, includes_nci)
 JOIN clean.tag AS t ON t.tag = m.tag AND t.version LIKE 'us-gaap/%';
+
+-- Gather statistics on the lookup tables, so v_facts gets a good plan
+ANALYZE clean.metric_dictionary, clean.sic_division, clean.tag_map;
+
+-- clean.v_facts: consolidated facts of the 15 metrics, in the expected unit and
+-- period length, with their filing
+CREATE VIEW clean.v_facts AS SELECT
+    s.cik,
+    s.adsh,
+    s.form,
+    s.fy,
+    s.fp,
+    s.period,
+    s.filed,
+    s.sic,
+    tm.metric,
+    n.tag,
+    tm.priority,
+    tm.includes_nci,
+    n.ddate,
+    n.qtrs,
+    n.value
+FROM clean.num AS n
+JOIN clean.tag_map AS tm           ON tm.tag = n.tag AND tm.version = n.version
+JOIN clean.metric_dictionary AS d  ON d.metric = tm.metric
+JOIN clean.sub AS s                ON s.adsh = n.adsh
+WHERE n.segments IS NULL AND n.coreg IS NULL
+  AND n.uom = d.unit
+  AND n.value IS NOT NULL
+  AND ((d.period_type = 'I' AND n.qtrs = 0) OR (d.period_type = 'D' AND n.qtrs IN (1, 3, 4)));
+
+-- Facts in = kept + filtered (not consolidated, unmapped, other unit, no value, or other period length)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '03_structure.sql', 'structure', 'clean.v_facts', (SELECT count(*) FROM clean.num), (SELECT count(*) FROM clean.v_facts), 0, (SELECT count(*) FROM clean.num) - (SELECT count(*) FROM clean.v_facts);

@@ -148,13 +148,13 @@ Each phase, or each part of a larger phase, is built on its own branch:
   - [x] Revenue: `RevenueFromContractWithCustomerExcludingAssessedTax`, then `Revenues`. Cost of revenue: `CostOfRevenue`, then `CostOfGoodsAndServicesSold`.
   - [x] Net income and equity: the parent-only tag first (`NetIncomeLoss`, `StockholdersEquity`), the tag including noncontrolling interests as a fallback flagged by `includes_nci`.
 - [x] Create `clean.sic_division`, holding the 10 ranges from the proposal. Every SIC code among in-scope filers falls in one of them.
-- [ ] Create a `v_facts` view that:
-  - [ ] keeps consolidated totals only (`segments IS NULL AND coreg IS NULL`)
-  - [ ] keeps mapped tags only
-  - [ ] matches each metric's expected unit
-  - [ ] uses `qtrs = 0` for instant metrics, `qtrs = 1` for quarterly duration metrics and `qtrs = 4` for annual ones
-  - [ ] filters `qtrs = 2` and every value above 4, counting them in `audit_log`
-- [ ] Derive Q4 duration values as FY (`qtrs = 4`) minus 9 months (`qtrs = 3`). The 10-Qs cover Q1–Q3 only, so this is the only source of Q4 figures.
+- [x] Create a `v_facts` view that:
+  - [x] keeps consolidated totals only (`segments IS NULL AND coreg IS NULL`)
+  - [x] keeps mapped tags only
+  - [x] matches each metric's expected unit
+  - [x] keeps facts with a value only, so a fallback tag can fill in where the first tag has none
+  - [x] uses `qtrs = 0` for instant metrics, `qtrs = 1` for quarterly duration metrics and `qtrs = 4` for annual ones, and keeps `qtrs = 3` for deriving Q4 in Phase 4
+  - [x] filters `qtrs = 2` and every value above 4, counting them in `audit_log`
 
 **Done when:** every staging row is accounted for as kept, rejected or filtered, and the `audit_log` totals reconcile.
 
@@ -172,6 +172,7 @@ Each phase, or each part of a larger phase, is built on its own branch:
 - **Tickers:** the ticker file is one JSON document. The check view unpacks it with `jsonb_array_elements`, and each security counts as one input row.
 - **Prices:** the check view strips `.US`, renames `vol` to `volume`, and marks rows dated 2022–2025 as `in_window`; the rest are filtered.
 - **Lookup tables:** the dictionary and SIC divisions are typed in with `INSERT … VALUES`, and CHECK constraints catch invalid period types and sign rules. The tag map types each of the 19 mappings once in a `VALUES` list used as a table, and joins it to `clean.tag` to add a row for each taxonomy version. `tag_map` is dropped first, because it references both `clean.tag` and the dictionary.
+- **Facts view:** `clean.v_facts` joins `clean.num` to the tag map, the dictionary and `clean.sub`, and keeps 1.54M of the 24.0M facts. It is dropped before every table, because it reads four of them. The lookup tables are analyzed right after they are filled: without statistics, the planner assumed they were nearly empty, and the audit row's count of the view ran for more than 4 minutes instead of 13 seconds ([benchmarks.md](benchmarks.md)).
 
 | Table | Rows in | Kept | Rejected | Filtered |
 |---|---|---|---|---|
@@ -180,6 +181,7 @@ Each phase, or each part of a larger phase, is built on its own branch:
 | `clean.tag` | 739,205 | 694,320 | 0 | 44,885 (repeated definitions) |
 | `clean.tickers` | 10,419 | 10,419 | 0 | 0 |
 | `clean.prices` | 28,219,090 | 8,454,506 | 0 | 19,764,584 (outside 2022–2025) |
+| `clean.v_facts` | 24,046,216 | 1,543,939 | 0 | 22,502,277 (segment and co-registrant rows, unmapped tags, other units, missing values, other period lengths) |
 
 ## Phase 4: Clean
 
@@ -188,6 +190,7 @@ Each phase, or each part of a larger phase, is built on its own branch:
 - [ ] Deduplicate with `ROW_NUMBER() OVER (PARTITION BY cik, period, metric …)`, building two versions:
   - [ ] **latest** (`ORDER BY filed DESC`), used for `company_financials`
   - [ ] **original** (`ORDER BY filed ASC`), used for the return analysis
+- [ ] Derive Q4 duration values as FY (`qtrs = 4`) minus 9 months (`qtrs = 3`), separately in each version. The 10-Qs cover Q1–Q3 only, so this is the only source of Q4 figures for most companies. The nine-month value comes from the Q3 10-Q, a different filing that can be amended, so Q4 is derived after deduplication rather than in Phase 3: 94% of full-year net income facts have a matching nine-month fact. Where a 10-K reports Q4 directly (`qtrs = 1`), that value is used.
 - [ ] Pivot from long to wide (one row per company per period) with a CTE and `MAX(...) FILTER (WHERE metric = …)`.
 - [ ] Count missing values per metric and industry. Use `COALESCE` with the fallback tags in priority order. Metrics without a tag stay missing rather than being derived from other metrics; revenue is expected to be missing for about 28% of filers and cost of revenue for about half.
 - [ ] Use the period-end date and fiscal-year fields, not the file's quarter label.

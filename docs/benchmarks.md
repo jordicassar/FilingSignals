@@ -14,6 +14,7 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 8. [Query: tag coverage join](#query-tag-coverage-join)
 9. [Queries: prices and bridge](#queries-prices-and-bridge)
 10. [Structure: typed tables](#structure-typed-tables)
+11. [Structure: statistics on the lookup tables](#structure-statistics-on-the-lookup-tables)
 
 ## Summary
 
@@ -23,6 +24,7 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 | B-tree index on `num(adsh)` | 960 ms | 6.7 ms | About 140× faster lookup |
 | `COLLATE "C"` on identifier columns | 85.7 s | 14.8 s | 5.8× faster index build |
 | `maintenance_work_mem` 64 MB → 2 GB | 90.8 s | 85.7 s | No meaningful gain |
+| `ANALYZE` on the lookup tables before counting `v_facts` | Over 4 min (cancelled) | 12.6 s | Audit row finishes; the view alone counts in 1.7 s |
 
 The full pipeline loads 63.4M rows, builds three indexes and gathers statistics in 3 min 15 s.
 
@@ -204,3 +206,16 @@ The `clean.num` insert ranged from 1 min 32 s to 2 min 2 s across four runs, and
 | `clean.tickers` with its primary key | 1.1 MB |
 
 **Finding:** for `num` and `prices`, the rejects insert and the audit row write almost nothing but take about 40 s each table, because the check view is a plain view: every statement that reads it re-runs the scan of the 28M staging rows (and, for `num`, the join to `clean.sub`). Adding the foreign key after the insert costs 4.3 s for one validation pass over all facts. Building the unique index costs more, because it sorts the 11.2M consolidated facts on six text and date columns.
+
+## Structure: statistics on the lookup tables
+
+The `clean.v_facts` audit row counts `clean.num` and the view, which joins `clean.num` (24.0M rows) to `tag_map` (76 rows), `metric_dictionary` (15 rows) and `clean.sub`.
+
+| Version | Planner's view of the lookup tables | Plan | Time |
+|---|---|---|---|
+| Lookup tables never analyzed | `tag_map` about 640 rows, dictionary 4 rows (defaults) | Joins each consolidated USD fact to every dictionary row with the same unit before filtering by tag | Over 4 min, cancelled |
+| `ANALYZE` after filling them | 76 and 15 rows | Joins facts to `tag_map` first, then the dictionary, then `clean.sub`, all as hash joins | 12.6 s for the audit row; 1.7 s for `count(*)` on the view alone |
+
+**Finding:** a table that has just been created and filled has no statistics until it is analyzed, and the planner falls back on default guesses. Here it underestimated the dictionary and joined on the unit, which all 15 metrics share, so every USD fact was paired with every metric before the tag join removed almost all of them. With real row counts, it joins on the tag first, which leaves 1.5M facts. The script now analyzes the lookup tables immediately after inserting them, as it does for every other table. The audit row takes longer than the view's count because it counts `clean.num` and the view twice each.
+
+The full script, with this fix, ran in 4 min 27 s.
