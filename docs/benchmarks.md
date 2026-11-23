@@ -192,7 +192,7 @@ One run of `sql/03_structure.sql` building all five typed tables, timed with `\t
 | `ANALYZE`, all tables | | 2.1 s |
 | Full script | | 5 min 9 s |
 
-The `clean.num` insert ranged from 1 min 41 s to 2 min 2 s across three runs.
+The `clean.num` insert ranged from 1 min 32 s to 2 min 2 s across four runs, and its unique index from 21 s to 36 s. A later run that also built the three lookup tables took 4 min 16 s in total; the lookup tables (15, 10 and 76 rows) took under 15 ms together.
 
 | Object | Size |
 |---|---|
