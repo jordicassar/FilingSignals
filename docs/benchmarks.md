@@ -15,6 +15,7 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 9. [Queries: prices and bridge](#queries-prices-and-bridge)
 10. [Structure: typed tables](#structure-typed-tables)
 11. [Structure: statistics on the lookup tables](#structure-statistics-on-the-lookup-tables)
+12. [Clean: deduplication](#clean-deduplication)
 
 ## Summary
 
@@ -219,3 +220,20 @@ The `clean.v_facts` audit row counts `clean.num` and the view, which joins `clea
 **Finding:** a table that has just been created and filled has no statistics until it is analyzed, and the planner falls back on default guesses. Here it underestimated the dictionary and joined on the unit, which all 15 metrics share, so every USD fact was paired with every metric before the tag join removed almost all of them. With real row counts, it joins on the tag first, which leaves 1.5M facts. The script now analyzes the lookup tables immediately after inserting them, as it does for every other table. The audit row takes longer than the view's count because it counts `clean.num` and the view twice each.
 
 The full script, with this fix, ran in 4 min 27 s.
+
+## Clean: deduplication
+
+One run of `sql/04_clean.sql`, timed with `\timing` and `time psql`. Each version ranks the 1.54M facts of `clean.v_facts` with `ROW_NUMBER()` and keeps the first in each group.
+
+| Step | Rows | Time |
+|---|---|---|
+| `clean.facts_latest`: ranked insert | 863,839 | 11.4 s |
+| `clean.facts_latest`: audit row | 1,543,939 counted | 10.0 s |
+| `clean.facts_original`: ranked insert | 863,839 | 11.7 s |
+| `clean.facts_original`: audit row | 1,543,939 counted | 10.1 s |
+| `ANALYZE`, both tables | | 0.4 s |
+| Full script | | 43.6 s |
+
+Each table, with its primary key, takes 160 MB.
+
+**Finding:** each audit row takes almost as long as the insert it reports on, because `clean.v_facts` is a plain view: counting it twice re-runs its four-table join over `clean.num` twice. The script reads the view six times: once for each insert and twice for each audit row.
