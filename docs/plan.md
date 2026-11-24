@@ -187,17 +187,29 @@ Each phase, or each part of a larger phase, is built on its own branch:
 
 **Script:** `sql/04_clean.sql`
 
-- [ ] Deduplicate with `ROW_NUMBER() OVER (PARTITION BY cik, period, metric …)`, building two versions:
-  - [ ] **latest** (`ORDER BY filed DESC`), used for `company_financials`
-  - [ ] **original** (`ORDER BY filed ASC`), used for the return analysis
+- [x] Deduplicate with `ROW_NUMBER() OVER (PARTITION BY cik, metric, ddate, qtrs …)`, building two versions. A value is identified by company, metric, period end and period length; within one filing, the primary tag wins over its fallback (`priority` is the last sort key).
+  - [x] **latest** (`ORDER BY filed DESC, adsh DESC, priority`) in `clean.facts_latest`, used for `company_financials`
+  - [x] **original** (`ORDER BY filed ASC, adsh ASC, priority`) in `clean.facts_original`, used for the return analysis
 - [ ] Derive Q4 duration values as FY (`qtrs = 4`) minus 9 months (`qtrs = 3`), separately in each version. The 10-Qs cover Q1–Q3 only, so this is the only source of Q4 figures for most companies. The nine-month value comes from the Q3 10-Q, a different filing that can be amended, so Q4 is derived after deduplication rather than in Phase 3: 94% of full-year net income facts have a matching nine-month fact. Where a 10-K reports Q4 directly (`qtrs = 1`), that value is used.
 - [ ] Pivot from long to wide (one row per company per period) with a CTE and `MAX(...) FILTER (WHERE metric = …)`.
-- [ ] Count missing values per metric and industry. Use `COALESCE` with the fallback tags in priority order. Metrics without a tag stay missing rather than being derived from other metrics; revenue is expected to be missing for about 28% of filers and cost of revenue for about half.
+- [ ] Count missing values per metric and industry. The fallback tags are already applied by the deduplication ranking, so no separate `COALESCE` is needed. Metrics without a tag stay missing rather than being derived from other metrics; revenue is expected to be missing for about 28% of filers and cost of revenue for about half.
 - [ ] Use the period-end date and fiscal-year fields, not the file's quarter label.
 - [ ] Prices: count gaps per ticker. Closes of zero or less are already excluded by `clean.prices`' `CHECK (close > 0)`.
 - [ ] Outliers: flag one-day price moves over 50% and margins beyond ±1,000% using `PERCENT_RANK()`. Flag them, never delete them.
 
 **Done when:** each (cik, period) appears once in each version, and the outlier and missing-value counts are logged.
+
+**Implementation notes:**
+
+- **Two-level query:** a window function can't be filtered in the same query's `WHERE`, which runs before the numbering, so the row number is computed in a derived table and the outer query keeps `rn = 1`.
+- **Primary key on the identity:** both tables have `PRIMARY KEY (cik, metric, ddate, qtrs)`, so the database guarantees one row per value.
+
+| Table | Rows in | Kept | Filtered (duplicates) |
+|---|---|---|---|
+| `clean.facts_latest` | 1,543,939 | 863,839 | 680,100 |
+| `clean.facts_original` | 1,543,939 | 863,839 | 680,100 |
+
+Of the 863,839 values, 316,683 appear in more than one filing, so the two versions take them from different filings, and 33,288 have a different number in the two versions: a later filing restated or reclassified them.
 
 ## Phase 5: Improve
 
