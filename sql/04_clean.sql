@@ -218,32 +218,34 @@ CREATE TABLE clean.financials_latest (
     PRIMARY KEY (cik, ddate)
 );
 
+-- Pivot the quarterly series to one row per company and quarter end
 BEGIN;
 
--- Pivot: one row per company and quarter end; MAX picks the single value of each metric
+-- MAX picks each metric's single value per company and quarter, or NULL if it isn't reported
 INSERT INTO clean.financials_latest (
     cik, ddate,
     revenue, cost_of_revenue, gross_profit, operating_income, net_income, eps_diluted,
     total_assets, current_assets, total_liabilities, current_liabilities,
     stockholders_equity, liabilities_and_equity, cash, operating_cash_flow, capex
 )
-SELECT cik,
-       ddate,
-       MAX(value) FILTER (WHERE metric = 'revenue')                 AS revenue,
-       MAX(value) FILTER (WHERE metric = 'cost_of_revenue')         AS cost_of_revenue,
-       MAX(value) FILTER (WHERE metric = 'gross_profit')            AS gross_profit,
-       MAX(value) FILTER (WHERE metric = 'operating_income')        AS operating_income,
-       MAX(value) FILTER (WHERE metric = 'net_income')              AS net_income,
-       MAX(value) FILTER (WHERE metric = 'eps_diluted')             AS eps_diluted,
-       MAX(value) FILTER (WHERE metric = 'total_assets')            AS total_assets,
-       MAX(value) FILTER (WHERE metric = 'current_assets')          AS current_assets,
-       MAX(value) FILTER (WHERE metric = 'total_liabilities')       AS total_liabilities,
-       MAX(value) FILTER (WHERE metric = 'current_liabilities')     AS current_liabilities,
-       MAX(value) FILTER (WHERE metric = 'stockholders_equity')     AS stockholders_equity,
-       MAX(value) FILTER (WHERE metric = 'liabilities_and_equity')  AS liabilities_and_equity,
-       MAX(value) FILTER (WHERE metric = 'cash')                    AS cash,
-       MAX(value) FILTER (WHERE metric = 'operating_cash_flow')     AS operating_cash_flow,
-       MAX(value) FILTER (WHERE metric = 'capex')                   AS capex
+SELECT
+    cik,
+    ddate,
+    MAX(value) FILTER (WHERE metric = 'revenue')                 AS revenue,
+    MAX(value) FILTER (WHERE metric = 'cost_of_revenue')         AS cost_of_revenue,
+    MAX(value) FILTER (WHERE metric = 'gross_profit')            AS gross_profit,
+    MAX(value) FILTER (WHERE metric = 'operating_income')        AS operating_income,
+    MAX(value) FILTER (WHERE metric = 'net_income')              AS net_income,
+    MAX(value) FILTER (WHERE metric = 'eps_diluted')             AS eps_diluted,
+    MAX(value) FILTER (WHERE metric = 'total_assets')            AS total_assets,
+    MAX(value) FILTER (WHERE metric = 'current_assets')          AS current_assets,
+    MAX(value) FILTER (WHERE metric = 'total_liabilities')       AS total_liabilities,
+    MAX(value) FILTER (WHERE metric = 'current_liabilities')     AS current_liabilities,
+    MAX(value) FILTER (WHERE metric = 'stockholders_equity')     AS stockholders_equity,
+    MAX(value) FILTER (WHERE metric = 'liabilities_and_equity')  AS liabilities_and_equity,
+    MAX(value) FILTER (WHERE metric = 'cash')                    AS cash,
+    MAX(value) FILTER (WHERE metric = 'operating_cash_flow')     AS operating_cash_flow,
+    MAX(value) FILTER (WHERE metric = 'capex')                   AS capex
 FROM clean.quarters_latest
 GROUP BY cik, ddate;
 
@@ -256,12 +258,14 @@ SELECT
     (SELECT count(*) FROM clean.quarters_latest),
     (SELECT count(*) FROM clean.financials_latest),
     0,
-    (SELECT count(*) FROM clean.quarters_latest) - (SELECT count(*) FROM clean.financials_latest);
+    (SELECT count(*) FROM clean.quarters_latest)
+        - (SELECT count(*) FROM clean.financials_latest);
 
 COMMIT;
 
 -- Gather statistics for the planner
 ANALYZE clean.financials_latest;
+
 
 -- clean.quarters_original: one value per company, metric and quarter end, with Q4 derived where needed
 CREATE TABLE clean.quarters_original (
@@ -354,32 +358,34 @@ CREATE TABLE clean.financials_original (
     PRIMARY KEY (cik, ddate)
 );
 
+-- Pivot the quarterly series to one row per company and quarter end
 BEGIN;
 
--- Pivot: one row per company and quarter end; MAX picks the single value of each metric
+-- MAX picks each metric's single value per company and quarter, or NULL if it isn't reported
 INSERT INTO clean.financials_original (
     cik, ddate,
     revenue, cost_of_revenue, gross_profit, operating_income, net_income, eps_diluted,
     total_assets, current_assets, total_liabilities, current_liabilities,
     stockholders_equity, liabilities_and_equity, cash, operating_cash_flow, capex
 )
-SELECT cik,
-       ddate,
-       MAX(value) FILTER (WHERE metric = 'revenue')                 AS revenue,
-       MAX(value) FILTER (WHERE metric = 'cost_of_revenue')         AS cost_of_revenue,
-       MAX(value) FILTER (WHERE metric = 'gross_profit')            AS gross_profit,
-       MAX(value) FILTER (WHERE metric = 'operating_income')        AS operating_income,
-       MAX(value) FILTER (WHERE metric = 'net_income')              AS net_income,
-       MAX(value) FILTER (WHERE metric = 'eps_diluted')             AS eps_diluted,
-       MAX(value) FILTER (WHERE metric = 'total_assets')            AS total_assets,
-       MAX(value) FILTER (WHERE metric = 'current_assets')          AS current_assets,
-       MAX(value) FILTER (WHERE metric = 'total_liabilities')       AS total_liabilities,
-       MAX(value) FILTER (WHERE metric = 'current_liabilities')     AS current_liabilities,
-       MAX(value) FILTER (WHERE metric = 'stockholders_equity')     AS stockholders_equity,
-       MAX(value) FILTER (WHERE metric = 'liabilities_and_equity')  AS liabilities_and_equity,
-       MAX(value) FILTER (WHERE metric = 'cash')                    AS cash,
-       MAX(value) FILTER (WHERE metric = 'operating_cash_flow')     AS operating_cash_flow,
-       MAX(value) FILTER (WHERE metric = 'capex')                   AS capex
+SELECT
+    cik,
+    ddate,
+    MAX(value) FILTER (WHERE metric = 'revenue')                 AS revenue,
+    MAX(value) FILTER (WHERE metric = 'cost_of_revenue')         AS cost_of_revenue,
+    MAX(value) FILTER (WHERE metric = 'gross_profit')            AS gross_profit,
+    MAX(value) FILTER (WHERE metric = 'operating_income')        AS operating_income,
+    MAX(value) FILTER (WHERE metric = 'net_income')              AS net_income,
+    MAX(value) FILTER (WHERE metric = 'eps_diluted')             AS eps_diluted,
+    MAX(value) FILTER (WHERE metric = 'total_assets')            AS total_assets,
+    MAX(value) FILTER (WHERE metric = 'current_assets')          AS current_assets,
+    MAX(value) FILTER (WHERE metric = 'total_liabilities')       AS total_liabilities,
+    MAX(value) FILTER (WHERE metric = 'current_liabilities')     AS current_liabilities,
+    MAX(value) FILTER (WHERE metric = 'stockholders_equity')     AS stockholders_equity,
+    MAX(value) FILTER (WHERE metric = 'liabilities_and_equity')  AS liabilities_and_equity,
+    MAX(value) FILTER (WHERE metric = 'cash')                    AS cash,
+    MAX(value) FILTER (WHERE metric = 'operating_cash_flow')     AS operating_cash_flow,
+    MAX(value) FILTER (WHERE metric = 'capex')                   AS capex
 FROM clean.quarters_original
 GROUP BY cik, ddate;
 
@@ -392,7 +398,8 @@ SELECT
     (SELECT count(*) FROM clean.quarters_original),
     (SELECT count(*) FROM clean.financials_original),
     0,
-    (SELECT count(*) FROM clean.quarters_original) - (SELECT count(*) FROM clean.financials_original);
+    (SELECT count(*) FROM clean.quarters_original)
+        - (SELECT count(*) FROM clean.financials_original);
 
 COMMIT;
 
