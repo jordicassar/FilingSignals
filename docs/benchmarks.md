@@ -236,4 +236,18 @@ One run of `sql/04_clean.sql`, timed with `\timing` and `time psql`. Each versio
 
 Each table, with its primary key, takes 160 MB.
 
+A later run added the quarterly series and the pivot for both versions (49.5 s in total):
+
+| Step, per version | Rows | Time |
+|---|---|---|
+| `quarters_*`: reported quarters | 637,710 | 2.1 s |
+| `quarters_*`: derived Q4 (self-join) | 59,166 | 0.6 s |
+| `quarters_*`: two audit rows | | 0.5 s |
+| `financials_*`: pivot | 86,002 | 0.7 s |
+| `financials_*`: audit row | | 0.07 s |
+
+`quarters_*` take 89 MB each and `financials_*` 12 MB each.
+
+**Finding:** these steps read the deduplicated tables, not the view, so each takes about a second, and their audit rows a fraction of one. The 40 s spent on deduplication's audit rows comes entirely from re-running `clean.v_facts`.
+
 **Finding:** each audit row takes almost as long as the insert it reports on, because `clean.v_facts` is a plain view: counting it twice re-runs its four-table join over `clean.num` twice. The script reads the view six times: once for each insert and twice for each audit row.

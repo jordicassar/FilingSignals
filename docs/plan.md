@@ -190,8 +190,11 @@ Each phase, or each part of a larger phase, is built on its own branch:
 - [x] Deduplicate with `ROW_NUMBER() OVER (PARTITION BY cik, metric, ddate, qtrs …)`, building two versions. A value is identified by company, metric, period end and period length; within one filing, the primary tag wins over its fallback (`priority` is the last sort key).
   - [x] **latest** (`ORDER BY filed DESC, adsh DESC, priority`) in `clean.facts_latest`, used for `company_financials`
   - [x] **original** (`ORDER BY filed ASC, adsh ASC, priority`) in `clean.facts_original`, used for the return analysis
-- [ ] Derive Q4 duration values as FY (`qtrs = 4`) minus 9 months (`qtrs = 3`), separately in each version. The 10-Qs cover Q1–Q3 only, so this is the only source of Q4 figures for most companies. The nine-month value comes from the Q3 10-Q, a different filing that can be amended, so Q4 is derived after deduplication rather than in Phase 3: 94% of full-year net income facts have a matching nine-month fact. Where a 10-K reports Q4 directly (`qtrs = 1`), that value is used.
-- [ ] Pivot from long to wide (one row per company per period) with a CTE and `MAX(...) FILTER (WHERE metric = …)`.
+- [x] Derive Q4 duration values as FY (`qtrs = 4`) minus 9 months (`qtrs = 3`), separately in each version, into `clean.quarters_latest` and `clean.quarters_original`. The 10-Qs cover Q1–Q3 only, so this is the only source of Q4 figures for most companies. The nine-month value comes from the Q3 10-Q, a different filing that can be amended, so Q4 is derived after deduplication rather than in Phase 3.
+  - [x] The nine-month value must end 84 to 98 days before the full year, which allows for 52/53-week fiscal years; no full-year value matches more than one.
+  - [x] Where a 10-K reports Q4 directly (`qtrs = 1`), that value is used and nothing is derived.
+  - [x] Diluted EPS is never derived: per-share amounts can't be subtracted, because the share count changes during the year. EPS gets a Q4 only where a 10-K reports one.
+- [x] Pivot from long to wide (one row per company per quarter end) with `MAX(value) FILTER (WHERE metric = …)` per metric, into `clean.financials_latest` and `clean.financials_original`.
 - [ ] Count missing values per metric and industry. The fallback tags are already applied by the deduplication ranking, so no separate `COALESCE` is needed. Metrics without a tag stay missing rather than being derived from other metrics; revenue is expected to be missing for about 28% of filers and cost of revenue for about half.
 - [ ] Use the period-end date and fiscal-year fields, not the file's quarter label.
 - [ ] Prices: count gaps per ticker. Closes of zero or less are already excluded by `clean.prices`' `CHECK (close > 0)`.
@@ -210,6 +213,17 @@ Each phase, or each part of a larger phase, is built on its own branch:
 | `clean.facts_original` | 1,543,939 | 863,839 | 680,100 |
 
 Of the 863,839 values, 316,683 appear in more than one filing, so the two versions take them from different filings, and 33,288 have a different number in the two versions: a later filing restated or reclassified them.
+
+- **Quarterly series:** instant metrics keep their quarter-end values (`qtrs = 0`) and duration metrics their one-quarter values (`qtrs = 1`); derived Q4s are added with `source = 'derived'`, skipping any quarter already reported (`NOT EXISTS`). Because a derived Q4 is built from two facts, it gets its own audit row.
+- **Pivot:** `GROUP BY cik, ddate` collapses up to 15 rows into one; `MAX(value) FILTER (…)` picks each metric's single value, or NULL where it isn't reported, so missing stays missing.
+
+| Table (each version) | Rows in | Kept | Filtered |
+|---|---|---|---|
+| `quarters_*`, reported | 863,839 | 637,710 | 226,129 (nine-month and full-year facts) |
+| `quarters_*`, derived Q4 | 105,751 | 59,166 | 46,585 (Q4 already reported, or no nine-month value) |
+| `financials_*` | 696,876 | 86,002 | 610,874 (merged into one row per company and quarter) |
+
+`financials_latest` holds 86,002 company-quarters for 6,852 companies. Revenue is present in 47,034 of them and net income in 69,284.
 
 ## Phase 5: Improve
 
