@@ -195,10 +195,10 @@ Each phase, or each part of a larger phase, is built on its own branch:
   - [x] Where a 10-K reports Q4 directly (`qtrs = 1`), that value is used and nothing is derived.
   - [x] Diluted EPS is never derived: per-share amounts can't be subtracted, because the share count changes during the year. EPS gets a Q4 only where a 10-K reports one.
 - [x] Pivot from long to wide (one row per company per quarter end) with `MAX(value) FILTER (WHERE metric = …)` per metric, into `clean.financials_latest` and `clean.financials_original`.
-- [ ] Count missing values per metric and industry. The fallback tags are already applied by the deduplication ranking, so no separate `COALESCE` is needed. Metrics without a tag stay missing rather than being derived from other metrics; revenue is expected to be missing for about 28% of filers and cost of revenue for about half.
-- [ ] Use the period-end date and fiscal-year fields, not the file's quarter label.
-- [ ] Prices: count gaps per ticker. Closes of zero or less are already excluded by `clean.prices`' `CHECK (close > 0)`.
-- [ ] Outliers: flag one-day price moves over 50% and margins beyond ±1,000% using `PERCENT_RANK()`. Flag them, never delete them.
+- [x] Count missing values per metric and industry into `clean.missing_values`. The fallback tags are already applied by the deduplication ranking, so no separate `COALESCE` is needed. Metrics without a tag stay missing rather than being derived from other metrics.
+- [x] Use the period-end date and fiscal-year fields, not the file's quarter label: every table is keyed on `ddate`, and the facts carry the filing's `fy` and `fp`.
+- [x] Prices: count gaps per ticker into `clean.price_gaps`. Closes of zero or less are already excluded by `clean.prices`' `CHECK (close > 0)`.
+- [x] Outliers: flag one-day price moves over 50% and margins beyond ±1,000% into `clean.outliers`, with each margin's `PERCENT_RANK()` among all margins. Flag them, never delete them.
 
 **Done when:** each (cik, period) appears once in each version, and the outlier and missing-value counts are logged.
 
@@ -224,6 +224,19 @@ Of the 863,839 values, 316,683 appear in more than one filing, so the two versio
 | `financials_*` | 696,876 | 86,002 | 610,874 (merged into one row per company and quarter) |
 
 `financials_latest` holds 86,002 company-quarters for 6,852 companies. Revenue is present in 47,034 of them and net income in 69,284.
+
+- **Missing values:** a CTE gives each company-quarter its division (from the filing's SIC, "Unclassified" where there is none), a `CROSS JOIN` with the dictionary pairs it with all 15 metrics, and a `LEFT JOIN` to `quarters_latest` leaves the value NULL where the metric is missing. The audit row checks that the 15 × 86,002 pairs are all counted.
+- **Price gaps:** a ticker's expected days are SPY's trading days between its first and last price, so a ticker that lists or delists mid-window isn't counted as missing outside its own range.
+- **Outliers:** `LAG(close)` over each ticker's dates gives the one-day change. `PERCENT_RANK()` is computed in a derived table over all margins before the outer `WHERE` keeps the extremes, so the rank places each outlier among every company-quarter, not only among the other outliers. The primary key `(kind, entity, date)` allows one flag per value.
+
+| Table | Rows in | Kept | Filtered |
+|---|---|---|---|
+| `missing_values` | 1,290,030 (company-quarter × metric pairs) | 1,290,030, in 150 rows (15 metrics × 10 divisions) | 0 |
+| `price_gaps` | 11,114 tickers | 11,114 | 0 |
+| `outliers`, price moves | 8,443,392 (days with a previous close) | 6,009 flagged | 8,437,383 within ±50% |
+| `outliers`, margins | 44,254 (revenue > 0 and net income reported) | 3,618 flagged | 40,636 within ±1,000% |
+
+The findings from these tables (structurally missing metrics, quarterly cash flows, price gaps and the largest moves) are in [discovery.md](discovery.md#8-data-quality-after-cleaning).
 
 ## Phase 5: Improve
 
