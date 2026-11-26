@@ -1,6 +1,6 @@
 # Discovery
 
-Findings from profiling the raw data before any cleaning. Every number comes from `sql/02_discover.sql`, run against the staging tables loaded by `sql/01_load.sql`, unless marked as found during loading or as a supplementary check. Each section ends with the decisions it leads to in later phases.
+Findings from profiling the raw data before any cleaning. Every number comes from `sql/02_discover.sql`, run against the staging tables loaded by `sql/01_load.sql`, unless marked as found during loading or as a supplementary check. Section 8 is the exception: it reports what the quality tables built by `sql/04_clean.sql` measured on the cleaned data. Each section ends with the decisions it leads to in later phases.
 
 ## Contents
 
@@ -13,6 +13,7 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 7. [5. Tag definitions and coverage](#5-tag-definitions-and-coverage)
 8. [6. Prices](#6-prices)
 9. [7. Ticker bridge and industry codes](#7-ticker-bridge-and-industry-codes)
+10. [8. Data quality after cleaning](#8-data-quality-after-cleaning)
 
 ## Summary
 
@@ -29,6 +30,8 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 - Prices are complete and valid: 28.2M rows with no missing values, bad dates or non-positive closes. SPY has all 562 trading days from January 2023 to March 2025, and 30% of rows fall in the 2022–2025 window.
 - 66.8% of in-scope filers have a ticker, and 56.2% have one with Stooq prices. The gap is coverage, not format: Stooq omits OTC securities, and ticker formats match once `.US` is stripped.
 - 172 in-scope filers have no SIC code and 525 are SPACs (SIC 6770); 198 changed SIC during the window, most of them SPACs after a merger.
+- After cleaning, gross profit is missing in 96.8% of finance company-quarters, and the filers with no SIC code (business development companies and credit funds) report no revenue at all: these gaps are structural. Quarterly operating cash flow and capex exist only for Q1 and Q4, because cash-flow statements are year to date.
+- 3,667 of 11,114 tickers have gaps in their price history; 6,009 one-day moves beyond ±50% and 3,618 margins beyond ±1,000% are flagged, not removed.
 
 ---
 
@@ -481,3 +484,84 @@ Every SIC code present is a four-digit number. A SPAC that merges with an operat
 - The return analysis covers exchange-listed companies only. This limitation is stated with the results in `analysis.md`.
 - Industry comes from each filing's own `sub.sic`, not one code per company, so a SPAC's filings before its merger are classified as SPAC and its later filings by the new industry.
 - SPAC filings are flagged and excluded from the division margins (RQ1), or reported separately; filings with no SIC are grouped as "Unclassified".
+
+---
+
+## 8. Data quality after cleaning
+
+**Question:** once the facts are deduplicated and pivoted, which metrics are missing and where, how complete is each ticker's price history, and which values are extreme?
+
+Measured by `clean.missing_values`, `clean.price_gaps` and `clean.outliers` in `sql/04_clean.sql`, over the 86,002 company-quarters in `clean.financials_latest` and the 2022–2025 prices.
+
+### Missing values by metric
+
+| Metric | Missing | Share of 86,002 |
+|---|---|---|
+| Capital expenditures | 67,523 | 78.5% |
+| Gross profit | 60,909 | 70.8% |
+| Cost of revenue | 54,974 | 63.9% |
+| Operating cash flow | 54,912 | 63.8% |
+| Current liabilities | 42,327 | 49.2% |
+| Current assets | 42,260 | 49.1% |
+| Diluted EPS | 40,106 | 46.6% |
+| Revenue | 38,968 | 45.3% |
+| Cash | 38,717 | 45.0% |
+| Total liabilities | 37,297 | 43.4% |
+| Operating income | 33,110 | 38.5% |
+| Liabilities and equity | 31,562 | 36.7% |
+| Total assets | 29,808 | 34.7% |
+| Net income | 16,718 | 19.4% |
+| Stockholders' equity | 3,963 | 4.6% |
+
+Balance-sheet metrics are missing more often here than their filer coverage in section 5 suggests, because 38,114 of the company-quarters (44.3%) are not the period of any filing in the window. They come only from the prior-year columns of later filings, mostly 2022 quarters, and a 10-Q's prior-year columns repeat the income statement but not the balance sheet. Of the 29,808 company-quarters without total assets, 29,450 are such comparative-only quarters; among quarters that a filing reports as its own period, total assets is missing in 358 of 47,888 (0.7%).
+
+### Structurally missing metrics
+
+| Division | Company-quarters | Gross profit missing | Current assets missing | Revenue missing |
+|---|---|---|---|---|
+| Finance, insurance, real estate | 20,908 | 96.8% | 80.3% | 64.7% |
+| Unclassified (no SIC) | 1,995 | 100% | 99.6% | 100% |
+| Manufacturing | 31,981 | 56.0% | 36.4% | 40.8% |
+| Services | 15,565 | 63.0% | 38.8% | 32.0% |
+
+- **Finance:** banks and insurers don't present gross profit or a current/non-current split, as expected in the proposal.
+- **No SIC code:** all 172 such filers are business development companies, private credit funds and similar investment vehicles (166 have a word such as *BDC*, *lending*, *credit*, *capital* or *fund* in their name, and the other six are similar lenders). They report investment income, which none of the revenue tags covers, so revenue, gross profit and current assets are absent by design.
+
+### Quarterly cash flows
+
+Cash-flow statements in 10-Qs are year to date: the Q2 filing reports six months and the Q3 filing nine. The quarterly series keeps one-quarter values only, so operating cash flow and capex have a value for Q1 (where three months is the year to date) and for Q4 (derived as full year minus nine months), but rarely for Q2 and Q3.
+
+| Metric | Reported one-quarter values | Derived Q4 values |
+|---|---|---|
+| Operating cash flow | 18,751 | 12,339 |
+| Capital expenditures | 11,000 | 7,479 |
+
+### Price gaps
+
+| Check | Result |
+|---|---|
+| Tickers | 11,114 |
+| Tickers with at least one missing day | 3,667 (33.0%) |
+| Missing days in total | 166,756 of 8,621,262 expected (1.9%) |
+| Median gap, tickers with gaps | 13 days |
+| Largest gap | 766 days |
+| SPY | 0 missing |
+
+Expected days are SPY's trading days between each ticker's first and last price, so listings and delistings within the window don't count as gaps.
+
+### Outliers
+
+| Kind | Flagged | Entities | Range |
+|---|---|---|---|
+| One-day price move beyond ±50% | 6,009 (4,911 up, 1,098 down) | 1,545 tickers | −100.0% to +364,346% |
+| Margin beyond ±1,000% | 3,618 (3,246 below, 372 above) | 885 companies | Net income from −4,177,940 to 117,762 times revenue |
+
+- **Test symbol:** the largest moves belong to `ZVZZT`, Nasdaq's test symbol, which accounts for 287 of the flagged moves. It isn't in the SEC ticker file, so the bridge drops it.
+- **Margins:** most extreme margins are losses over very small revenue. The median quarterly revenue behind a flagged negative margin is $81,175, against $110.8M for all company-quarters with revenue. The flagged negative margins rank in the bottom 7.3% of all 44,254 margins and the positive ones in the top 0.9%.
+
+**Decisions:**
+- Gross profit, current assets and revenue missing for finance and no-SIC filers are reported as structurally missing, not as data-quality failures.
+- Missing-value shares are read against the quarters a filing reports as its own period; the prior-year comparative quarters are kept, because they supply the year-over-year comparisons in Phase 5.
+- Quarterly operating cash flow and capex aren't derived for Q2 and Q3 from differences of year-to-date values: they stay missing, which keeps every value as reported.
+- A return window that runs past a ticker's last price is NULL and counted, never computed over a shorter window.
+- Return windows that contain a flagged price move are excluded from the return analysis. Outliers stay in the clean tables.

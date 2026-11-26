@@ -16,6 +16,7 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 10. [Structure: typed tables](#structure-typed-tables)
 11. [Structure: statistics on the lookup tables](#structure-statistics-on-the-lookup-tables)
 12. [Clean: deduplication](#clean-deduplication)
+13. [Clean: quality tables](#clean-quality-tables)
 
 ## Summary
 
@@ -251,3 +252,22 @@ A later run added the quarterly series and the pivot for both versions (49.5 s i
 **Finding:** these steps read the deduplicated tables, not the view, so each takes about a second, and their audit rows a fraction of one. The 40 s spent on deduplication's audit rows comes entirely from re-running `clean.v_facts`.
 
 **Finding:** each audit row takes almost as long as the insert it reports on, because `clean.v_facts` is a plain view: counting it twice re-runs its four-table join over `clean.num` twice. The script reads the view six times: once for each insert and twice for each audit row.
+
+## Clean: quality tables
+
+The full run of `sql/04_clean.sql`, adding the three quality tables to the deduplication, quarterly series and pivot, took 1 min 12 s.
+
+| Step | Reads | Rows written | Time |
+|---|---|---|---|
+| `missing_values`: insert | 86,002 company-quarters × 15 metrics | 150 | 1.6 s |
+| `missing_values`: audit row | | | 0.01 s |
+| `price_gaps`: insert | 8.45M prices, joined to SPY's dates | 11,114 | 4.4 s |
+| `price_gaps`: audit row | 8.45M prices (`count(DISTINCT ticker)`) | | 0.8 s |
+| `outliers`: price moves (`LAG`) | 8.45M prices | 6,009 | 6.4 s |
+| `outliers`: margins (`PERCENT_RANK`) | 44,254 margins | 3,618 | 0.05 s |
+| `outliers`: price-move audit row | 8.45M prices, twice | | 2.0 s |
+| `outliers`: margin audit row | | | 0.02 s |
+
+The three tables together take about 2 MB.
+
+**Finding:** the quality steps cost about 15 s of the 72 s, and almost all of it is in the steps that read `clean.prices`; the steps that read the 86,002-row `financials_latest` finish in well under two seconds. The deduplication's inserts and audit rows over `clean.v_facts` still take 46 s, about two thirds of the script.

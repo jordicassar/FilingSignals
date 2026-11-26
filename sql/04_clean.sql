@@ -13,7 +13,9 @@ DROP TABLE IF EXISTS clean.quarters_latest;
 DROP TABLE IF EXISTS clean.financials_latest;
 DROP TABLE IF EXISTS clean.quarters_original;
 DROP TABLE IF EXISTS clean.financials_original;
-
+DROP TABLE IF EXISTS clean.missing_values;
+DROP TABLE IF EXISTS clean.price_gaps;
+DROP TABLE IF EXISTS clean.outliers;
 
 -- clean.facts_latest: one value per company, metric and period, from the newest filing
 CREATE TABLE clean.facts_latest (
@@ -405,3 +407,172 @@ COMMIT;
 
 -- Gather statistics for the planner
 ANALYZE clean.financials_original;
+
+
+-- clean.missing_values: per metric and SIC division, how many company-quarters lack the metric
+CREATE TABLE clean.missing_values (
+    metric                  TEXT COLLATE "C"    NOT NULL,
+    division                TEXT COLLATE "C"    NOT NULL,
+    company_quarters        BIGINT              NOT NULL,
+    missing                 BIGINT              NOT NULL,
+    missing_pct             NUMERIC             NOT NULL,
+    PRIMARY KEY (metric, division)
+);
+
+-- Measure missing values per metric and division
+BEGIN;
+
+-- Pair every company-quarter with every metric; count the pairs with no value
+INSERT INTO clean.missing_values (metric, division, company_quarters, missing, missing_pct)
+WITH cq AS (
+    SELECT f.cik, f.ddate, COALESCE(d.division, 'Unclassified') AS division
+    FROM clean.financials_latest AS f
+    JOIN (SELECT cik, ddate, max(sic) AS sic FROM clean.facts_latest GROUP BY cik, ddate) AS s
+        USING (cik, ddate)
+    LEFT JOIN clean.sic_division AS d ON s.sic BETWEEN d.sic_from AND d.sic_to
+)
+SELECT
+    m.metric,
+    cq.division,
+    count(*),
+    count(*) - count(q.value),
+    round(100.0 * (count(*) - count(q.value)) / count(*), 1)
+FROM cq
+CROSS JOIN clean.metric_dictionary AS m
+LEFT JOIN clean.quarters_latest AS q
+    ON q.cik = cq.cik AND q.ddate = cq.ddate AND q.metric = m.metric
+GROUP BY m.metric, cq.division;
+
+-- Pairs in (company-quarters x metrics) = pairs counted in the table
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '04_clean.sql',
+    'clean',
+    'clean.missing_values',
+    (SELECT count(*) FROM clean.financials_latest) * (SELECT count(*) FROM clean.metric_dictionary),
+    (SELECT sum(company_quarters) FROM clean.missing_values),
+    0,
+    0;
+
+COMMIT;
+
+-- Gather statistics for the planner
+ANALYZE clean.missing_values;
+
+
+-- clean.price_gaps: per ticker, the trading days missing between its first and last price
+CREATE TABLE clean.price_gaps (
+    ticker                  TEXT COLLATE "C"    PRIMARY KEY,
+    first_date              DATE                NOT NULL,
+    last_date               DATE                NOT NULL,
+    trading_days            INTEGER             NOT NULL,
+    expected_days           INTEGER             NOT NULL,
+    missing_days            INTEGER             NOT NULL CHECK (missing_days >= 0)
+);
+
+-- Measure gaps in each ticker's price history
+BEGIN;
+
+-- Expected days = SPY trading days between the ticker's first and last price
+INSERT INTO clean.price_gaps (ticker, first_date, last_date, trading_days, expected_days, missing_days)
+WITH spy AS (
+    SELECT date FROM clean.prices WHERE ticker = 'SPY'
+),
+t AS (
+    SELECT ticker, min(date) AS first_date, max(date) AS last_date, count(*) AS trading_days
+    FROM clean.prices
+    GROUP BY ticker
+)
+SELECT
+    t.ticker,
+    t.first_date,
+    t.last_date,
+    t.trading_days,
+    count(spy.date),
+    count(spy.date) - t.trading_days
+FROM t
+JOIN spy ON spy.date BETWEEN t.first_date AND t.last_date
+GROUP BY t.ticker, t.first_date, t.last_date, t.trading_days;
+
+-- Tickers in = one gap row per ticker
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '04_clean.sql',
+    'clean',
+    'clean.price_gaps',
+    (SELECT count(DISTINCT ticker) FROM clean.prices),
+    (SELECT count(*) FROM clean.price_gaps),
+    0,
+    0;
+
+COMMIT;
+
+-- Gather statistics for the planner
+ANALYZE clean.price_gaps;
+
+
+-- clean.outliers: extreme price moves and margins, flagged for review, never deleted
+CREATE TABLE clean.outliers (
+    kind                    TEXT COLLATE "C"    NOT NULL CHECK (kind IN ('price_move', 'margin')),
+    entity                  TEXT COLLATE "C"    NOT NULL,
+    date                    DATE                NOT NULL,
+    value                   NUMERIC             NOT NULL,
+    pct_rank                NUMERIC             NULL,
+    PRIMARY KEY (kind, entity, date)
+);
+
+-- Flag extreme values for review; nothing is deleted
+BEGIN;
+
+-- Price moves: close-to-close change from the ticker's previous trading day beyond ±50%
+INSERT INTO clean.outliers (kind, entity, date, value)
+SELECT 'price_move', ticker, date, change
+FROM (
+    SELECT
+        ticker,
+        date,
+        close / LAG(close) OVER (PARTITION BY ticker ORDER BY date) - 1 AS change
+    FROM clean.prices
+) AS moves
+WHERE abs(change) > 0.5;
+
+-- Margins: quarterly net income over revenue beyond ±1,000%, ranked among all margins
+INSERT INTO clean.outliers (kind, entity, date, value, pct_rank)
+SELECT 'margin', cik::text, ddate, margin, pct_rank
+FROM (
+    SELECT
+        cik,
+        ddate,
+        net_income / revenue AS margin,
+        PERCENT_RANK() OVER (ORDER BY net_income / revenue) AS pct_rank
+    FROM clean.financials_latest
+    WHERE revenue > 0 AND net_income IS NOT NULL
+) AS margins
+WHERE abs(margin) > 10;
+
+-- Price moves checked = flagged + not flagged
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '04_clean.sql',
+    'clean',
+    'clean.outliers (price moves)',
+    (SELECT count(*) FROM clean.prices) - (SELECT count(DISTINCT ticker) FROM clean.prices),
+    (SELECT count(*) FROM clean.outliers WHERE kind = 'price_move'),
+    0,
+    ((SELECT count(*) FROM clean.prices) - (SELECT count(DISTINCT ticker) FROM clean.prices)) - (SELECT count(*) FROM clean.outliers WHERE kind = 'price_move');
+
+-- Margins checked = flagged + not flagged
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '04_clean.sql',
+    'clean',
+    'clean.outliers (margins)',
+    (SELECT count(*) FROM clean.financials_latest WHERE revenue > 0 AND net_income IS NOT NULL),
+    (SELECT count(*) FROM clean.outliers WHERE kind = 'margin'),
+    0,
+    (SELECT count(*) FROM clean.financials_latest WHERE revenue > 0 AND net_income IS NOT NULL) - (SELECT count(*) FROM clean.outliers WHERE kind = 'margin');
+
+COMMIT;
+
+-- Gather statistics for the planner
+ANALYZE clean.outliers;
