@@ -343,7 +343,7 @@ The findings from these checks are in [discovery.md](discovery.md#10-validation)
   - [x] `company_financials`, using the latest values, with sign-rule rejects published as NULL and the formula-check flags beside them
   - [x] `filing_returns`, using the originally filed values
   - [x] `data_quality_report`, showing completeness, validity, consistency and match rate by industry and filing quarter, with SPACs as their own group
-- [ ] Create `reporting.data_dictionary`, describing each column of each view.
+- [x] Create `reporting.data_dictionary`, describing each column of each view: 70 columns, with names, order and types read from `information_schema` so they always match the views, and a unit and description for each.
 - [ ] Create an `analyst` role with `GRANT SELECT` on `reporting` only.
 - [ ] Export each view to CSV with `\copy (SELECT …) TO 'exports/…csv' CSV HEADER`, after deciding whether `exports/` is committed or ignored.
 - [ ] Supabase:
