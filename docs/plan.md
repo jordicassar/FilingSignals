@@ -299,10 +299,10 @@ Prices extending into 2025 leave no filing short of a full 60-day window.
 - [x] Use CHECK constraints for single-row rules: identifier formats, allowed forms and `fp`, NOT NULLs. These are built into the typed tables in Phase 3 and recorded as rules R01–R03.
 - [ ] Use validation queries or triggers for rules that need other tables, sending failures to `rejects`:
   - [x] The dictionary-driven sign rule, checked on both quarterly versions: failing values go to `rejects` and stay in the tables, so the published views can exclude them
-  - [ ] No look-ahead: the window start is after `sub.filed`
-- [ ] Formula checks. Failures are flagged, not deleted.
-  - [ ] Assets = liabilities and equity, within 1%
-  - [ ] Gross profit = revenue − cost of revenue, within 1%
+  - [x] No look-ahead: the window start is after `sub.filed`, checked against `clean.sub` itself, not only the copy in `filing_returns`
+- [x] Formula checks on both versions of the financials, into `clean.validation_failures`. Failures are flagged, not deleted.
+  - [x] Assets = liabilities and equity, within 1%
+  - [x] Gross profit = revenue − cost of revenue, within 1%
 - [ ] Write the validation results back into the "failed validation" flag from Phase 5.
 - [ ] Join coverage queries:
   - [ ] Share of filers with a ticker

@@ -6,7 +6,8 @@
 \set ON_ERROR_STOP on
 \timing on
 
--- Drop this script's tables
+-- Drop this script's tables, validation_failures first because it references validation_rules
+DROP TABLE IF EXISTS clean.validation_failures;
 DROP TABLE IF EXISTS clean.validation_rules;
 
 -- clean.validation_rules: every check from the proposal, how it is enforced and where
@@ -158,3 +159,153 @@ SELECT
 FROM quarters_original_checked;
 
 COMMIT;
+
+
+-- R11 no look-ahead: each return window's start is checked against the filing date in clean.sub,
+-- not only the copy of it in clean.filing_returns, since a CHECK can't reference another table
+
+-- Send look-ahead failures to rejects
+BEGIN;
+
+-- Clear rejects from earlier runs of this step
+DELETE FROM clean.rejects
+WHERE stage = 'validate' AND source_table = 'clean.filing_returns';
+
+-- Windows that start on or before the filing date, or whose filing date doesn't match clean.sub
+INSERT INTO clean.rejects (stage, source_table, row_key, reason, raw_row)
+SELECT
+    'validate',
+    'clean.filing_returns',
+    r.adsh,
+    CASE
+        WHEN r.filed <> s.filed THEN 'filed_mismatch'
+        ELSE 'start_not_after_filed'
+    END,
+    to_jsonb(r)
+FROM clean.filing_returns AS r
+JOIN clean.sub AS s ON s.adsh = r.adsh
+WHERE r.start_date IS NOT NULL
+  AND (r.start_date <= s.filed OR r.filed <> s.filed);
+
+-- Windows checked = kept + rejected
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '06_validate.sql',
+    'validate',
+    'clean.filing_returns (no look-ahead)',
+    (SELECT count(*) FROM clean.filing_returns WHERE start_date IS NOT NULL),
+    (SELECT count(*) FROM clean.filing_returns WHERE start_date IS NOT NULL)
+        - (SELECT count(*) FROM clean.rejects
+           WHERE stage = 'validate' AND source_table = 'clean.filing_returns'),
+    (SELECT count(*) FROM clean.rejects WHERE stage = 'validate' AND source_table = 'clean.filing_returns'),
+    0;
+
+COMMIT;
+
+
+-- clean.validation_failures: company-quarters that fail a formula check, flagged for review, never deleted
+CREATE TABLE clean.validation_failures (
+    rule_id         TEXT COLLATE "C"    NOT NULL REFERENCES clean.validation_rules (rule_id),
+    version         TEXT COLLATE "C"    NOT NULL CHECK (version IN ('latest', 'original')),
+    cik             BIGINT              NOT NULL,
+    ddate           DATE                NOT NULL,
+    expected        NUMERIC             NOT NULL,
+    actual          NUMERIC             NOT NULL,
+    gap_pct         NUMERIC             NULL,
+    PRIMARY KEY (rule_id, version, cik, ddate)
+);
+
+-- Run the formula checks on both versions of the financials
+BEGIN;
+
+-- R07: liabilities and equity should equal total assets within 1% of total assets
+INSERT INTO clean.validation_failures (rule_id, version, cik, ddate, expected, actual, gap_pct)
+SELECT
+    'R07',
+    version,
+    cik,
+    ddate,
+    total_assets,
+    liabilities_and_equity,
+    CASE WHEN total_assets <> 0
+         THEN (liabilities_and_equity - total_assets) / abs(total_assets) END
+FROM (
+    SELECT 'latest' AS version, cik, ddate, total_assets, liabilities_and_equity
+    FROM clean.financials_latest
+    UNION ALL
+    SELECT 'original', cik, ddate, total_assets, liabilities_and_equity
+    FROM clean.financials_original
+) AS f
+WHERE total_assets IS NOT NULL
+  AND liabilities_and_equity IS NOT NULL
+  AND abs(liabilities_and_equity - total_assets) > 0.01 * abs(total_assets);
+
+-- R08: gross profit should equal revenue minus cost of revenue within 1% of revenue
+INSERT INTO clean.validation_failures (rule_id, version, cik, ddate, expected, actual, gap_pct)
+SELECT
+    'R08',
+    version,
+    cik,
+    ddate,
+    revenue - cost_of_revenue,
+    gross_profit,
+    CASE WHEN revenue <> 0
+         THEN (gross_profit - (revenue - cost_of_revenue)) / abs(revenue) END
+FROM (
+    SELECT 'latest' AS version, cik, ddate, revenue, cost_of_revenue, gross_profit
+    FROM clean.financials_latest
+    UNION ALL
+    SELECT 'original', cik, ddate, revenue, cost_of_revenue, gross_profit
+    FROM clean.financials_original
+) AS f
+WHERE revenue IS NOT NULL
+  AND cost_of_revenue IS NOT NULL
+  AND gross_profit IS NOT NULL
+  AND abs(gross_profit - (revenue - cost_of_revenue)) > 0.01 * abs(revenue);
+
+-- R07: company-quarters checked = flagged + passed, both versions
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '06_validate.sql',
+    'validate',
+    'clean.validation_failures (R07)',
+    c.checked,
+    v.flagged,
+    0,
+    c.checked - v.flagged
+FROM (
+    SELECT count(*) AS checked
+    FROM (
+        SELECT total_assets, liabilities_and_equity FROM clean.financials_latest
+        UNION ALL
+        SELECT total_assets, liabilities_and_equity FROM clean.financials_original
+    ) AS f
+    WHERE total_assets IS NOT NULL AND liabilities_and_equity IS NOT NULL
+) AS c
+CROSS JOIN (SELECT count(*) AS flagged FROM clean.validation_failures WHERE rule_id = 'R07') AS v;
+
+-- R08: company-quarters checked = flagged + passed, both versions
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '06_validate.sql',
+    'validate',
+    'clean.validation_failures (R08)',
+    c.checked,
+    v.flagged,
+    0,
+    c.checked - v.flagged
+FROM (
+    SELECT count(*) AS checked
+    FROM (
+        SELECT revenue, cost_of_revenue, gross_profit FROM clean.financials_latest
+        UNION ALL
+        SELECT revenue, cost_of_revenue, gross_profit FROM clean.financials_original
+    ) AS f
+    WHERE revenue IS NOT NULL AND cost_of_revenue IS NOT NULL AND gross_profit IS NOT NULL
+) AS c
+CROSS JOIN (SELECT count(*) AS flagged FROM clean.validation_failures WHERE rule_id = 'R08') AS v;
+
+COMMIT;
+
+-- Gather statistics for the planner
+ANALYZE clean.validation_failures;
