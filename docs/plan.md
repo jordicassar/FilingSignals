@@ -304,10 +304,10 @@ Prices extending into 2025 leave no filing short of a full 60-day window.
   - [x] Assets = liabilities and equity, within 1%
   - [x] Gross profit = revenue − cost of revenue, within 1%
 - [x] Write the validation results back into the "failed validation" flag from Phase 5: true when the filing's own quarter fails a formula check or the sign rule, or its window fails the look-ahead check; NULL when its quarter has no metrics.
-- [ ] Join coverage queries:
-  - [ ] Share of filers with a ticker
-  - [ ] Share of those tickers that have prices
-  - [ ] How the financials of unmatched filers compare with matched ones (survivorship bias)
+- [x] Join coverage queries, into `clean.coverage` and `clean.survivorship`:
+  - [x] Share of filers with a ticker
+  - [x] Share of those tickers that have prices, and of filings that get a 20- and 60-day return
+  - [x] How the financials of unmatched filers compare with matched ones (survivorship bias)
 - [ ] Reconcile row counts: for every stage, rows in = kept + rejected + filtered.
 
 **Done when:** every check returns a result, and the reconciliation query shows zero unexplained rows.
