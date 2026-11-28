@@ -7,11 +7,12 @@
 \timing on
 
 -- Drop this script's tables, validation_failures first because it references validation_rules
-DROP TABLE IF EXISTS clean.reconciliation;
-DROP TABLE IF EXISTS clean.survivorship;
-DROP TABLE IF EXISTS clean.coverage;
-DROP TABLE IF EXISTS clean.validation_failures;
-DROP TABLE IF EXISTS clean.validation_rules;
+-- CASCADE also drops later scripts' views that read these tables; re-run those scripts afterwards
+DROP TABLE IF EXISTS clean.reconciliation CASCADE;
+DROP TABLE IF EXISTS clean.survivorship CASCADE;
+DROP TABLE IF EXISTS clean.coverage CASCADE;
+DROP TABLE IF EXISTS clean.validation_failures CASCADE;
+DROP TABLE IF EXISTS clean.validation_rules CASCADE;
 
 -- clean.validation_rules: every check from the proposal, how it is enforced and where
 CREATE TABLE clean.validation_rules (

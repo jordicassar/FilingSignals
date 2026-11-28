@@ -339,10 +339,10 @@ The findings from these checks are in [discovery.md](discovery.md#10-validation)
 
 **Script:** `sql/07_publish.sql`
 
-- [ ] Create these views in `reporting`:
-  - [ ] `company_financials`, using the latest values
-  - [ ] `filing_returns`, using the originally filed values
-  - [ ] `data_quality_report`, showing completeness, validity, consistency and match rate by industry and quarter
+- [x] Create these views in `reporting`:
+  - [x] `company_financials`, using the latest values, with sign-rule rejects published as NULL and the formula-check flags beside them
+  - [x] `filing_returns`, using the originally filed values
+  - [x] `data_quality_report`, showing completeness, validity, consistency and match rate by industry and filing quarter, with SPACs as their own group
 - [ ] Create `reporting.data_dictionary`, describing each column of each view.
 - [ ] Create an `analyst` role with `GRANT SELECT` on `reporting` only.
 - [ ] Export each view to CSV with `\copy (SELECT …) TO 'exports/…csv' CSV HEADER`, after deciding whether `exports/` is committed or ignored.
@@ -351,6 +351,12 @@ The findings from these checks are in [discovery.md](discovery.md#10-validation)
   - [ ] Put them in a non-`public` schema, or turn on RLS with a read-only policy.
 
 **Done when:** the `analyst` role can query `reporting` but not `staging`, and the CSVs and Supabase tables match the row counts.
+
+**Implementation notes:**
+
+- **Re-runs:** a view stops Postgres from dropping the tables it reads, so the drop blocks of `03` to `06` use `CASCADE`. Re-running a script drops the later scripts' views that read its tables; re-run the later scripts in order afterwards, as a rebuild from that stage would.
+- **Rejected values:** `company_financials` turns each value rejected by the sign rule into NULL by checking its metric against an `array_agg` of the company-quarter's rejected metrics, so a reader never sees a value that failed validation, and `has_rejected_values` says where one was removed.
+- **Data quality grain:** one row per industry and filing quarter (88 rows), measured on each filing's own quarter as originally filed: completeness is the share of the 15 metrics present, validity the share without sign-rule rejects, consistency the share passing the formula checks, and match rate the share with a priced ticker.
 
 ## Phase 8: Analyze
 

@@ -7,13 +7,14 @@
 \timing on
 
 -- Drop this script's objects, the view first because it reads the tables
-DROP VIEW IF EXISTS clean.v_filings;
-DROP TABLE IF EXISTS clean.filing_flags;
-DROP TABLE IF EXISTS clean.derived_original;
-DROP TABLE IF EXISTS clean.derived_latest;
-DROP TABLE IF EXISTS clean.filing_divisions;
-DROP TABLE IF EXISTS clean.filing_returns;
-DROP TABLE IF EXISTS clean.ticker_bridge;
+-- CASCADE also drops later scripts' views that read these tables; re-run those scripts afterwards
+DROP VIEW IF EXISTS clean.v_filings CASCADE;
+DROP TABLE IF EXISTS clean.filing_flags CASCADE;
+DROP TABLE IF EXISTS clean.derived_original CASCADE;
+DROP TABLE IF EXISTS clean.derived_latest CASCADE;
+DROP TABLE IF EXISTS clean.filing_divisions CASCADE;
+DROP TABLE IF EXISTS clean.filing_returns CASCADE;
+DROP TABLE IF EXISTS clean.ticker_bridge CASCADE;
 
 -- clean.ticker_bridge: one primary ticker per company, the share class with the highest average volume
 CREATE TABLE clean.ticker_bridge (

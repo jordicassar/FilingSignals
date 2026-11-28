@@ -9,15 +9,16 @@
 
 -- Drop clean objects, dependents first: v_facts reads several tables, tag_map depends
 -- on tag and metric_dictionary, num on sub
-DROP VIEW IF EXISTS clean.v_facts;
-DROP TABLE IF EXISTS clean.tag_map;
-DROP TABLE IF EXISTS clean.num;
-DROP TABLE IF EXISTS clean.sub;
-DROP TABLE IF EXISTS clean.tag;
-DROP TABLE IF EXISTS clean.tickers;
-DROP TABLE IF EXISTS clean.prices;
-DROP TABLE IF EXISTS clean.metric_dictionary;
-DROP TABLE IF EXISTS clean.sic_division;
+-- CASCADE also drops later scripts' views that read these tables; re-run those scripts afterwards
+DROP VIEW IF EXISTS clean.v_facts CASCADE;
+DROP TABLE IF EXISTS clean.tag_map CASCADE;
+DROP TABLE IF EXISTS clean.num CASCADE;
+DROP TABLE IF EXISTS clean.sub CASCADE;
+DROP TABLE IF EXISTS clean.tag CASCADE;
+DROP TABLE IF EXISTS clean.tickers CASCADE;
+DROP TABLE IF EXISTS clean.prices CASCADE;
+DROP TABLE IF EXISTS clean.metric_dictionary CASCADE;
+DROP TABLE IF EXISTS clean.sic_division CASCADE;
 
 
 -- clean.sub: in-scope filings, one row per filing

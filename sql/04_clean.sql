@@ -7,15 +7,16 @@
 \timing on
 
 -- Drop this script's tables
-DROP TABLE IF EXISTS clean.facts_latest;
-DROP TABLE IF EXISTS clean.facts_original;
-DROP TABLE IF EXISTS clean.quarters_latest;
-DROP TABLE IF EXISTS clean.financials_latest;
-DROP TABLE IF EXISTS clean.quarters_original;
-DROP TABLE IF EXISTS clean.financials_original;
-DROP TABLE IF EXISTS clean.missing_values;
-DROP TABLE IF EXISTS clean.price_gaps;
-DROP TABLE IF EXISTS clean.outliers;
+-- CASCADE also drops later scripts' views that read these tables; re-run those scripts afterwards
+DROP TABLE IF EXISTS clean.facts_latest CASCADE;
+DROP TABLE IF EXISTS clean.facts_original CASCADE;
+DROP TABLE IF EXISTS clean.quarters_latest CASCADE;
+DROP TABLE IF EXISTS clean.financials_latest CASCADE;
+DROP TABLE IF EXISTS clean.quarters_original CASCADE;
+DROP TABLE IF EXISTS clean.financials_original CASCADE;
+DROP TABLE IF EXISTS clean.missing_values CASCADE;
+DROP TABLE IF EXISTS clean.price_gaps CASCADE;
+DROP TABLE IF EXISTS clean.outliers CASCADE;
 
 -- clean.facts_latest: one value per company, metric and period, from the newest filing
 CREATE TABLE clean.facts_latest (
