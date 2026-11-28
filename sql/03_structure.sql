@@ -192,6 +192,7 @@ FROM num_checked;
 -- Constraints are added after the load: validating 24M rows once is faster than row by row
 ALTER TABLE clean.num ADD FOREIGN KEY (adsh) REFERENCES clean.sub (adsh);
 
+-- One row per consolidated fact: the fact key verified in discovery
 CREATE UNIQUE INDEX ON clean.num (adsh, tag, version, ddate, qtrs, uom)
 WHERE segments IS NULL AND coreg IS NULL;
 
@@ -436,6 +437,7 @@ CREATE TABLE clean.metric_dictionary (
     unit            TEXT COLLATE "C"    NOT NULL
 );
 
+-- The 15 metrics from the proposal's metric dictionary
 INSERT INTO clean.metric_dictionary (metric, description, period_type, sign_rule, unit) VALUES
     ('revenue',                 'Sales from normal operations',                     'D', 'non_negative', 'USD'),
     ('cost_of_revenue',         'Direct cost of goods and services sold',           'D', 'non_negative', 'USD'),
@@ -462,6 +464,7 @@ CREATE TABLE clean.sic_division (
     CHECK (sic_from <= sic_to)
 );
 
+-- The 10 SIC division ranges from the proposal
 INSERT INTO clean.sic_division (sic_from, sic_to, division) VALUES
     (100,   999,    'Agriculture, forestry, fishing'),
     (1000,  1499,   'Mining'),
