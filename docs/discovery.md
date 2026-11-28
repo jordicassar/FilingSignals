@@ -1,6 +1,6 @@
 # Discovery
 
-Findings from profiling the raw data before any cleaning. Every number comes from `sql/02_discover.sql`, run against the staging tables loaded by `sql/01_load.sql`, unless marked as found during loading or as a supplementary check. Section 8 is the exception: it reports what the quality tables built by `sql/04_clean.sql` measured on the cleaned data. Each section ends with the decisions it leads to in later phases.
+Findings from profiling the raw data before any cleaning. Every number comes from `sql/02_discover.sql`, run against the staging tables loaded by `sql/01_load.sql`, unless marked as found during loading or as a supplementary check. Sections 8 and 9 are the exception: they report what `sql/04_clean.sql` and `sql/05_improve.sql` measured on the cleaned data. Each section ends with the decisions it leads to in later phases.
 
 ## Contents
 
@@ -14,6 +14,7 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 8. [6. Prices](#6-prices)
 9. [7. Ticker bridge and industry codes](#7-ticker-bridge-and-industry-codes)
 10. [8. Data quality after cleaning](#8-data-quality-after-cleaning)
+11. [9. Returns and filing coverage](#9-returns-and-filing-coverage)
 
 ## Summary
 
@@ -32,6 +33,7 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 - 172 in-scope filers have no SIC code and 525 are SPACs (SIC 6770); 198 changed SIC during the window, most of them SPACs after a merger.
 - After cleaning, gross profit is missing in 96.8% of finance company-quarters, and the filers with no SIC code (business development companies and credit funds) report no revenue at all: these gaps are structural. Quarterly operating cash flow and capex exist only for Q1 and Q4, because cash-flow statements are year to date.
 - 3,667 of 11,114 tickers have gaps in their price history; 6,009 one-day moves beyond ±50% and 3,618 margins beyond ±1,000% are flagged, not removed.
+- 28,174 of 49,083 filings (57.4%) get a 20-day return and 27,240 a 60-day return; 19,115 have no ticker, and the rest are NULL for a stated reason, mostly gaps in the ticker's prices and flagged price moves.
 
 ---
 
@@ -565,3 +567,60 @@ Expected days are SPY's trading days between each ticker's first and last price,
 - Quarterly operating cash flow and capex aren't derived for Q2 and Q3 from differences of year-to-date values: they stay missing, which keeps every value as reported.
 - A return window that runs past a ticker's last price is NULL and counted, never computed over a shorter window.
 - Return windows that contain a flagged price move are excluded from the return analysis. Outliers stay in the clean tables.
+
+---
+
+## 9. Returns and filing coverage
+
+**Question:** once each company is linked to a ticker, how many filings get a return, why do the others not, and how complete are the per-filing flags and metrics?
+
+Measured by `clean.ticker_bridge`, `clean.filing_returns`, `clean.filing_flags` and `clean.v_filings` in `sql/05_improve.sql`.
+
+### Bridge
+
+| Step | Filers | Share |
+|---|---|---|
+| In-scope filers | 6,867 | 100% |
+| …with a ticker in the SEC file | 4,590 | 66.8% |
+| …with a ticker that has prices in 2022–2025 | 3,831 | 55.8% |
+| …with more than one priced ticker | 271 | |
+
+Discovery counted 3,858 filers with priced tickers over the full price history; 27 of them have no prices in the 2022–2025 window. Many multi-ticker filers list preferred shares or notes beside their common stock (AGNC has seven listings, Southern Co. six), and the highest average volume picks the common stock. Berkshire Hathaway resolves to `BRK-B` and Alphabet to `GOOGL`. ProShares Trust II files for 16 ETFs under one CIK, so its single ticker is arbitrary.
+
+### Return coverage
+
+| Reason | 20-day | 60-day |
+|---|---|---|
+| Return computed | 28,174 (57.4%) | 27,240 (55.5%) |
+| No ticker | 19,115 | 19,115 |
+| No price on the market's next trading day | 761 | 761 |
+| Gap: the ticker's 20th or 60th trading day isn't the market's | 731 | 1,110 |
+| Flagged price move inside the window | 302 | 857 |
+| Too little history | 0 | 0 |
+
+- **Start day:** every start is one to four days after `filed`, never the filing day itself; four days covers holiday weekends.
+- **No start:** the ticker has no price on the market's next trading day, for example because it began trading after the filing or was halted.
+- **History:** prices run into 2025, so even December 2024 filings have a full 60-day window.
+
+| Window | Average return | Average excess over SPY |
+|---|---|---|
+| 20 days | +1.0% | −1.5% |
+| 60 days | +1.7% | −3.8% |
+
+The average excess return is negative, as is common for a sample dominated by small companies; Phase 8 compares it across groups rather than reading it in isolation.
+
+### Flags and metrics per filing
+
+| Check | Result |
+|---|---|
+| Filings in `clean.v_filings` | 49,083, one per filing |
+| Amended filings | 954 |
+| Filings with a custom-tag share | 49,058; the other 25 have no consolidated facts |
+| Custom-tag share | Average 9.2%, median 7.7% of consolidated facts |
+| Filings matched to their own quarter's metrics | 48,973; 110 have no metrics for their period |
+| Company-quarters where the original and latest net margin differ | 4,161 of 86,002 |
+
+**Decisions:**
+- Returns are computed only over exact 20- and 60-day market windows; filings that can't fill one keep a NULL return with its reason, so the analysis can count them and test whether they differ.
+- The return analysis joins each filing to the original version of its own quarter's metrics, since restated values weren't known on the filing date.
+- Filers without a ticker (2,277) stay in `clean.v_filings`, so Phase 6 can compare their financials with matched filers to size the survivorship bias.

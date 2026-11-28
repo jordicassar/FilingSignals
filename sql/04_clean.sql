@@ -559,7 +559,8 @@ SELECT
     (SELECT count(*) FROM clean.prices) - (SELECT count(DISTINCT ticker) FROM clean.prices),
     (SELECT count(*) FROM clean.outliers WHERE kind = 'price_move'),
     0,
-    ((SELECT count(*) FROM clean.prices) - (SELECT count(DISTINCT ticker) FROM clean.prices)) - (SELECT count(*) FROM clean.outliers WHERE kind = 'price_move');
+    ((SELECT count(*) FROM clean.prices) - (SELECT count(DISTINCT ticker) FROM clean.prices))
+        - (SELECT count(*) FROM clean.outliers WHERE kind = 'price_move');
 
 -- Margins checked = flagged + not flagged
 INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
@@ -570,7 +571,8 @@ SELECT
     (SELECT count(*) FROM clean.financials_latest WHERE revenue > 0 AND net_income IS NOT NULL),
     (SELECT count(*) FROM clean.outliers WHERE kind = 'margin'),
     0,
-    (SELECT count(*) FROM clean.financials_latest WHERE revenue > 0 AND net_income IS NOT NULL) - (SELECT count(*) FROM clean.outliers WHERE kind = 'margin');
+    (SELECT count(*) FROM clean.financials_latest WHERE revenue > 0 AND net_income IS NOT NULL)
+        - (SELECT count(*) FROM clean.outliers WHERE kind = 'margin');
 
 COMMIT;
 

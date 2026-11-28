@@ -242,22 +242,54 @@ The findings from these tables (structurally missing metrics, quarterly cash flo
 
 **Script:** `sql/05_improve.sql`
 
-- [ ] Bridge: map each CIK to one primary ticker, picking the ticker with the highest average volume when there are several share classes. At discovery, 66.8% of in-scope filers had a ticker and 56.2% one with prices; OTC securities have no Stooq prices, so the return analysis covers exchange-listed companies.
-- [ ] Returns, computed with `LEAD` over each ticker's trading days:
-  - [ ] The start is the first trading day strictly after `filed`. Weekend and holiday filings roll forward to the next trading day.
-  - [ ] 20- and 60-trading-day returns
-  - [ ] Excess returns over SPY
-- [ ] Join each filing's own SIC (`sub.sic`) to its division, not one code per company: 198 filers changed SIC during the window, mostly SPACs after a merger. Mark SIC 6770 as SPAC (525 filers) so it can be excluded or reported on its own, and give filers with no SIC (172) an "Unclassified" group.
-- [ ] Derived metrics:
-  - [ ] Gross, operating and net margins
-  - [ ] Year-over-year change with `LAG`, comparing the same quarter a year earlier
-  - [ ] Current ratio and debt-to-assets
-- [ ] Filing-quality flags per filing:
-  - [ ] **Amended:** `sub.prevrpt = 1`, which the SEC sets on the original filing once it has been amended (954 in-scope filings). Record the filing quarter and the days left until the end of the data, because the amended share falls from 3.4% of 2023q1 filings to 0.25% of 2024q4 filings.
-  - [ ] **Custom-tag share**
-  - [ ] **Failed validation:** filled in during Phase 6
+- [x] Bridge: map each CIK to one primary ticker in `clean.ticker_bridge`, picking the ticker with the highest average volume when there are several share classes or listings. 4,590 of 6,867 in-scope filers have a ticker and 3,831 one with prices; OTC securities have no Stooq prices, so the return analysis covers exchange-listed companies.
+- [x] Returns, computed with `LEAD` over each ticker's trading days, into `clean.filing_returns`:
+  - [x] The start is the market's (SPY's) first trading day strictly after `filed`. Weekend and holiday filings roll forward to the next trading day; a `CHECK (start_date > filed)` enforces the no-look-ahead rule.
+  - [x] 20- and 60-trading-day returns
+  - [x] Excess returns over SPY over the same dates
+  - [x] A window that can't be filled exactly gets a NULL return and a reason: no ticker, no price on the start day, too little history, a gap (the ticker's 20th or 60th trading day isn't the market's), or a flagged price move inside the window.
+- [x] Join each filing's own SIC (`sub.sic`) to its division in `clean.filing_divisions`, not one code per company: 198 filers changed SIC during the window, mostly SPACs after a merger. SIC 6770 is flagged with `is_spac` (2,352 filings) and keeps its finance division, so it can be excluded or reported on its own; filings with no SIC (1,128, all business development companies and credit funds) are "Unclassified".
+- [x] Derived metrics, per company and quarter, in `clean.derived_latest` and `clean.derived_original`:
+  - [x] Gross, operating and net margins
+  - [x] Year-over-year change with `LAG`, comparing the same quarter a year earlier: revenue growth and the change in net margin
+  - [x] Current ratio and debt-to-assets
+- [x] Filing-quality flags per filing, in `clean.filing_flags`:
+  - [x] **Amended:** `sub.prevrpt = 1`, which the SEC sets on the original filing once it has been amended (954 in-scope filings). The filing quarter and the days left until the end of the data are recorded with it, because the amended share falls from 3.4% of 2023q1 filings to 0.25% of 2024q4 filings.
+  - [x] **Custom-tag share** of the filing's consolidated facts
+  - [x] **Failed validation:** the column exists and is filled in during Phase 6
+- [x] Combine everything into `clean.v_filings`, one row per filing, with the filing's own-quarter metrics from the original version.
 
 **Done when:** there is one row per filing with returns, division and flags, and the match rates are logged.
+
+**Implementation notes:**
+
+- **Bridge:** a three-level query: average volume per company and ticker, then `ROW_NUMBER()` and `count(*) OVER (PARTITION BY cik)`, then the outer query keeps rank 1. Ties are broken by ticker, so every run picks the same one. The chosen ticker is the common stock for companies that also list preferred shares or notes (AGNC, Southern Co.); for ProShares Trust II, one CIK filing for 16 ETFs, any single ticker is arbitrary.
+- **Strict windows:** `LEAD(date, 20)` over each ticker's own trading days gives its 20th day; comparing it with SPY's 20th day from the same start detects missing days, so every computed return covers exactly 20 or 60 market trading days. The reason is chosen by a `CASE` whose `WHEN`s are checked in order, so each NULL has exactly one reason.
+- **Year over year:** `LAG` is partitioned by company and quarter-end month (`extract(month FROM ddate + 15)`, where the 15 days absorb 52/53-week fiscal years), so the previous row is the same quarter a year earlier even when a quarter in between is missing. A plain `LAG(…, 4)` matched 49,936 quarters; this matches all 59,090 that have a quarter 357–371 days earlier, and that range is still checked.
+- **Divisions by zero:** every ratio is a `CASE` with no `ELSE`, so a missing or non-positive denominator gives NULL.
+- **`v_filings` is a view,** like `v_facts`, so the validation flag written by Phase 6 is always current. It uses the original-version metrics, because returns are measured against what was known at the filing date.
+
+| Table | Rows in | Kept | Filtered |
+|---|---|---|---|
+| `ticker_bridge` (has a ticker) | 6,867 filers | 4,590 | 2,277 (no ticker in the SEC file) |
+| `ticker_bridge` | 4,590 | 3,831 | 759 (no prices, mostly OTC) |
+| `filing_returns`, 20-day | 49,083 filings | 28,174 returns | 20,909 NULL |
+| `filing_returns`, 60-day | 49,083 | 27,240 | 21,843 NULL |
+| `filing_divisions` | 49,083 | 49,083 | 0 |
+| `derived_latest`, `derived_original` | 86,002 company-quarters | 86,002 | 0 |
+| `filing_flags` | 49,083 | 49,083 | 0 |
+| `v_filings` | 49,083 | 49,083 | 0 |
+| `v_filings`, own-quarter metrics | 49,083 | 48,973 | 110 (no metrics for the filing's period) |
+
+| Reason for a NULL return | 20-day | 60-day |
+|---|---|---|
+| No ticker | 19,115 | 19,115 |
+| No price on the start day | 761 | 761 |
+| Gap in the ticker's prices | 731 | 1,110 |
+| Flagged price move in the window | 302 | 857 |
+| Too little history | 0 | 0 |
+
+Prices extending into 2025 leave no filing short of a full 60-day window.
 
 ## Phase 6: Validate
 
