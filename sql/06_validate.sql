@@ -63,3 +63,98 @@ INSERT INTO clean.validation_rules (rule_id, check_name, description, method, en
 
 -- Gather statistics for the planner
 ANALYZE clean.validation_rules;
+
+
+-- R06 sign rule: each quarterly value checked against its metric's allowed sign in the dictionary.
+-- Failing values go to clean.rejects and stay in the quarterly tables; the published views exclude them.
+
+-- Check each latest value: reason is NULL when the sign is allowed
+CREATE TEMP VIEW quarters_latest_checked AS
+SELECT
+    q.cik,
+    q.metric,
+    q.ddate,
+    q.value,
+    q.source,
+    q.filed,
+    CASE
+        WHEN d.sign_rule = 'positive' AND q.value <= 0      THEN 'sign_not_positive'
+        WHEN d.sign_rule = 'non_negative' AND q.value < 0   THEN 'sign_negative'
+        ELSE NULL
+    END AS reason
+FROM clean.quarters_latest AS q
+JOIN clean.metric_dictionary AS d ON d.metric = q.metric;
+
+-- Send the latest version's sign failures to rejects
+BEGIN;
+
+-- Clear rejects from earlier runs of this step
+DELETE FROM clean.rejects
+WHERE stage = 'validate' AND source_table = 'clean.quarters_latest';
+
+-- Values that break their metric's sign rule go to rejects with their reason
+INSERT INTO clean.rejects (stage, source_table, row_key, reason, raw_row)
+SELECT 'validate', 'clean.quarters_latest', cik || ' ' || metric || ' ' || ddate, reason, to_jsonb(c)
+FROM quarters_latest_checked AS c
+WHERE reason IS NOT NULL;
+
+-- Values checked = kept (allowed sign) + rejected
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '06_validate.sql',
+    'validate',
+    'clean.quarters_latest (sign rule)',
+    count(*),
+    count(*) FILTER (WHERE reason IS NULL),
+    (SELECT count(*) FROM clean.rejects
+     WHERE stage = 'validate' AND source_table = 'clean.quarters_latest'),
+    0
+FROM quarters_latest_checked;
+
+COMMIT;
+
+
+-- Check each original value: reason is NULL when the sign is allowed
+CREATE TEMP VIEW quarters_original_checked AS
+SELECT
+    q.cik,
+    q.metric,
+    q.ddate,
+    q.value,
+    q.source,
+    q.filed,
+    CASE
+        WHEN d.sign_rule = 'positive' AND q.value <= 0      THEN 'sign_not_positive'
+        WHEN d.sign_rule = 'non_negative' AND q.value < 0   THEN 'sign_negative'
+        ELSE NULL
+    END AS reason
+FROM clean.quarters_original AS q
+JOIN clean.metric_dictionary AS d ON d.metric = q.metric;
+
+-- Send the original version's sign failures to rejects
+BEGIN;
+
+-- Clear rejects from earlier runs of this step
+DELETE FROM clean.rejects
+WHERE stage = 'validate' AND source_table = 'clean.quarters_original';
+
+-- Values that break their metric's sign rule go to rejects with their reason
+INSERT INTO clean.rejects (stage, source_table, row_key, reason, raw_row)
+SELECT 'validate', 'clean.quarters_original', cik || ' ' || metric || ' ' || ddate, reason, to_jsonb(c)
+FROM quarters_original_checked AS c
+WHERE reason IS NOT NULL;
+
+-- Values checked = kept (allowed sign) + rejected
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '06_validate.sql',
+    'validate',
+    'clean.quarters_original (sign rule)',
+    count(*),
+    count(*) FILTER (WHERE reason IS NULL),
+    (SELECT count(*) FROM clean.rejects
+     WHERE stage = 'validate' AND source_table = 'clean.quarters_original'),
+    0
+FROM quarters_original_checked;
+
+COMMIT;

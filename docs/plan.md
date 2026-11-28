@@ -295,10 +295,10 @@ Prices extending into 2025 leave no filing short of a full 60-day window.
 
 **Script:** `sql/06_validate.sql`
 
-- [ ] Store every rule in a `clean.validation_rules` table (rule ID, description, SQL check). This table is a deliverable.
-- [ ] Use CHECK constraints for single-row rules: identifier formats, allowed forms and `fp`, NOT NULLs.
+- [x] Store every rule in a `clean.validation_rules` table (rule ID, check, description, method and where it is enforced): 13 rules, one per line of the proposal's validation table. This table is a deliverable.
+- [x] Use CHECK constraints for single-row rules: identifier formats, allowed forms and `fp`, NOT NULLs. These are built into the typed tables in Phase 3 and recorded as rules R01–R03.
 - [ ] Use validation queries or triggers for rules that need other tables, sending failures to `rejects`:
-  - [ ] The dictionary-driven sign rule
+  - [x] The dictionary-driven sign rule, checked on both quarterly versions: failing values go to `rejects` and stay in the tables, so the published views can exclude them
   - [ ] No look-ahead: the window start is after `sub.filed`
 - [ ] Formula checks. Failures are flagged, not deleted.
   - [ ] Assets = liabilities and equity, within 1%
