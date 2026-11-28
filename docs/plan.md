@@ -303,7 +303,7 @@ Prices extending into 2025 leave no filing short of a full 60-day window.
 - [x] Formula checks on both versions of the financials, into `clean.validation_failures`. Failures are flagged, not deleted.
   - [x] Assets = liabilities and equity, within 1%
   - [x] Gross profit = revenue − cost of revenue, within 1%
-- [ ] Write the validation results back into the "failed validation" flag from Phase 5.
+- [x] Write the validation results back into the "failed validation" flag from Phase 5: true when the filing's own quarter fails a formula check or the sign rule, or its window fails the look-ahead check; NULL when its quarter has no metrics.
 - [ ] Join coverage queries:
   - [ ] Share of filers with a ticker
   - [ ] Share of those tickers that have prices
