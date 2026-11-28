@@ -17,6 +17,8 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 11. [Structure: statistics on the lookup tables](#structure-statistics-on-the-lookup-tables)
 12. [Clean: deduplication](#clean-deduplication)
 13. [Clean: quality tables](#clean-quality-tables)
+14. [Improve: bridge, returns and flags](#improve-bridge-returns-and-flags)
+15. [Validate: checks and reconciliation](#validate-checks-and-reconciliation)
 
 ## Summary
 
@@ -271,3 +273,34 @@ The full run of `sql/04_clean.sql`, adding the three quality tables to the dedup
 The three tables together take about 2 MB.
 
 **Finding:** the quality steps cost about 15 s of the 72 s, and almost all of it is in the steps that read `clean.prices`; the steps that read the 86,002-row `financials_latest` finish in well under two seconds. The deduplication's inserts and audit rows over `clean.v_facts` still take 46 s, about two thirds of the script.
+
+## Improve: bridge, returns and flags
+
+Runs of `sql/05_improve.sql`, timed with `\timing` and `time psql`. The first four sections took 39.2 s in total; the full script, with the flags and the combined view, took about 50 s.
+
+| Step | Rows | Time |
+|---|---|---|
+| `ticker_bridge`: average volume, rank, keep the first | 3,831 | 1.7 s |
+| `filing_returns`: `LEAD` windows, start day, reasons | 49,083 | 35.7 s |
+| `filing_divisions` | 49,083 | 0.2 s |
+| `derived_latest`, `derived_original`: margins, `LAG` year over year | 86,002 each | 0.5 s each |
+| `filing_flags`: custom-tag share over `clean.num` | 49,083 | About 10 s (from the audit timestamps) |
+| Audit rows, `COMMIT` and `ANALYZE`, all sections | | Under 0.5 s |
+
+**Finding:** the returns insert takes over 70% of the script. Each filing's start day is a scalar subquery, `min(spy.date)` over SPY's dates after `filed`, and the `spy` CTE has no index, so 49,083 subqueries each scan its roughly 1,000 rows. A probe that computed the same windows from temporary tables with an index on `(ticker, date)` took under 9 s, including building the tables, so joining to a numbered trading calendar instead of a subquery is the first change to try in Phase 9. The custom-tag share is the only other slow step, because it reads the 11.2M consolidated facts in `clean.num`.
+
+## Validate: checks and reconciliation
+
+A run of `sql/06_validate.sql` through the coverage tables took 1.8 s in total.
+
+| Step | Rows | Time |
+|---|---|---|
+| Sign rule, latest: rejects insert | 1,232 of 696,876 | 0.20 s |
+| Sign rule, latest: audit row | | 0.20 s |
+| Sign rule, original: rejects insert and audit row | 1,210 | 0.39 s |
+| No look-ahead check | 49,083 windows | 0.05 s |
+| Formula checks R07 and R08, both versions | 946 flagged | 0.08 s |
+| Write-back `UPDATE` of `failed_validation` | 49,083 | 0.35–0.49 s |
+| Coverage and survivorship | 7 and 3 rows | 0.30 s |
+
+**Finding:** every check reads the Phase 4 and 5 tables, which hold at most about 700,000 rows, so the whole script runs in under two seconds. As in Phase 3, each sign-rule audit row takes as long as its insert, because both re-read the temporary check view.

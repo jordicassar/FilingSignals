@@ -297,7 +297,7 @@ Prices extending into 2025 leave no filing short of a full 60-day window.
 
 - [x] Store every rule in a `clean.validation_rules` table (rule ID, check, description, method and where it is enforced): 13 rules, one per line of the proposal's validation table. This table is a deliverable.
 - [x] Use CHECK constraints for single-row rules: identifier formats, allowed forms and `fp`, NOT NULLs. These are built into the typed tables in Phase 3 and recorded as rules R01–R03.
-- [ ] Use validation queries or triggers for rules that need other tables, sending failures to `rejects`:
+- [x] Use validation queries for rules that need other tables, sending failures to `rejects`:
   - [x] The dictionary-driven sign rule, checked on both quarterly versions: failing values go to `rejects` and stay in the tables, so the published views can exclude them
   - [x] No look-ahead: the window start is after `sub.filed`, checked against `clean.sub` itself, not only the copy in `filing_returns`
 - [x] Formula checks on both versions of the financials, into `clean.validation_failures`. Failures are flagged, not deleted.
@@ -308,9 +308,32 @@ Prices extending into 2025 leave no filing short of a full 60-day window.
   - [x] Share of filers with a ticker
   - [x] Share of those tickers that have prices, and of filings that get a 20- and 60-day return
   - [x] How the financials of unmatched filers compare with matched ones (survivorship bias)
-- [ ] Reconcile row counts: for every stage, rows in = kept + rejected + filtered.
+- [x] Reconcile row counts into `clean.reconciliation`, from each script's latest run: for every stage, rows in = kept + rejected + filtered; what each stage keeps is what the next takes in; and the logged counts still match the tables.
 
 **Done when:** every check returns a result, and the reconciliation query shows zero unexplained rows.
+
+**Implementation notes:**
+
+- **Rules as data:** `clean.validation_rules` names each check, its method and the script and object that enforce it, so a reader can trace every rule in the proposal to code. `clean.validation_failures` references it by `rule_id`.
+- **Rejected, not removed:** sign-rule failures are copied to `rejects` with the full row as JSON and stay in the quarterly tables; Phase 7's published views exclude them. Each run first deletes its own earlier rejects, so the counts don't accumulate.
+- **Formula checks on both versions** use one `UNION ALL` derived table over the latest and original financials, with a `version` column.
+- **Write-back:** an `UPDATE … FROM` a derived table of `CASE WHEN EXISTS (…)` tests sets `failed_validation` on every filing. `05_improve.sql` rebuilds `filing_flags`, so `06_validate.sql` must run after it.
+- **Coverage shares** use `LAG` (share of the previous step) and `FIRST_VALUE` (share of all) over a `VALUES`-style `UNION ALL` of step counts.
+- **Latest run:** a script's latest run starts at the latest audit row of the first table it logs, so earlier and partial runs are ignored; a stage missing from the latest run has a NULL count and shows up as unexplained.
+
+| Table | Rows in | Kept | Rejected | Filtered |
+|---|---|---|---|---|
+| Sign rule, latest | 696,876 values | 695,644 | 1,232 | 0 |
+| Sign rule, original | 696,876 | 695,666 | 1,210 | 0 |
+| No look-ahead | 49,083 windows | 49,083 | 0 | 0 |
+| `validation_failures`, R07 | 108,552 company-quarters (both versions) | 108 flagged | 0 | 108,444 passed |
+| `validation_failures`, R08 | 42,272 | 838 flagged | 0 | 41,434 passed |
+| `filing_flags.failed_validation` | 49,083 filings | 48,973 with a result (1,097 true) | 0 | 110 (no metrics) |
+| `coverage` | 7 steps | 7 | 0 | 0 |
+| `survivorship` | 6,867 filers | 6,867 | 0 | 0 |
+| `reconciliation` | 71 checks (42 stage, 18 handoff, 11 live) | 71 with zero unexplained | 0 | 0 |
+
+The findings from these checks are in [discovery.md](discovery.md#10-validation).
 
 ## Phase 7: Publish
 

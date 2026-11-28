@@ -7,6 +7,7 @@
 \timing on
 
 -- Drop this script's tables, validation_failures first because it references validation_rules
+DROP TABLE IF EXISTS clean.reconciliation;
 DROP TABLE IF EXISTS clean.survivorship;
 DROP TABLE IF EXISTS clean.coverage;
 DROP TABLE IF EXISTS clean.validation_failures;
@@ -510,3 +511,169 @@ COMMIT;
 
 -- Gather statistics for the planner
 ANALYZE clean.survivorship;
+
+
+-- clean.reconciliation: R12, every stage's row counts from the latest run of each script.
+-- Three kinds of check: each stage's rows in = kept + rejected + filtered; what one stage keeps is what the
+-- next takes in (handoff); and each logged count still matches the table (live). Zero unexplained rows
+-- in every check is the Phase 6 "Done when".
+CREATE TABLE clean.reconciliation (
+    check_type      TEXT COLLATE "C"    NOT NULL CHECK (check_type IN ('stage', 'handoff', 'live')),
+    description     TEXT                NOT NULL,
+    expected        BIGINT              NULL,
+    actual          BIGINT              NULL,
+    unexplained     BIGINT              NULL,
+    PRIMARY KEY (check_type, description)
+);
+
+-- Reconcile the audit log
+BEGIN;
+
+-- A script's latest run starts at the latest audit row of the first table it logs; earlier runs are ignored.
+-- A check whose stage is missing from the latest run has a NULL count, so it shows up as unexplained.
+INSERT INTO clean.reconciliation (check_type, description, expected, actual, unexplained)
+WITH first_table (script, table_name) AS (
+    VALUES
+        ('01_load.sql',      'staging.tickers'),
+        ('03_structure.sql', 'clean.sub'),
+        ('04_clean.sql',     'clean.facts_latest'),
+        ('05_improve.sql',   'clean.ticker_bridge (ticker)'),
+        ('06_validate.sql',  'clean.quarters_latest (sign rule)')
+),
+run_start AS (
+    SELECT a.script, max(a.run_at) AS started
+    FROM clean.audit_log AS a
+    JOIN first_table AS f ON f.script = a.script AND f.table_name = a.table_name
+    GROUP BY a.script
+),
+t AS (
+    SELECT
+        a.script,
+        a.table_name,
+        sum(a.rows_in)       AS rows_in,
+        sum(a.rows_kept)     AS rows_kept,
+        sum(a.rows_rejected) AS rows_rejected,
+        sum(a.rows_filtered) AS rows_filtered
+    FROM clean.audit_log AS a
+    JOIN run_start AS r ON r.script = a.script AND a.run_at >= r.started
+    GROUP BY a.script, a.table_name
+),
+checks (check_type, description, expected, actual) AS (
+    SELECT 'stage', script || ': ' || table_name, rows_in, rows_kept + rows_rejected + rows_filtered
+    FROM t
+    UNION ALL
+    SELECT 'handoff', h.description, h.expected, h.actual
+    FROM (VALUES
+        ('staging.sub kept = clean.sub in',
+         (SELECT rows_kept FROM t WHERE table_name = 'staging.sub'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.sub')),
+        ('staging.num kept = clean.num in',
+         (SELECT rows_kept FROM t WHERE table_name = 'staging.num'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.num')),
+        ('staging.tag kept = clean.tag in',
+         (SELECT rows_kept FROM t WHERE table_name = 'staging.tag'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.tag')),
+        ('staging.tickers kept = clean.tickers in',
+         (SELECT rows_kept FROM t WHERE table_name = 'staging.tickers'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.tickers')),
+        ('staging.prices kept = clean.prices in',
+         (SELECT rows_kept FROM t WHERE table_name = 'staging.prices'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.prices')),
+        ('clean.num kept = clean.v_facts in',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.num'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.v_facts')),
+        ('clean.v_facts kept = clean.facts_latest in',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.v_facts'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.facts_latest')),
+        ('clean.v_facts kept = clean.facts_original in',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.v_facts'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.facts_original')),
+        ('clean.facts_latest kept = clean.quarters_latest in',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.facts_latest'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.quarters_latest')),
+        ('clean.facts_original kept = clean.quarters_original in',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.facts_original'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.quarters_original')),
+        ('clean.quarters_latest kept (reported + derived) = clean.financials_latest in',
+         (SELECT sum(rows_kept) FROM t
+          WHERE table_name IN ('clean.quarters_latest', 'clean.quarters_latest (derived Q4)')),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.financials_latest')),
+        ('clean.quarters_original kept (reported + derived) = clean.financials_original in',
+         (SELECT sum(rows_kept) FROM t
+          WHERE table_name IN ('clean.quarters_original', 'clean.quarters_original (derived Q4)')),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.financials_original')),
+        ('clean.financials_latest kept = clean.derived_latest in',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.financials_latest'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.derived_latest')),
+        ('clean.financials_original kept = clean.derived_original in',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.financials_original'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.derived_original')),
+        ('clean.sub kept = clean.filing_returns in',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.sub'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.filing_returns (20-day)')),
+        ('clean.sub kept = clean.v_filings in',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.sub'),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.v_filings')),
+        ('clean.quarters_latest kept (reported + derived) = sign rule (latest) in',
+         (SELECT sum(rows_kept) FROM t
+          WHERE table_name IN ('clean.quarters_latest', 'clean.quarters_latest (derived Q4)')),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.quarters_latest (sign rule)')),
+        ('clean.quarters_original kept (reported + derived) = sign rule (original) in',
+         (SELECT sum(rows_kept) FROM t
+          WHERE table_name IN ('clean.quarters_original', 'clean.quarters_original (derived Q4)')),
+         (SELECT rows_in FROM t WHERE table_name = 'clean.quarters_original (sign rule)'))
+    ) AS h (description, expected, actual)
+    UNION ALL
+    SELECT 'live', l.description, l.expected, l.actual
+    FROM (VALUES
+        ('clean.sub',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.sub'), (SELECT count(*) FROM clean.sub)),
+        ('clean.tag',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.tag'), (SELECT count(*) FROM clean.tag)),
+        ('clean.tickers',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.tickers'), (SELECT count(*) FROM clean.tickers)),
+        ('clean.facts_latest',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.facts_latest'),
+         (SELECT count(*) FROM clean.facts_latest)),
+        ('clean.facts_original',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.facts_original'),
+         (SELECT count(*) FROM clean.facts_original)),
+        ('clean.financials_latest',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.financials_latest'),
+         (SELECT count(*) FROM clean.financials_latest)),
+        ('clean.financials_original',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.financials_original'),
+         (SELECT count(*) FROM clean.financials_original)),
+        ('clean.ticker_bridge',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.ticker_bridge'),
+         (SELECT count(*) FROM clean.ticker_bridge)),
+        ('clean.filing_flags',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.filing_flags'),
+         (SELECT count(*) FROM clean.filing_flags)),
+        ('clean.v_filings',
+         (SELECT rows_kept FROM t WHERE table_name = 'clean.v_filings'),
+         (SELECT count(*) FROM clean.v_filings)),
+        ('clean.rejects (validate stage)',
+         (SELECT sum(rows_rejected) FROM t WHERE script = '06_validate.sql'),
+         (SELECT count(*) FROM clean.rejects WHERE stage = 'validate'))
+    ) AS l (description, expected, actual)
+)
+SELECT check_type, description, expected, actual, expected - actual
+FROM checks;
+
+-- Checks run = checks with zero unexplained rows + checks with a gap or a missing stage
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '06_validate.sql',
+    'validate',
+    'clean.reconciliation',
+    count(*),
+    count(*) FILTER (WHERE unexplained = 0),
+    0,
+    count(*) FILTER (WHERE unexplained IS DISTINCT FROM 0)
+FROM clean.reconciliation;
+
+COMMIT;
+
+-- Gather statistics for the planner
+ANALYZE clean.reconciliation;

@@ -1,6 +1,6 @@
 # Discovery
 
-Findings from profiling the raw data before any cleaning. Every number comes from `sql/02_discover.sql`, run against the staging tables loaded by `sql/01_load.sql`, unless marked as found during loading or as a supplementary check. Sections 8 and 9 are the exception: they report what `sql/04_clean.sql` and `sql/05_improve.sql` measured on the cleaned data. Each section ends with the decisions it leads to in later phases.
+Findings from profiling the raw data before any cleaning. Every number comes from `sql/02_discover.sql`, run against the staging tables loaded by `sql/01_load.sql`, unless marked as found during loading or as a supplementary check. Sections 8 to 10 are the exception: they report what `sql/04_clean.sql`, `sql/05_improve.sql` and `sql/06_validate.sql` measured on the cleaned data. Each section ends with the decisions it leads to in later phases.
 
 ## Contents
 
@@ -15,6 +15,7 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 9. [7. Ticker bridge and industry codes](#7-ticker-bridge-and-industry-codes)
 10. [8. Data quality after cleaning](#8-data-quality-after-cleaning)
 11. [9. Returns and filing coverage](#9-returns-and-filing-coverage)
+12. [10. Validation](#10-validation)
 
 ## Summary
 
@@ -34,6 +35,7 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 - After cleaning, gross profit is missing in 96.8% of finance company-quarters, and the filers with no SIC code (business development companies and credit funds) report no revenue at all: these gaps are structural. Quarterly operating cash flow and capex exist only for Q1 and Q4, because cash-flow statements are year to date.
 - 3,667 of 11,114 tickers have gaps in their price history; 6,009 one-day moves beyond ±50% and 3,618 margins beyond ±1,000% are flagged, not removed.
 - 28,174 of 49,083 filings (57.4%) get a 20-day return and 27,240 a 60-day return; 19,115 have no ticker, and the rest are NULL for a stated reason, mostly gaps in the ticker's prices and flagged price moves.
+- Validation flags 1,097 filings (2.2%); amended filings fail almost three times as often (6.3%). Filers left out of the return analysis are far smaller and less profitable than those in it, so the results describe larger listed companies.
 
 ---
 
@@ -624,3 +626,64 @@ The average excess return is negative, as is common for a sample dominated by sm
 - Returns are computed only over exact 20- and 60-day market windows; filings that can't fill one keep a NULL return with its reason, so the analysis can count them and test whether they differ.
 - The return analysis joins each filing to the original version of its own quarter's metrics, since restated values weren't known on the filing date.
 - Filers without a ticker (2,277) stay in `clean.v_filings`, so Phase 6 can compare their financials with matched filers to size the survivorship bias.
+
+---
+
+## 10. Validation
+
+**Question:** how many values break the proposal's validation rules, what causes the failures, and how different are the filers the return analysis can't cover?
+
+Measured by `sql/06_validate.sql`. Its 13 rules are listed in `clean.validation_rules`.
+
+### Sign rule
+
+| Version | Values checked | Rejected |
+|---|---|---|
+| Latest | 696,876 | 1,232 |
+| Original | 696,876 | 1,210 |
+
+| Cause (latest version) | Values |
+|---|---|
+| Total assets or liabilities and equity not positive | 619, all but one exactly zero |
+| Negative value in a derived Q4 (full year minus nine months) | 500 |
+| Negative value as reported | 113 |
+
+By metric: liabilities and equity 325, capex 296, total assets 294, revenue 212, cost of revenue 101, current assets 3, cash 1. The zero totals are reported values, not missing ones. A negative derived Q4 means the full-year value is smaller than the nine-month value, which happens when the 10-K revises figures the Q3 10-Q reported, so the subtraction mixes two versions.
+
+### Formula checks
+
+| Rule | Version | Checked | Failures | Median gap among failures |
+|---|---|---|---|---|
+| R07 assets = liabilities and equity (1%) | Latest | 54,276 | 93 | 7.2% |
+| R07 | Original | 54,276 | 15 | 20.0% |
+| R08 gross profit = revenue − cost (1%) | Latest | 21,136 | 424 | 17.6% of revenue |
+| R08 | Original | 21,136 | 414 | 18.2% of revenue |
+
+- **Mixed filings:** 87 of the 93 latest-version balance-sheet failures take total assets and liabilities and equity from different filings. The latest version keeps each metric's newest value on its own, so a later filing that updates one total but not the other breaks the identity. The original version takes both from the first filing and fails only 15 times.
+- **Gross profit:** failures are about as common in both versions, so restatements don't explain them. They more likely reflect companies whose reported gross profit uses a different cost line than the one mapped to cost of revenue.
+
+### Filing results
+
+| Group | Filings with a result | Failed validation | Share |
+|---|---|---|---|
+| All | 48,973 | 1,097 | 2.2% |
+| Amended | 954 | 60 | 6.3% |
+| Not amended | 48,019 | 1,037 | 2.2% |
+
+110 filings have no metrics for their quarter and no result. No return window starts on or before its filing date.
+
+### Coverage and survivorship
+
+| Group | Filers | Median quarterly revenue | Median total assets | Median net margin | Median debt-to-assets | Filings failing validation |
+|---|---|---|---|---|---|---|
+| Priced ticker (in the return analysis) | 3,831 | $200.7M | $1,344M | +3.1% | 0.55 | 1.4% |
+| No ticker | 2,277 | $21.8M | $177M | −11.0% | 0.62 | 3.0% |
+| Ticker without prices (mostly OTC) | 759 | $0.5M | $5.3M | −41.2% | 0.91 | 4.9% |
+
+Coverage: 66.8% of filers have a ticker and 55.8% a priced one; 57.4% of filings get a 20-day return and 55.5% a 60-day return.
+
+**Decisions:**
+- The published financials exclude sign-rule rejects, and the validation flag is an analysis variable in RQ3 rather than a reason to drop filings.
+- The analysis compares amended and non-amended filings within the same filing quarter, as planned, because amended filings both fail validation more often and cluster in early quarters.
+- `analysis.md` states that return results describe larger, listed, mostly profitable companies: the unmatched filers are an order of magnitude smaller and loss-making at the median.
+- The latest version's balance-sheet mismatches are reported in the data quality report; company financials are published as the latest values per metric, as planned, with the R07 flag beside them.
