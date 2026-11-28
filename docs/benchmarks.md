@@ -291,7 +291,7 @@ Runs of `sql/05_improve.sql`, timed with `\timing` and `time psql`. The first fo
 
 ## Validate: checks and reconciliation
 
-A run of `sql/06_validate.sql` through the coverage tables took 1.8 s in total.
+The full run of `sql/06_validate.sql` took 1.95 s.
 
 | Step | Rows | Time |
 |---|---|---|
@@ -302,5 +302,6 @@ A run of `sql/06_validate.sql` through the coverage tables took 1.8 s in total.
 | Formula checks R07 and R08, both versions | 946 flagged | 0.08 s |
 | Write-back `UPDATE` of `failed_validation` | 49,083 | 0.35–0.49 s |
 | Coverage and survivorship | 7 and 3 rows | 0.30 s |
+| Reconciliation: 71 checks over the latest run of every script | 71 | 0.18 s |
 
 **Finding:** every check reads the Phase 4 and 5 tables, which hold at most about 700,000 rows, so the whole script runs in under two seconds. As in Phase 3, each sign-rule audit row takes as long as its insert, because both re-read the temporary check view.
