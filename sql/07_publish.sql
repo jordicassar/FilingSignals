@@ -6,7 +6,8 @@
 \set ON_ERROR_STOP on
 \timing on
 
--- Drop this script's views
+-- Drop this script's views and tables
+DROP TABLE IF EXISTS reporting.data_dictionary;
 DROP VIEW IF EXISTS reporting.data_quality_report;
 DROP VIEW IF EXISTS reporting.filing_returns;
 DROP VIEW IF EXISTS reporting.company_financials;
@@ -210,3 +211,146 @@ SELECT
     (SELECT count(*) FROM clean.sub) - (SELECT sum(filings) FROM reporting.data_quality_report);
 
 COMMIT;
+
+
+-- reporting.data_dictionary: one row per column of each published view. Names, order and types come from
+-- information_schema, so they always match the views; only the unit and description are written here.
+CREATE TABLE reporting.data_dictionary (
+    view_name       TEXT COLLATE "C"    NOT NULL,
+    column_name     TEXT COLLATE "C"    NOT NULL,
+    position        SMALLINT            NOT NULL,
+    data_type       TEXT                NOT NULL,
+    unit            TEXT                NULL,
+    description     TEXT                NULL,
+    PRIMARY KEY (view_name, column_name)
+);
+
+-- Describe every published column
+BEGIN;
+
+-- A description for view '*' applies to that column in every view; a view's own description wins
+INSERT INTO reporting.data_dictionary (view_name, column_name, position, data_type, unit, description)
+SELECT view_name, column_name, position, data_type, unit, description
+FROM (
+    SELECT
+        c.table_name AS view_name,
+        c.column_name,
+        c.ordinal_position AS position,
+        c.data_type,
+        d.unit,
+        d.description,
+        ROW_NUMBER() OVER (
+            PARTITION BY c.table_name, c.column_name
+            ORDER BY (d.view_name = '*')
+        ) AS rn
+    FROM information_schema.columns AS c
+    LEFT JOIN (VALUES
+        ('*', 'cik', 'id', 'SEC Central Index Key of the company'),
+        ('*', 'name', 'text', 'Company name, from its latest filing'),
+        ('*', 'division', 'text',
+            'SIC division of the company: from its latest filing in company_financials, '
+            || 'from the filing''s own SIC code in filing_returns; "Unclassified" when there is no SIC code'),
+        ('*', 'is_spac', 'boolean', 'SIC 6770, a blank-check company (SPAC); its division stays finance'),
+        ('*', 'filing_quarter', 'text', 'SEC quarter in which the filing was made, for example 2023q1'),
+        ('*', 'gross_margin', 'ratio',
+            'Gross profit / revenue; NULL when revenue is missing or not positive'),
+        ('*', 'operating_margin', 'ratio',
+            'Operating income / revenue; NULL when revenue is missing or not positive'),
+        ('*', 'net_margin', 'ratio', 'Net income / revenue; NULL when revenue is missing or not positive'),
+        ('*', 'revenue_growth', 'ratio',
+            'Revenue / revenue of the same quarter a year earlier, minus 1; NULL without that quarter'),
+        ('*', 'net_margin_change', 'ratio',
+            'Net margin minus the net margin of the same quarter a year earlier'),
+        ('*', 'current_ratio', 'ratio', 'Current assets / current liabilities'),
+        ('*', 'debt_to_assets', 'ratio', 'Total liabilities / total assets'),
+
+        ('company_financials', 'ddate', 'date', 'Quarter end of the values'),
+        ('company_financials', 'revenue', 'USD', 'Revenue for the quarter'),
+        ('company_financials', 'cost_of_revenue', 'USD', 'Cost of revenue for the quarter'),
+        ('company_financials', 'gross_profit', 'USD', 'Gross profit for the quarter'),
+        ('company_financials', 'operating_income', 'USD', 'Operating income for the quarter'),
+        ('company_financials', 'net_income', 'USD',
+            'Net income for the quarter, parent company only where reported'),
+        ('company_financials', 'eps_diluted', 'USD per share',
+            'Diluted earnings per share; never derived, so a Q4 value appears only where a 10-K reports one'),
+        ('company_financials', 'total_assets', 'USD', 'Total assets at the quarter end'),
+        ('company_financials', 'current_assets', 'USD', 'Current assets at the quarter end'),
+        ('company_financials', 'total_liabilities', 'USD', 'Total liabilities at the quarter end'),
+        ('company_financials', 'current_liabilities', 'USD', 'Current liabilities at the quarter end'),
+        ('company_financials', 'stockholders_equity', 'USD', 'Stockholders'' equity at the quarter end'),
+        ('company_financials', 'liabilities_and_equity', 'USD',
+            'Total liabilities and equity at the quarter end'),
+        ('company_financials', 'cash', 'USD', 'Cash and cash equivalents at the quarter end'),
+        ('company_financials', 'operating_cash_flow', 'USD',
+            'Operating cash flow for the quarter; mostly Q1 and Q4, as 10-Qs report cash flow year to date'),
+        ('company_financials', 'capex', 'USD',
+            'Capital expenditures for the quarter; mostly Q1 and Q4, as above'),
+        ('company_financials', 'has_rejected_values', 'boolean',
+            'At least one value of this quarter failed the sign rule and is published as NULL'),
+        ('company_financials', 'fails_balance_sheet', 'boolean',
+            'Total assets differ from liabilities and equity by more than 1% (rule R07)'),
+        ('company_financials', 'fails_gross_profit', 'boolean',
+            'Gross profit differs from revenue minus cost of revenue by more than 1% of revenue (rule R08)'),
+
+        ('filing_returns', 'adsh', 'id', 'SEC accession number of the filing'),
+        ('filing_returns', 'ticker', 'text',
+            'Primary ticker of the company; NULL when it has none with prices'),
+        ('filing_returns', 'form', 'text', '10-K, 10-Q, 10-K/A or 10-Q/A'),
+        ('filing_returns', 'fy', 'year', 'Fiscal year the filing reports'),
+        ('filing_returns', 'fp', 'text', 'Fiscal period the filing reports: FY, Q1, Q2 or Q3'),
+        ('filing_returns', 'period', 'date', 'Balance-sheet date of the filing (period end)'),
+        ('filing_returns', 'filed', 'date',
+            'Date the filing was accepted by the SEC; returns are measured from here'),
+        ('filing_returns', 'is_amended', 'boolean', 'The filing was later amended (sub.prevrpt)'),
+        ('filing_returns', 'days_to_data_end', 'days',
+            'Days from filing to the last filing in the data: less time means less chance to be amended'),
+        ('filing_returns', 'custom_tag_share', 'share',
+            'Share of the filing''s consolidated facts that use a company-defined (custom) tag'),
+        ('filing_returns', 'failed_validation', 'boolean',
+            'The filing''s own quarter failed a sign or formula check; NULL when it has no metrics'),
+        ('filing_returns', 'start_date', 'date', 'First trading day strictly after the filing date'),
+        ('filing_returns', 'return_20', 'ratio',
+            'Stock return over the next 20 trading days; NULL with reason_20'),
+        ('filing_returns', 'spy_return_20', 'ratio', 'SPY return over the same 20 trading days'),
+        ('filing_returns', 'excess_20', 'ratio', 'return_20 minus spy_return_20'),
+        ('filing_returns', 'reason_20', 'text',
+            'ok, or why return_20 is NULL: no_ticker, no_start, short_history, gap or outlier'),
+        ('filing_returns', 'return_60', 'ratio',
+            'Stock return over the next 60 trading days; NULL with reason_60'),
+        ('filing_returns', 'spy_return_60', 'ratio', 'SPY return over the same 60 trading days'),
+        ('filing_returns', 'excess_60', 'ratio', 'return_60 minus spy_return_60'),
+        ('filing_returns', 'reason_60', 'text', 'ok, or why return_60 is NULL, as for reason_20'),
+
+        ('data_quality_report', 'industry', 'text',
+            'SIC division of the filings, with SPACs as their own group'),
+        ('data_quality_report', 'filings', 'count', 'Filings in the industry and quarter'),
+        ('data_quality_report', 'completeness', 'share',
+            'Average share of the 15 metrics present in the filings'' own quarters, as originally filed'),
+        ('data_quality_report', 'validity', 'share',
+            'Share of filings whose own quarter has no sign-rule rejects'),
+        ('data_quality_report', 'consistency', 'share',
+            'Share of checkable filings whose own quarter passes the formula checks (R07, R08)'),
+        ('data_quality_report', 'match_rate', 'share', 'Share of filings whose company has a priced ticker'),
+        ('data_quality_report', 'return_20_rate', 'share', 'Share of filings with a 20-day return')
+    ) AS d (view_name, column_name, unit, description)
+        ON d.column_name = c.column_name AND d.view_name IN (c.table_name, '*')
+    WHERE c.table_schema = 'reporting' AND c.table_name <> 'data_dictionary'
+) AS described
+WHERE rn = 1;
+
+-- Published columns in = described + rejected (no description, to be added above)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '07_publish.sql',
+    'publish',
+    'reporting.data_dictionary',
+    (SELECT count(*) FROM information_schema.columns
+     WHERE table_schema = 'reporting' AND table_name <> 'data_dictionary'),
+    (SELECT count(*) FROM reporting.data_dictionary WHERE description IS NOT NULL),
+    (SELECT count(*) FROM reporting.data_dictionary WHERE description IS NULL),
+    0;
+
+COMMIT;
+
+-- Gather statistics for the planner
+ANALYZE reporting.data_dictionary;
