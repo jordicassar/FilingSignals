@@ -7,6 +7,8 @@
 \timing on
 
 -- Drop this script's tables, validation_failures first because it references validation_rules
+DROP TABLE IF EXISTS clean.survivorship;
+DROP TABLE IF EXISTS clean.coverage;
 DROP TABLE IF EXISTS clean.validation_failures;
 DROP TABLE IF EXISTS clean.validation_rules;
 
@@ -372,3 +374,139 @@ COMMIT;
 
 -- Gather statistics for the planner
 ANALYZE clean.filing_flags;
+
+
+-- clean.coverage: R09 and R10, how many filers and filings survive each join on the way to a return
+CREATE TABLE clean.coverage (
+    level           TEXT COLLATE "C"    NOT NULL CHECK (level IN ('filer', 'filing')),
+    step_order      SMALLINT            NOT NULL,
+    step            TEXT                NOT NULL,
+    n               BIGINT              NOT NULL CHECK (n >= 0),
+    share_of_prior  NUMERIC             NULL,
+    share_of_all    NUMERIC             NOT NULL,
+    PRIMARY KEY (level, step_order)
+);
+
+-- Measure coverage at each join
+BEGIN;
+
+-- Each step's count, with its share of the step before (LAG) and of the first step (FIRST_VALUE)
+INSERT INTO clean.coverage (level, step_order, step, n, share_of_prior, share_of_all)
+SELECT
+    level,
+    step_order,
+    step,
+    n,
+    round(n::numeric / LAG(n) OVER w, 4),
+    round(n::numeric / FIRST_VALUE(n) OVER w, 4)
+FROM (
+    SELECT 'filer' AS level, 1 AS step_order, 'In-scope filers' AS step,
+           (SELECT count(DISTINCT cik) FROM clean.sub) AS n
+    UNION ALL
+    SELECT 'filer', 2, 'With a ticker in the SEC file',
+           (SELECT count(DISTINCT cik) FROM clean.tickers WHERE cik IN (SELECT cik FROM clean.sub))
+    UNION ALL
+    SELECT 'filer', 3, 'With a ticker that has prices',
+           (SELECT count(*) FROM clean.ticker_bridge)
+    UNION ALL
+    SELECT 'filing', 1, 'In-scope filings',
+           (SELECT count(*) FROM clean.sub)
+    UNION ALL
+    SELECT 'filing', 2, 'Filed by a company with a priced ticker',
+           (SELECT count(*) FROM clean.filing_returns WHERE ticker IS NOT NULL)
+    UNION ALL
+    SELECT 'filing', 3, 'With a 20-day return',
+           (SELECT count(*) FROM clean.filing_returns WHERE reason_20 = 'ok')
+    UNION ALL
+    SELECT 'filing', 4, 'With a 60-day return',
+           (SELECT count(*) FROM clean.filing_returns WHERE reason_60 = 'ok')
+) AS steps
+WINDOW w AS (PARTITION BY level ORDER BY step_order);
+
+-- Steps measured = one row per step (3 filer steps, 4 filing steps)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '06_validate.sql',
+    'validate',
+    'clean.coverage',
+    7,
+    (SELECT count(*) FROM clean.coverage),
+    0,
+    7 - (SELECT count(*) FROM clean.coverage);
+
+COMMIT;
+
+-- Gather statistics for the planner
+ANALYZE clean.coverage;
+
+
+-- clean.survivorship: R10, how the companies left out of the return analysis compare with those in it.
+-- Medians over each group's company-quarters (latest values), so a few extreme companies don't dominate.
+CREATE TABLE clean.survivorship (
+    filer_group             TEXT COLLATE "C"    PRIMARY KEY
+        CHECK (filer_group IN ('priced_ticker', 'ticker_without_prices', 'no_ticker')),
+    filers                  BIGINT              NOT NULL,
+    company_quarters        BIGINT              NOT NULL,
+    median_revenue          NUMERIC             NULL,
+    median_total_assets     NUMERIC             NULL,
+    median_net_margin       NUMERIC             NULL,
+    median_debt_to_assets   NUMERIC             NULL,
+    failed_validation_pct   NUMERIC             NULL
+);
+
+-- Compare matched and unmatched filers
+BEGIN;
+
+-- Each company-quarter takes its company's group: in the bridge, a ticker without prices, or no ticker
+INSERT INTO clean.survivorship (
+    filer_group, filers, company_quarters,
+    median_revenue, median_total_assets, median_net_margin, median_debt_to_assets, failed_validation_pct
+)
+WITH groups AS (
+    SELECT
+        s.cik,
+        CASE
+            WHEN s.cik IN (SELECT cik FROM clean.ticker_bridge) THEN 'priced_ticker'
+            WHEN s.cik IN (SELECT cik FROM clean.tickers) THEN 'ticker_without_prices'
+            ELSE 'no_ticker'
+        END AS filer_group
+    FROM (SELECT DISTINCT cik FROM clean.sub) AS s
+),
+validation AS (
+    SELECT
+        cik,
+        round(100.0 * count(*) FILTER (WHERE failed_validation) / NULLIF(count(failed_validation), 0), 2)
+            AS failed_pct
+    FROM clean.filing_flags
+    GROUP BY cik
+)
+SELECT
+    g.filer_group,
+    count(DISTINCT g.cik),
+    count(f.cik),
+    percentile_cont(0.5) WITHIN GROUP (ORDER BY f.revenue),
+    percentile_cont(0.5) WITHIN GROUP (ORDER BY f.total_assets),
+    round((percentile_cont(0.5) WITHIN GROUP (ORDER BY d.net_margin))::numeric, 4),
+    round((percentile_cont(0.5) WITHIN GROUP (ORDER BY d.debt_to_assets))::numeric, 4),
+    round(avg(v.failed_pct), 2)
+FROM groups AS g
+LEFT JOIN clean.financials_latest AS f ON f.cik = g.cik
+LEFT JOIN clean.derived_latest AS d ON d.cik = f.cik AND d.ddate = f.ddate
+LEFT JOIN validation AS v ON v.cik = g.cik
+GROUP BY g.filer_group;
+
+-- Filers in = filers across the three groups
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '06_validate.sql',
+    'validate',
+    'clean.survivorship',
+    (SELECT count(DISTINCT cik) FROM clean.sub),
+    (SELECT sum(filers) FROM clean.survivorship),
+    0,
+    (SELECT count(DISTINCT cik) FROM clean.sub) - (SELECT sum(filers) FROM clean.survivorship);
+
+COMMIT;
+
+-- Gather statistics for the planner
+ANALYZE clean.survivorship;
