@@ -354,3 +354,86 @@ COMMIT;
 
 -- Gather statistics for the planner
 ANALYZE reporting.data_dictionary;
+
+
+-- analyst: a read-only role that sees the published outputs and nothing else.
+-- Views run with their owner's rights, so analyst can read them without any access to clean or staging.
+-- Grants are made after the views are created, because re-creating a view removes its grants.
+
+-- Create the role once; roles belong to the server, not the database, so they outlive a rebuild
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'analyst') THEN
+        CREATE ROLE analyst NOLOGIN;
+    END IF;
+END
+$$;
+
+-- Read access to reporting only
+REVOKE ALL ON SCHEMA staging, clean FROM analyst;
+REVOKE ALL ON ALL TABLES IN SCHEMA staging, clean FROM analyst;
+GRANT USAGE ON SCHEMA reporting TO analyst;
+GRANT SELECT ON ALL TABLES IN SCHEMA reporting TO analyst;
+
+-- Confirm the role's access
+BEGIN;
+
+-- Checks in = passed + failed: analyst can read every reporting object, and can't reach staging or clean
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '07_publish.sql',
+    'publish',
+    'analyst access',
+    count(*),
+    count(*) FILTER (WHERE passed),
+    0,
+    count(*) FILTER (WHERE NOT passed)
+FROM (
+    SELECT has_table_privilege('analyst', c.oid, 'SELECT') AS passed
+    FROM pg_class AS c
+    JOIN pg_namespace AS n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'reporting' AND c.relkind IN ('r', 'v')
+    UNION ALL
+    SELECT has_schema_privilege('analyst', 'reporting', 'USAGE')
+    UNION ALL
+    SELECT NOT has_schema_privilege('analyst', 'staging', 'USAGE')
+    UNION ALL
+    SELECT NOT has_schema_privilege('analyst', 'clean', 'USAGE')
+) AS checks;
+
+COMMIT;
+
+
+-- Export each published view and the dictionary to CSV in exports/, ignored by git.
+-- Each file's data lines are counted and logged against its view's rows.
+\! mkdir -p exports
+
+\copy (SELECT * FROM reporting.company_financials ORDER BY cik, ddate) TO 'exports/company_financials.csv' CSV HEADER
+\copy (SELECT * FROM reporting.filing_returns ORDER BY filed, adsh) TO 'exports/filing_returns.csv' CSV HEADER
+\copy (SELECT * FROM reporting.data_quality_report ORDER BY industry, filing_quarter) TO 'exports/data_quality_report.csv' CSV HEADER
+\copy (SELECT * FROM reporting.data_dictionary ORDER BY view_name, position) TO 'exports/data_dictionary.csv' CSV HEADER
+
+-- Lines in each file, including the header
+\set financials_lines `wc -l < exports/company_financials.csv`
+\set returns_lines `wc -l < exports/filing_returns.csv`
+\set quality_lines `wc -l < exports/data_quality_report.csv`
+\set dictionary_lines `wc -l < exports/data_dictionary.csv`
+
+-- Log each export
+BEGIN;
+
+-- View rows in = data lines written (file lines minus the header)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '07_publish.sql', 'publish', table_name, rows_in, rows_kept, 0, rows_in - rows_kept
+FROM (VALUES
+    ('exports/company_financials.csv',
+     (SELECT count(*) FROM reporting.company_financials), :financials_lines - 1),
+    ('exports/filing_returns.csv',
+     (SELECT count(*) FROM reporting.filing_returns), :returns_lines - 1),
+    ('exports/data_quality_report.csv',
+     (SELECT count(*) FROM reporting.data_quality_report), :quality_lines - 1),
+    ('exports/data_dictionary.csv',
+     (SELECT count(*) FROM reporting.data_dictionary), :dictionary_lines - 1)
+) AS e (table_name, rows_in, rows_kept);
+
+COMMIT;

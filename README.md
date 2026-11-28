@@ -52,7 +52,7 @@ Numbered SQL scripts, run in order, one per stage. Every transformation is a tab
 | 4 | `sql/04_clean.sql` | Deduplicate, pivot and flag outliers |
 | 5 | `sql/05_improve.sql` | Ticker bridge, returns, derived metrics and quality flags |
 | 6 | `sql/06_validate.sql` | Validation rules and reconciliation |
-| 7 | `sql/07_publish.sql` | Published views in the `reporting` schema |
+| 7 | `sql/07_publish.sql` | Published views in the `reporting` schema, data dictionary, read-only `analyst` role and CSV exports |
 | 8 | `sql/08_analyze.sql` | Queries answering the research questions |
 
 Rows that fail a check go to a rejects table with a reason; nothing is silently dropped.
@@ -120,7 +120,9 @@ psql -d filing_signals -f sql/01_load.sql
 # … through sql/08_analyze.sql
 ```
 
-The full load takes about 3–4 minutes. To rebuild everything from scratch, run `dropdb filing_signals` and repeat this step.
+The full load takes about 3–4 minutes. To rebuild everything from scratch, run `dropdb filing_signals` and repeat this step. Re-running one script also drops the later scripts' views that read its tables, so re-run the later scripts after it.
+
+`07_publish.sql` writes the published outputs to `exports/` as CSV (`company_financials.csv`, `filing_returns.csv`, `data_quality_report.csv` and `data_dictionary.csv`). The folder is not committed; running the script regenerates it.
 
 ## Documentation
 
