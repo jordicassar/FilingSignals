@@ -309,3 +309,66 @@ COMMIT;
 
 -- Gather statistics for the planner
 ANALYZE clean.validation_failures;
+
+
+-- Write the results back to clean.filing_flags.failed_validation, which clean.v_filings reads.
+-- A filing fails when its own quarter (original version, the values known on the filing date) fails a formula
+-- check or has a value rejected by the sign rule, or when its return window failed the look-ahead check.
+-- Filings with no metrics for their quarter and no look-ahead failure stay NULL: there was nothing to check.
+-- 05_improve.sql rebuilds clean.filing_flags, so this script must run after it.
+
+-- Flag each filing's validation result
+BEGIN;
+
+-- true when any check failed, false when every check passed, NULL when nothing was checked
+UPDATE clean.filing_flags AS f
+SET failed_validation = v.failed
+FROM (
+    SELECT
+        s.adsh,
+        CASE
+            WHEN EXISTS (
+                SELECT 1
+                FROM clean.validation_failures AS vf
+                WHERE vf.version = 'original' AND vf.cik = s.cik AND vf.ddate = s.period
+            ) THEN true
+            WHEN EXISTS (
+                SELECT 1
+                FROM clean.rejects AS r
+                WHERE r.stage = 'validate' AND r.source_table = 'clean.quarters_original'
+                  AND (r.raw_row ->> 'cik')::bigint = s.cik
+                  AND (r.raw_row ->> 'ddate')::date = s.period
+            ) THEN true
+            WHEN EXISTS (
+                SELECT 1
+                FROM clean.rejects AS r
+                WHERE r.stage = 'validate' AND r.source_table = 'clean.filing_returns'
+                  AND r.row_key = s.adsh
+            ) THEN true
+            WHEN EXISTS (
+                SELECT 1
+                FROM clean.financials_original AS fo
+                WHERE fo.cik = s.cik AND fo.ddate = s.period
+            ) THEN false
+            ELSE NULL
+        END AS failed
+    FROM clean.sub AS s
+) AS v
+WHERE v.adsh = f.adsh;
+
+-- Filings in = given a result (true or false) + left NULL (no metrics for their quarter)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '06_validate.sql',
+    'validate',
+    'clean.filing_flags (failed_validation)',
+    count(*),
+    count(failed_validation),
+    0,
+    count(*) - count(failed_validation)
+FROM clean.filing_flags;
+
+COMMIT;
+
+-- Gather statistics for the planner
+ANALYZE clean.filing_flags;
