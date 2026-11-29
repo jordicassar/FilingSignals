@@ -374,9 +374,13 @@ The findings from these checks are in [discovery.md](discovery.md#10-validation)
 
 ## Phase 9: Finish
 
-- [ ] Rebuild from scratch: `dropdb`, `createdb`, then run scripts `00` through `08` in order.
+- [x] Rebuild from scratch: `dropdb`, `createdb`, then run scripts `00` through `08` in order. The rebuild took 22 minutes and reproduced every published output exactly: all 15 database fingerprints and the four export checksums matched the ones taken before it (see [benchmarks.md](benchmarks.md#clean-rebuild)).
 - [x] Run `EXPLAIN ANALYZE` on the heaviest queries and add any missing indexes. No index was missing; the returns insert's start day became an equality join to a trading calendar (35.7 s to 6.3 s), and `04_clean.sql` counts `v_facts` once for its audit rows (about 18 s saved). See [benchmarks.md](benchmarks.md#tuning-returns-and-audit-rows).
 - [x] Make sure the README covers the purpose, data sources, how to run the project, the script order and where the outputs are. It lists every script with its time, the commands in order and the re-run rule, and an Outputs section names each published view, function, export and the Supabase copy.
-- [ ] Final review against the deliverables list in the proposal.
+- [x] Final review against the deliverables list in the proposal:
+  - [x] Numbered SQL scripts for every stage, commented and run in order: `00_setup.sql` to `08_analyze.sql`, rebuilt from scratch in one chained run
+  - [x] Published views `company_financials`, `filing_returns` and `data_quality_report`, also exported as CSV, with a data dictionary, a read-only `analyst` role and a copy on Supabase
+  - [x] The metric dictionary (15 metrics), tag map (76 tag versions) and validation rules (13 rules) stored as tables in `clean`
+  - [x] A short written analysis answering the four research questions, with the queries behind each result: [analysis.md](analysis.md)
 
 **Done when:** a clean rebuild reproduces every published output, and every deliverable in the proposal is present.

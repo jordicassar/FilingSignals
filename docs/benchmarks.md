@@ -20,6 +20,7 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 14. [Improve: bridge, returns and flags](#improve-bridge-returns-and-flags)
 15. [Validate: checks and reconciliation](#validate-checks-and-reconciliation)
 16. [Tuning: returns and audit rows](#tuning-returns-and-audit-rows)
+17. [Clean rebuild](#clean-rebuild)
 
 ## Summary
 
@@ -333,3 +334,19 @@ Each audit row in `04_clean.sql` counted `clean.v_facts` twice, and each count r
 ### Remaining costs
 
 `03_structure.sql` still reads its check views over the 28M-row staging tables three times each for `num` and `prices`: rejects, typed insert and audit row. Materializing the check views as temporary tables would avoid the re-reads but write two 28M-row tables; the stage runs once per rebuild, so it is left as is.
+
+## Clean rebuild
+
+`dropdb`, `createdb` and scripts `00` to `08` in order, from the raw files, in one chained command that stops at the first failure. Every output was fingerprinted before the rebuild (row count and an MD5 of all rows in key order for the published views, the analysis views and the validation tables, and the MD5 of each CSV export) and again after it.
+
+| Script | Rebuild | Re-run on a settled database |
+|---|---|---|
+| `01_load.sql` | 1.5 min | About 3 min |
+| `02_discover.sql` | About 11 min | About 2 min |
+| `03_structure.sql` | 8 min | About 4.5 min |
+| `04_clean.sql` to `08_analyze.sql` | 1.5 min | About 1.5 min |
+| Total | 22 min | About 11 min |
+
+All 15 database fingerprints and all four export checksums matched: the rebuild reproduces every published output exactly, including the quartiles of RQ3, which `NTILE` could in principle split differently where custom-tag shares tie.
+
+**Finding:** the extra time falls on the first full reads of the freshly loaded staging tables. `02_discover.sql` is the first script to scan all 28M rows of `staging.num` and `staging.prices`, and `03_structure.sql`'s first check of `num` took 3 min 0 s in the rebuild. The same check, run again afterwards, took 6.1 s. After a bulk load PostgreSQL records each row's commit status on its page the first time the row is read, so the first full scan of each table also writes it back, about 5 GB for `staging.num` alone; later scans only read. The cost is paid once per load, which is why a clean rebuild is about twice as slow as a re-run.
