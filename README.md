@@ -147,7 +147,7 @@ psql -d filing_signals -f sql/07_publish.sql
 psql -P pager=off -d filing_signals -f sql/08_analyze.sql
 ```
 
-A build from an empty database takes about 22 minutes: the first scripts to read the freshly loaded 28M-row tables (`02_discover.sql` and the first checks in `03_structure.sql`) also write visibility information to every page, so they run several times slower than on later runs. Re-running the scripts on a settled database takes about 11 minutes, as in the Pipeline table. `02_discover.sql` only reads and prints, so it can be skipped. To rebuild everything from scratch, run `dropdb filing_signals` and repeat this step; a clean rebuild reproduces every published output exactly.
+A full build takes about 11 minutes, as in the Pipeline table. One recorded clean rebuild took 22 minutes, but a second fresh load ran `01_load.sql` and `02_discover.sql` at their usual speed, so the extra time came from conditions on the machine during that run rather than from the scripts (see [Benchmarks](docs/benchmarks.md#clean-rebuild)). `02_discover.sql` only reads and prints, so it can be skipped. To rebuild everything from scratch, run `dropdb filing_signals` and repeat this step; a clean rebuild reproduces every published output exactly.
 
 Each script can be re-run on its own, but its drops cascade to the later scripts' views that read its tables, so re-run the later scripts after it. In particular, `06_validate.sql` must follow `05_improve.sql`, which rebuilds the filing flags that validation fills in.
 

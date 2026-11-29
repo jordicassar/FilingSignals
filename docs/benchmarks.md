@@ -21,6 +21,7 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 15. [Validate: checks and reconciliation](#validate-checks-and-reconciliation)
 16. [Tuning: returns and audit rows](#tuning-returns-and-audit-rows)
 17. [Clean rebuild](#clean-rebuild)
+18. [Load: freezing during the load](#load-freezing-during-the-load)
 
 ## Summary
 
@@ -339,14 +340,26 @@ Each audit row in `04_clean.sql` counted `clean.v_facts` twice, and each count r
 
 `dropdb`, `createdb` and scripts `00` to `08` in order, from the raw files, in one chained command that stops at the first failure. Every output was fingerprinted before the rebuild (row count and an MD5 of all rows in key order for the published views, the analysis views and the validation tables, and the MD5 of each CSV export) and again after it.
 
-| Script | Rebuild | Re-run on a settled database |
+| Script | Rebuild | Second fresh load, timed per statement |
 |---|---|---|
-| `01_load.sql` | 1.5 min | About 3 min |
-| `02_discover.sql` | About 11 min | About 2 min |
-| `03_structure.sql` | 8 min | About 4.5 min |
-| `04_clean.sql` to `08_analyze.sql` | 1.5 min | About 1.5 min |
-| Total | 22 min | About 11 min |
+| `01_load.sql` and `02_discover.sql` | 12.5 min | 6.0 min (197 s and 162 s) |
+| `03_structure.sql` | 8 min | 5.2 min (313 s); its first check of `num` took 17 s |
+| `04_clean.sql` to `08_analyze.sql` | 1.5 min | About 1.5 min (from the re-runs) |
+| Total | 22 min | About 12.5 min |
+
+The rebuild's times come from the audit log, whose timestamps mark when each transaction starts, so `01_load.sql` and `02_discover.sql` can only be timed together.
 
 All 15 database fingerprints and all four export checksums matched: the rebuild reproduces every published output exactly, including the quartiles of RQ3, which `NTILE` could in principle split differently where custom-tag shares tie.
 
-**Finding:** the extra time falls on the first full reads of the freshly loaded staging tables. `02_discover.sql` is the first script to scan all 28M rows of `staging.num` and `staging.prices`, and `03_structure.sql`'s first check of `num` took 3 min 0 s in the rebuild. The same check, run again afterwards, took 6.1 s. After a bulk load PostgreSQL records each row's commit status on its page the first time the row is read, so the first full scan of each table also writes it back, about 5 GB for `staging.num` alone; later scans only read. The cost is paid once per load, which is why a clean rebuild is about twice as slow as a re-run.
+**Finding:** the rebuild was twice as slow as expected, and the slowdown didn't come from the scripts. Its first check of `num` in `03_structure.sql` took 3 min 0 s; run again afterwards it took 6.1 s. One explanation, that the first full read of freshly loaded data must also write each row's commit status back to its page, was tested and ruled out (see [Load: freezing during the load](#load-freezing-during-the-load)): first scans right after a fresh load were as fast as later ones. A second fresh load into a scratch database, with every statement timed, ran `01_load.sql` in 197 s and `02_discover.sql` in 162 s, their usual speed. The rebuild's extra time therefore came from conditions on the machine during that run, such as competing disk activity, which the scripts can't control.
+
+## Load: freezing during the load
+
+`01_load.sql` ends with `ANALYZE` on the staging tables. `VACUUM (FREEZE, ANALYZE)` would also record every row as visible to all transactions while the data is still in memory, so the first later read wouldn't have to. Both versions were run in a scratch database, each from an empty database, then each large table was scanned twice with `count(*)`.
+
+| Version | Load | First scans: `num` / `prices` / `pre` | Second scans |
+|---|---|---|---|
+| `ANALYZE` | 190 s | 0.65 / 1.12 / 0.14 s | 0.62 / 0.53 / 0.13 s |
+| `VACUUM (FREEZE, ANALYZE)` | 191 s | 0.75 / 0.43 / 0.12 s | 0.55 / 0.45 / 0.11 s |
+
+**Finding:** freezing during the load made no measurable difference to the load or to the scans after it, so `01_load.sql` keeps `ANALYZE`. A first scan after the load was already about as fast as a second one, so there was no first-read cost to remove.
