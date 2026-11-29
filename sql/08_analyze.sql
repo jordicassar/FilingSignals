@@ -6,7 +6,9 @@
 \set ON_ERROR_STOP on
 \timing on
 
--- Drop this script's functions
+-- Drop this script's views and functions
+DROP VIEW IF EXISTS analysis.rq2_margin_returns;
+DROP VIEW IF EXISTS analysis.rq1_margins;
 DROP FUNCTION IF EXISTS reporting.returns_for(TEXT, INTEGER);
 DROP FUNCTION IF EXISTS reporting.financials_for(TEXT, INTEGER);
 
@@ -137,3 +139,77 @@ FROM (VALUES
 ) AS f (table_name, rows_in, rows_kept);
 
 COMMIT;
+
+
+-- analysis: one view per research question. Kept apart from reporting, so the published views and their
+-- data dictionary stay exactly the three outputs; analyst can read both.
+CREATE SCHEMA IF NOT EXISTS analysis;
+
+
+-- RQ1: how do profit margins differ across industries, and how did they change from 2023 to 2024?
+-- Median margins per industry and year, over company-quarters ending in calendar Q1 to Q3 of each year:
+-- 2024's fourth quarters are mostly reported in 10-Ks filed in 2025, after the data ends, so comparing
+-- the same three quarters keeps seasonality out of the change. SPACs are left out (they have no revenue).
+CREATE VIEW analysis.rq1_margins AS
+WITH quarters AS (
+    SELECT y.year, f.division, f.gross_margin, f.operating_margin, f.net_margin
+    FROM (VALUES (2023), (2024)) AS y (year)
+    CROSS JOIN LATERAL reporting.financials_for(NULL, y.year) AS f
+    WHERE NOT f.is_spac
+      AND extract(quarter FROM f.ddate) <= 3
+),
+by_year AS (
+    SELECT
+        division,
+        year,
+        count(net_margin)                                                       AS quarters_with_margin,
+        percentile_cont(0.5) WITHIN GROUP (ORDER BY gross_margin)               AS gross_margin,
+        percentile_cont(0.5) WITHIN GROUP (ORDER BY operating_margin)           AS operating_margin,
+        percentile_cont(0.5) WITHIN GROUP (ORDER BY net_margin)                 AS net_margin
+    FROM quarters
+    GROUP BY division, year
+)
+SELECT
+    division,
+    max(quarters_with_margin) FILTER (WHERE year = 2023)                        AS quarters_2023,
+    max(quarters_with_margin) FILTER (WHERE year = 2024)                        AS quarters_2024,
+    round(max(gross_margin) FILTER (WHERE year = 2023)::numeric, 4)             AS gross_margin_2023,
+    round(max(gross_margin) FILTER (WHERE year = 2024)::numeric, 4)             AS gross_margin_2024,
+    round(max(operating_margin) FILTER (WHERE year = 2023)::numeric, 4)         AS operating_margin_2023,
+    round(max(operating_margin) FILTER (WHERE year = 2024)::numeric, 4)         AS operating_margin_2024,
+    round(max(net_margin) FILTER (WHERE year = 2023)::numeric, 4)               AS net_margin_2023,
+    round(max(net_margin) FILTER (WHERE year = 2024)::numeric, 4)               AS net_margin_2024,
+    round((max(net_margin) FILTER (WHERE year = 2024)
+         - max(net_margin) FILTER (WHERE year = 2023))::numeric, 4)             AS net_margin_change
+FROM by_year
+GROUP BY division
+HAVING max(quarters_with_margin) > 0;
+
+
+-- RQ2: do companies whose margins improve outperform other companies in the 60 trading days after filing?
+-- Filings with a 60-day return and a year-over-year net margin change, as originally filed, split by
+-- whether the margin rose or fell. SPACs are left out. The standard deviation and count give each mean's
+-- standard error, so the difference between groups can be tested in the write-up.
+CREATE VIEW analysis.rq2_margin_returns AS
+SELECT
+    CASE WHEN net_margin_change > 0 THEN 'improved' ELSE 'declined or flat' END   AS margin_group,
+    count(*)                                                                        AS filings,
+    round(avg(excess_60), 4)                                                        AS mean_excess_60,
+    round((percentile_cont(0.5) WITHIN GROUP (ORDER BY excess_60))::numeric, 4)    AS median_excess_60,
+    round(stddev_samp(excess_60), 4)                                                AS sd_excess_60,
+    round(avg((excess_60 > 0)::int), 4)                                             AS share_beating_spy,
+    round(avg(excess_20), 4)                                                        AS mean_excess_20,
+    round((percentile_cont(0.5) WITHIN GROUP (ORDER BY excess_20))::numeric, 4)    AS median_excess_20
+FROM reporting.returns_for()
+WHERE reason_60 = 'ok'
+  AND NOT is_spac
+  AND net_margin_change IS NOT NULL
+GROUP BY 1;
+
+-- The analyst role can read the answers as well as the published views
+GRANT USAGE ON SCHEMA analysis TO analyst;
+GRANT SELECT ON ALL TABLES IN SCHEMA analysis TO analyst;
+
+-- Print the answers
+SELECT * FROM analysis.rq1_margins ORDER BY net_margin_2024 DESC NULLS LAST;
+SELECT * FROM analysis.rq2_margin_returns ORDER BY margin_group DESC;
