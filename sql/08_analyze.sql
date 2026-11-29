@@ -7,6 +7,10 @@
 \timing on
 
 -- Drop this script's views and functions
+DROP VIEW IF EXISTS analysis.rq4_top_custom_tags;
+DROP VIEW IF EXISTS analysis.rq4_custom_share;
+DROP VIEW IF EXISTS analysis.rq3_amended_by_quarter;
+DROP VIEW IF EXISTS analysis.rq3_quality_returns;
 DROP VIEW IF EXISTS analysis.rq2_margin_returns;
 DROP VIEW IF EXISTS analysis.rq1_margins;
 DROP FUNCTION IF EXISTS reporting.returns_for(TEXT, INTEGER);
@@ -206,6 +210,117 @@ WHERE reason_60 = 'ok'
   AND net_margin_change IS NOT NULL
 GROUP BY 1;
 
+-- RQ3: do filings that fail validation, are later amended, or rely heavily on custom tags show different
+-- returns after filing? One row per flag and group, over filings with a 60-day return; SPACs are left out.
+-- Custom-tag share is split into quartiles of the same filings (1 = fewest custom tags).
+CREATE VIEW analysis.rq3_quality_returns AS
+WITH filings AS (
+    SELECT
+        failed_validation,
+        is_amended,
+        NTILE(4) OVER (ORDER BY custom_tag_share) AS custom_quartile,
+        custom_tag_share,
+        excess_60
+    FROM reporting.returns_for()
+    WHERE reason_60 = 'ok'
+      AND NOT is_spac
+),
+groups AS (
+    SELECT 'failed_validation' AS flag, failed_validation::text AS group_value, excess_60
+    FROM filings
+    WHERE failed_validation IS NOT NULL
+    UNION ALL
+    SELECT 'amended', is_amended::text, excess_60
+    FROM filings
+    UNION ALL
+    SELECT 'custom_tag_share_quartile', custom_quartile::text, excess_60
+    FROM filings
+    WHERE custom_tag_share IS NOT NULL
+)
+SELECT
+    flag,
+    group_value,
+    count(*)                                                                        AS filings,
+    round(avg(excess_60), 4)                                                        AS mean_excess_60,
+    round((percentile_cont(0.5) WITHIN GROUP (ORDER BY excess_60))::numeric, 4)    AS median_excess_60,
+    round(stddev_samp(excess_60), 4)                                                AS sd_excess_60,
+    round(avg((excess_60 > 0)::int), 4)                                             AS share_beating_spy
+FROM groups
+GROUP BY flag, group_value;
+
+
+-- RQ3, amendments: amended and non-amended filings compared within each filing quarter, because later
+-- filings had less time to be amended. The last row averages the quarters' differences, weighting each
+-- quarter by its amended filings.
+CREATE VIEW analysis.rq3_amended_by_quarter AS
+WITH by_quarter AS (
+    SELECT
+        filing_quarter,
+        count(*) FILTER (WHERE is_amended)                      AS amended_filings,
+        count(*) FILTER (WHERE NOT is_amended)                  AS other_filings,
+        avg(excess_60) FILTER (WHERE is_amended)                AS amended_mean,
+        avg(excess_60) FILTER (WHERE NOT is_amended)            AS other_mean
+    FROM reporting.returns_for()
+    WHERE reason_60 = 'ok'
+      AND NOT is_spac
+    GROUP BY filing_quarter
+)
+SELECT
+    filing_quarter,
+    amended_filings,
+    other_filings,
+    round(amended_mean, 4)                  AS amended_mean_excess_60,
+    round(other_mean, 4)                    AS other_mean_excess_60,
+    round(amended_mean - other_mean, 4)     AS difference
+FROM by_quarter
+UNION ALL
+SELECT
+    'all (weighted)',
+    sum(amended_filings),
+    sum(other_filings),
+    NULL,
+    NULL,
+    round(sum(amended_filings * (amended_mean - other_mean)) / sum(amended_filings), 4)
+FROM by_quarter
+WHERE amended_filings > 0;
+
+
+-- RQ4: which industries rely most on custom tags? Custom-tag share of each filing's consolidated facts,
+-- per industry, with SPACs as their own group.
+CREATE VIEW analysis.rq4_custom_share AS
+SELECT
+    CASE WHEN is_spac THEN 'Blank checks (SPACs)' ELSE division END                     AS industry,
+    count(custom_tag_share)                                                             AS filings,
+    round((percentile_cont(0.5) WITHIN GROUP (ORDER BY custom_tag_share))::numeric, 4) AS median_custom_share,
+    round(avg(custom_tag_share), 4)                                                     AS mean_custom_share,
+    round(avg((custom_tag_share > 0.2)::int), 4)                                        AS share_above_20pct
+FROM reporting.returns_for()
+WHERE custom_tag_share IS NOT NULL
+GROUP BY 1;
+
+
+-- RQ4: what are the custom tags used for? The 25 custom tags used by the most filers, in consolidated facts,
+-- with their most common label. Tag names and labels aren't published, so this one query reads the clean
+-- tables instead of a reporting view.
+CREATE VIEW analysis.rq4_top_custom_tags AS
+SELECT tag, filers, facts, label
+FROM (
+    SELECT
+        n.tag,
+        count(DISTINCT s.cik)                                   AS filers,
+        count(*)                                                AS facts,
+        mode() WITHIN GROUP (ORDER BY t.tlabel)                 AS label,
+        ROW_NUMBER() OVER (ORDER BY count(DISTINCT s.cik) DESC, n.tag) AS rank
+    FROM clean.num AS n
+    JOIN clean.tag AS t ON t.tag = n.tag AND t.version = n.version
+    JOIN clean.sub AS s ON s.adsh = n.adsh
+    WHERE t.custom
+      AND n.segments IS NULL
+      AND n.coreg IS NULL
+    GROUP BY n.tag
+) AS ranked
+WHERE rank <= 25;
+
 -- The analyst role can read the answers as well as the published views
 GRANT USAGE ON SCHEMA analysis TO analyst;
 GRANT SELECT ON ALL TABLES IN SCHEMA analysis TO analyst;
@@ -213,3 +328,7 @@ GRANT SELECT ON ALL TABLES IN SCHEMA analysis TO analyst;
 -- Print the answers
 SELECT * FROM analysis.rq1_margins ORDER BY net_margin_2024 DESC NULLS LAST;
 SELECT * FROM analysis.rq2_margin_returns ORDER BY margin_group DESC;
+SELECT * FROM analysis.rq3_quality_returns ORDER BY flag, group_value;
+SELECT * FROM analysis.rq3_amended_by_quarter ORDER BY filing_quarter;
+SELECT * FROM analysis.rq4_custom_share ORDER BY median_custom_share DESC;
+SELECT * FROM analysis.rq4_top_custom_tags ORDER BY filers DESC, tag;
