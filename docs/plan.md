@@ -366,8 +366,8 @@ The findings from these checks are in [discovery.md](discovery.md#10-validation)
 - [ ] Write one query per research question:
   - [x] **RQ1:** margins by division and industry, 2023 compared with 2024, in `analysis.rq1_margins`: medians over calendar Q1–Q3 of each year, since most 2024 Q4s are filed after the data ends
   - [x] **RQ2:** 60-day excess returns for companies whose margins improved, compared with the rest, in `analysis.rq2_margin_returns`
-  - [ ] **RQ3:** returns grouped by the quality flags (failed validation, amended, high custom-tag share). Compare amended and non-amended filings within the same filing quarter, since later filings had less time to be amended.
-  - [ ] **RQ4:** custom-tag share by industry, and what the most common custom tags are used for
+  - [x] **RQ3:** returns grouped by the quality flags (failed validation, amended, high custom-tag share). Compare amended and non-amended filings within the same filing quarter, since later filings had less time to be amended. In `analysis.rq3_quality_returns` and `analysis.rq3_amended_by_quarter`, with the quarters' differences weighted by their amended filings.
+  - [x] **RQ4:** custom-tag share by industry, and what the most common custom tags are used for, in `analysis.rq4_custom_share` and `analysis.rq4_top_custom_tags`. The tag list reads `clean.num` and `clean.tag`, because tag names and labels aren't published.
 - [ ] Write `docs/analysis.md`: a short answer to each question, with the query behind it, and a note on limitations such as survivorship and SPACs.
 
 **Done when:** all four questions are answered with numbers that come from the published views.
