@@ -124,6 +124,17 @@ The full load takes about 3–4 minutes. To rebuild everything from scratch, run
 
 `07_publish.sql` writes the published outputs to `exports/` as CSV (`company_financials.csv`, `filing_returns.csv`, `data_quality_report.csv` and `data_dictionary.csv`). The folder is not committed; running the script regenerates it.
 
+### 4. Publish to Supabase (optional)
+
+`07_publish.sql` also copies the published outputs into tables in a `published` schema, about 35 MB. To host them on Supabase, create a project, copy its **Session pooler** connection string without the password, and run:
+
+```bash
+export SUPABASE_DB_URL='postgresql://postgres.<project-ref>@<pooler-host>:5432/postgres'
+bash scripts/publish_supabase.sh
+```
+
+The password is asked for at a hidden prompt (or read from `~/.pgpass`), so it never appears in a command or a file. The script replaces the earlier copy in one transaction, revokes access for Supabase's API roles, and checks that every table has the same row count as the local copy. The `published` schema isn't `public`, so Supabase's Data API doesn't expose it.
+
 ## Documentation
 
 | Document | Contents |
