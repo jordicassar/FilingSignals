@@ -437,3 +437,57 @@ FROM (VALUES
 ) AS e (table_name, rows_in, rows_kept);
 
 COMMIT;
+
+
+-- published: materialized copies of the published outputs, for the hosted copy on Supabase.
+-- Supabase receives tables, not views, because views can't be copied without the clean tables behind them.
+-- The schema isn't public, so Supabase's Data API doesn't expose it. scripts/publish_supabase.sh copies it.
+CREATE SCHEMA IF NOT EXISTS published;
+
+DROP TABLE IF EXISTS published.company_financials;
+DROP TABLE IF EXISTS published.filing_returns;
+DROP TABLE IF EXISTS published.data_quality_report;
+DROP TABLE IF EXISTS published.data_dictionary;
+
+-- Copy each published output into a table
+BEGIN;
+
+CREATE TABLE published.company_financials AS
+SELECT * FROM reporting.company_financials;
+
+CREATE TABLE published.filing_returns AS
+SELECT * FROM reporting.filing_returns;
+
+CREATE TABLE published.data_quality_report AS
+SELECT * FROM reporting.data_quality_report;
+
+CREATE TABLE published.data_dictionary AS
+SELECT * FROM reporting.data_dictionary;
+
+-- Keys, so the copies keep the same one-row-per-key guarantee as their sources
+ALTER TABLE published.company_financials ADD PRIMARY KEY (cik, ddate);
+ALTER TABLE published.filing_returns ADD PRIMARY KEY (adsh);
+ALTER TABLE published.data_quality_report ADD PRIMARY KEY (industry, filing_quarter);
+ALTER TABLE published.data_dictionary ADD PRIMARY KEY (view_name, column_name);
+
+-- View rows in = rows copied into each table
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '07_publish.sql', 'publish', table_name, rows_in, rows_kept, 0, rows_in - rows_kept
+FROM (VALUES
+    ('published.company_financials',
+     (SELECT count(*) FROM reporting.company_financials),
+     (SELECT count(*) FROM published.company_financials)),
+    ('published.filing_returns',
+     (SELECT count(*) FROM reporting.filing_returns), (SELECT count(*) FROM published.filing_returns)),
+    ('published.data_quality_report',
+     (SELECT count(*) FROM reporting.data_quality_report),
+     (SELECT count(*) FROM published.data_quality_report)),
+    ('published.data_dictionary',
+     (SELECT count(*) FROM reporting.data_dictionary), (SELECT count(*) FROM published.data_dictionary))
+) AS p (table_name, rows_in, rows_kept);
+
+COMMIT;
+
+-- Gather statistics for the planner
+ANALYZE published.company_financials, published.filing_returns, published.data_quality_report,
+    published.data_dictionary;
