@@ -19,6 +19,7 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 13. [Clean: quality tables](#clean-quality-tables)
 14. [Improve: bridge, returns and flags](#improve-bridge-returns-and-flags)
 15. [Validate: checks and reconciliation](#validate-checks-and-reconciliation)
+16. [Tuning: returns and audit rows](#tuning-returns-and-audit-rows)
 
 ## Summary
 
@@ -29,6 +30,8 @@ Timings for the pipeline's load and query steps, with what changed between runs 
 | `COLLATE "C"` on identifier columns | 85.7 s | 14.8 s | 5.8× faster index build |
 | `maintenance_work_mem` 64 MB → 2 GB | 90.8 s | 85.7 s | No meaningful gain |
 | `ANALYZE` on the lookup tables before counting `v_facts` | Over 4 min (cancelled) | 12.6 s | Audit row finishes; the view alone counts in 1.7 s |
+| Filing start day by equality join to a trading calendar, not a scalar subquery | 35.7 s | 6.3 s | 5.6× faster returns insert, identical results |
+| Count `v_facts` once with `\gset` for both deduplication audit rows | About 10 s per audit row | 0.17 s | About 18 s off `04_clean.sql` |
 
 The full pipeline loads 63.4M rows, builds three indexes and gathers statistics in 3 min 15 s.
 
@@ -287,7 +290,7 @@ Runs of `sql/05_improve.sql`, timed with `\timing` and `time psql`. The first fo
 | `filing_flags`: custom-tag share over `clean.num` | 49,083 | About 10 s (from the audit timestamps) |
 | Audit rows, `COMMIT` and `ANALYZE`, all sections | | Under 0.5 s |
 
-**Finding:** the returns insert takes over 70% of the script. Each filing's start day is a scalar subquery, `min(spy.date)` over SPY's dates after `filed`, and the `spy` CTE has no index, so 49,083 subqueries each scan its roughly 1,000 rows. A probe that computed the same windows from temporary tables with an index on `(ticker, date)` took under 9 s, including building the tables, so joining to a numbered trading calendar instead of a subquery is the first change to try in Phase 9. The custom-tag share is the only other slow step, because it reads the 11.2M consolidated facts in `clean.num`.
+**Finding:** the returns insert took over 70% of the script, because each filing's start day was a scalar subquery over SPY's dates. Replacing it with an equality join to a trading calendar cut the insert to 6.3 s; [Tuning](#tuning-returns-and-audit-rows) shows the plan and the alternatives. The custom-tag share is the only other slow step, because it reads the 11.2M consolidated facts in `clean.num`.
 
 ## Validate: checks and reconciliation
 
@@ -305,3 +308,28 @@ The full run of `sql/06_validate.sql` took 1.95 s.
 | Reconciliation: 71 checks over the latest run of every script | 71 | 0.18 s |
 
 **Finding:** every check reads the Phase 4 and 5 tables, which hold at most about 700,000 rows, so the whole script runs in under two seconds. As in Phase 3, each sign-rule audit row takes as long as its insert, because both re-read the temporary check view.
+
+## Tuning: returns and audit rows
+
+`EXPLAIN ANALYZE` on the two slowest avoidable steps, each fix checked to give identical results.
+
+### Returns insert
+
+The plan showed that the start-day subquery, `(SELECT min(spy.date) FROM spy WHERE spy.date > s.filed)`, wasn't run once per filing. Postgres inlines the `f` CTE into the query that reads it, so the subquery was copied into every expression that uses `start_date`: about 20 subplans, each run 28,000 to 49,000 times over SPY's 1,003 dates. The earlier finding, that the cost came from scanning an unindexed CTE, named the right subquery but not why it ran so often.
+
+| Version | Time (standalone) | Rows differing from the original |
+|---|---|---|
+| Original: scalar subquery in an inlined CTE | 34.3 s | |
+| `f AS MATERIALIZED`, so the subquery runs once per filing | 9.4 s | 0 |
+| Range join to a calendar of trading days (`filed >= prev_date AND filed < date`) | 11.4 s | 0 |
+| Equality join to a calendar with one row per calendar day | 6.6 s | 0 |
+
+The range join is slower than materializing, because a range condition can only be met with a nested loop over the 1,003 trading days. Expanding each trading day into the calendar days it covers, about 1,450 rows built with `generate_series`, turns the lookup into an equality that a hash join answers once. Inside `05_improve.sql` the insert now takes 6.3 s, down from 35.7 s, with the same 28,174 and 27,240 returns and the same reason counts. What remains is the `LEAD` window over 3.6M prices, about 4.7 s.
+
+### Deduplication audit rows
+
+Each audit row in `04_clean.sql` counted `clean.v_facts` twice, and each count re-runs the view's join over `clean.num` (1.7 s, longer straight after a large insert). Counting the view once into a psql variable with `\gset`, as `01_load.sql` does for line counts, cut each audit row from about 10 s to 0.17 s, with identical counts.
+
+### Remaining costs
+
+`03_structure.sql` still reads its check views over the 28M-row staging tables three times each for `num` and `prices`: rejects, typed insert and audit row. Materializing the check views as temporary tables would avoid the re-reads but write two 28M-row tables; the stage runs once per rebuild, so it is left as is.

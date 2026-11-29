@@ -125,15 +125,23 @@ spy AS (
     FROM days
     WHERE ticker = 'SPY'
 ),
+calendar AS (
+    -- Each calendar day mapped to the next trading day after it: every SPY date covers the days from the
+    -- previous trading day up to the day before it, so a filing's start date is an equality join
+    SELECT d::date AS day, t.date AS start_date
+    FROM (SELECT date, LAG(date) OVER (ORDER BY date) AS prev_date FROM spy) AS t
+    CROSS JOIN LATERAL generate_series(t.prev_date, t.date - 1, interval '1 day') AS d
+),
 f AS (
     SELECT
         s.adsh,
         s.cik,
         b.ticker,
         s.filed,
-        (SELECT min(spy.date) FROM spy WHERE spy.date > s.filed) AS start_date
+        c.start_date
     FROM clean.sub AS s
     LEFT JOIN clean.ticker_bridge AS b ON b.cik = s.cik
+    LEFT JOIN calendar AS c ON c.day = s.filed
 ),
 w AS (
     SELECT
