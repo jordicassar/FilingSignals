@@ -4,6 +4,7 @@
 
 \set ON_ERROR_STOP on
 
+-- Create everything in one transaction
 BEGIN;
 
 -- Schemas: raw text, typed and checked data, and published outputs
@@ -33,9 +34,9 @@ CREATE TABLE IF NOT EXISTS clean.rejects (
     rejected_at     TIMESTAMPTZ         NOT NULL DEFAULT now(),
     stage           TEXT                NOT NULL,
     source_table    TEXT                NOT NULL,
-    row_key         TEXT,
+    row_key         TEXT                NULL,
     reason          TEXT                NOT NULL,
-    raw_row         JSONB
+    raw_row         JSONB               NULL
 );
 
 COMMIT;

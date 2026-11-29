@@ -194,7 +194,7 @@ Each phase, or each part of a larger phase, is built on its own branch:
   - [x] The nine-month value must end 84 to 98 days before the full year, which allows for 52/53-week fiscal years; no full-year value matches more than one.
   - [x] Where a 10-K reports Q4 directly (`qtrs = 1`), that value is used and nothing is derived.
   - [x] Diluted EPS is never derived: per-share amounts can't be subtracted, because the share count changes during the year. EPS gets a Q4 only where a 10-K reports one.
-- [x] Pivot from long to wide (one row per company per quarter end) with `MAX(value) FILTER (WHERE metric = …)` per metric, into `clean.financials_latest` and `clean.financials_original`.
+- [x] Pivot from long to wide (one row per company per quarter end) with `max(value) FILTER (WHERE metric = …)` per metric, into `clean.financials_latest` and `clean.financials_original`.
 - [x] Count missing values per metric and industry into `clean.missing_values`. The fallback tags are already applied by the deduplication ranking, so no separate `COALESCE` is needed. Metrics without a tag stay missing rather than being derived from other metrics.
 - [x] Use the period-end date and fiscal-year fields, not the file's quarter label: every table is keyed on `ddate`, and the facts carry the filing's `fy` and `fp`.
 - [x] Prices: count gaps per ticker into `clean.price_gaps`. Closes of zero or less are already excluded by `clean.prices`' `CHECK (close > 0)`.
@@ -215,7 +215,7 @@ Each phase, or each part of a larger phase, is built on its own branch:
 Of the 863,839 values, 316,683 appear in more than one filing, so the two versions take them from different filings, and 33,288 have a different number in the two versions: a later filing restated or reclassified them.
 
 - **Quarterly series:** instant metrics keep their quarter-end values (`qtrs = 0`) and duration metrics their one-quarter values (`qtrs = 1`); derived Q4s are added with `source = 'derived'`, skipping any quarter already reported (`NOT EXISTS`). Because a derived Q4 is built from two facts, it gets its own audit row.
-- **Pivot:** `GROUP BY cik, ddate` collapses up to 15 rows into one; `MAX(value) FILTER (…)` picks each metric's single value, or NULL where it isn't reported, so missing stays missing.
+- **Pivot:** `GROUP BY cik, ddate` collapses up to 15 rows into one; `max(value) FILTER (…)` picks each metric's single value, or NULL where it isn't reported, so missing stays missing.
 
 | Table (each version) | Rows in | Kept | Filtered |
 |---|---|---|---|

@@ -238,21 +238,21 @@ INSERT INTO clean.financials_latest (
 SELECT
     cik,
     ddate,
-    MAX(value) FILTER (WHERE metric = 'revenue')                 AS revenue,
-    MAX(value) FILTER (WHERE metric = 'cost_of_revenue')         AS cost_of_revenue,
-    MAX(value) FILTER (WHERE metric = 'gross_profit')            AS gross_profit,
-    MAX(value) FILTER (WHERE metric = 'operating_income')        AS operating_income,
-    MAX(value) FILTER (WHERE metric = 'net_income')              AS net_income,
-    MAX(value) FILTER (WHERE metric = 'eps_diluted')             AS eps_diluted,
-    MAX(value) FILTER (WHERE metric = 'total_assets')            AS total_assets,
-    MAX(value) FILTER (WHERE metric = 'current_assets')          AS current_assets,
-    MAX(value) FILTER (WHERE metric = 'total_liabilities')       AS total_liabilities,
-    MAX(value) FILTER (WHERE metric = 'current_liabilities')     AS current_liabilities,
-    MAX(value) FILTER (WHERE metric = 'stockholders_equity')     AS stockholders_equity,
-    MAX(value) FILTER (WHERE metric = 'liabilities_and_equity')  AS liabilities_and_equity,
-    MAX(value) FILTER (WHERE metric = 'cash')                    AS cash,
-    MAX(value) FILTER (WHERE metric = 'operating_cash_flow')     AS operating_cash_flow,
-    MAX(value) FILTER (WHERE metric = 'capex')                   AS capex
+    max(value) FILTER (WHERE metric = 'revenue')                 AS revenue,
+    max(value) FILTER (WHERE metric = 'cost_of_revenue')         AS cost_of_revenue,
+    max(value) FILTER (WHERE metric = 'gross_profit')            AS gross_profit,
+    max(value) FILTER (WHERE metric = 'operating_income')        AS operating_income,
+    max(value) FILTER (WHERE metric = 'net_income')              AS net_income,
+    max(value) FILTER (WHERE metric = 'eps_diluted')             AS eps_diluted,
+    max(value) FILTER (WHERE metric = 'total_assets')            AS total_assets,
+    max(value) FILTER (WHERE metric = 'current_assets')          AS current_assets,
+    max(value) FILTER (WHERE metric = 'total_liabilities')       AS total_liabilities,
+    max(value) FILTER (WHERE metric = 'current_liabilities')     AS current_liabilities,
+    max(value) FILTER (WHERE metric = 'stockholders_equity')     AS stockholders_equity,
+    max(value) FILTER (WHERE metric = 'liabilities_and_equity')  AS liabilities_and_equity,
+    max(value) FILTER (WHERE metric = 'cash')                    AS cash,
+    max(value) FILTER (WHERE metric = 'operating_cash_flow')     AS operating_cash_flow,
+    max(value) FILTER (WHERE metric = 'capex')                   AS capex
 FROM clean.quarters_latest
 GROUP BY cik, ddate;
 
@@ -378,21 +378,21 @@ INSERT INTO clean.financials_original (
 SELECT
     cik,
     ddate,
-    MAX(value) FILTER (WHERE metric = 'revenue')                 AS revenue,
-    MAX(value) FILTER (WHERE metric = 'cost_of_revenue')         AS cost_of_revenue,
-    MAX(value) FILTER (WHERE metric = 'gross_profit')            AS gross_profit,
-    MAX(value) FILTER (WHERE metric = 'operating_income')        AS operating_income,
-    MAX(value) FILTER (WHERE metric = 'net_income')              AS net_income,
-    MAX(value) FILTER (WHERE metric = 'eps_diluted')             AS eps_diluted,
-    MAX(value) FILTER (WHERE metric = 'total_assets')            AS total_assets,
-    MAX(value) FILTER (WHERE metric = 'current_assets')          AS current_assets,
-    MAX(value) FILTER (WHERE metric = 'total_liabilities')       AS total_liabilities,
-    MAX(value) FILTER (WHERE metric = 'current_liabilities')     AS current_liabilities,
-    MAX(value) FILTER (WHERE metric = 'stockholders_equity')     AS stockholders_equity,
-    MAX(value) FILTER (WHERE metric = 'liabilities_and_equity')  AS liabilities_and_equity,
-    MAX(value) FILTER (WHERE metric = 'cash')                    AS cash,
-    MAX(value) FILTER (WHERE metric = 'operating_cash_flow')     AS operating_cash_flow,
-    MAX(value) FILTER (WHERE metric = 'capex')                   AS capex
+    max(value) FILTER (WHERE metric = 'revenue')                 AS revenue,
+    max(value) FILTER (WHERE metric = 'cost_of_revenue')         AS cost_of_revenue,
+    max(value) FILTER (WHERE metric = 'gross_profit')            AS gross_profit,
+    max(value) FILTER (WHERE metric = 'operating_income')        AS operating_income,
+    max(value) FILTER (WHERE metric = 'net_income')              AS net_income,
+    max(value) FILTER (WHERE metric = 'eps_diluted')             AS eps_diluted,
+    max(value) FILTER (WHERE metric = 'total_assets')            AS total_assets,
+    max(value) FILTER (WHERE metric = 'current_assets')          AS current_assets,
+    max(value) FILTER (WHERE metric = 'total_liabilities')       AS total_liabilities,
+    max(value) FILTER (WHERE metric = 'current_liabilities')     AS current_liabilities,
+    max(value) FILTER (WHERE metric = 'stockholders_equity')     AS stockholders_equity,
+    max(value) FILTER (WHERE metric = 'liabilities_and_equity')  AS liabilities_and_equity,
+    max(value) FILTER (WHERE metric = 'cash')                    AS cash,
+    max(value) FILTER (WHERE metric = 'operating_cash_flow')     AS operating_cash_flow,
+    max(value) FILTER (WHERE metric = 'capex')                   AS capex
 FROM clean.quarters_original
 GROUP BY cik, ddate;
 

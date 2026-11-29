@@ -19,8 +19,8 @@ BEGIN;
 
 \copy staging.tickers (raw) FROM 'data/raw/tickers/company_tickers_exchange.json' WITH (FORMAT csv, DELIMITER E'\x02', QUOTE E'\x01')
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.tickers', :ticker_rows + 1, jsonb_array_length(raw -> 'data')
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.tickers', :ticker_rows + 1, jsonb_array_length(raw -> 'data'), 0, 0
 FROM staging.tickers;
 
 COMMIT;
@@ -134,23 +134,23 @@ ALTER TABLE staging.num ALTER COLUMN source_quarter SET DEFAULT '2023q1';
 \copy staging.num (adsh, tag, version, ddate, qtrs, uom, segments, coreg, value, footnote) FROM 'data/raw/sec/2023q1/num.txt' WITH (FORMAT csv, DELIMITER E'\t', HEADER true, QUOTE '"')
 
 -- Rows in = data lines in the file (lines minus the header) = rows loaded
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*), 0, 0
 FROM staging.sub
 WHERE source_quarter = '2023q1';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*), 0, 0
 FROM staging.pre
 WHERE source_quarter = '2023q1';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*), 0, 0
 FROM staging.tag
 WHERE source_quarter = '2023q1';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*), 0, 0
 FROM staging.num
 WHERE source_quarter = '2023q1';
 
@@ -177,23 +177,23 @@ ALTER TABLE staging.num ALTER COLUMN source_quarter SET DEFAULT '2023q2';
 \copy staging.num (adsh, tag, version, ddate, qtrs, uom, segments, coreg, value, footnote) FROM 'data/raw/sec/2023q2/num.txt' WITH (FORMAT csv, DELIMITER E'\t', HEADER true, QUOTE '"')
 
 -- Rows in = data lines in the file (lines minus the header) = rows loaded
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*), 0, 0
 FROM staging.sub
 WHERE source_quarter = '2023q2';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*), 0, 0
 FROM staging.pre
 WHERE source_quarter = '2023q2';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*), 0, 0
 FROM staging.tag
 WHERE source_quarter = '2023q2';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*), 0, 0
 FROM staging.num
 WHERE source_quarter = '2023q2';
 
@@ -220,23 +220,23 @@ ALTER TABLE staging.num ALTER COLUMN source_quarter SET DEFAULT '2023q3';
 \copy staging.num (adsh, tag, version, ddate, qtrs, uom, segments, coreg, value, footnote) FROM 'data/raw/sec/2023q3/num.txt' WITH (FORMAT csv, DELIMITER E'\t', HEADER true, QUOTE '"')
 
 -- Rows in = data lines in the file (lines minus the header) = rows loaded
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*), 0, 0
 FROM staging.sub
 WHERE source_quarter = '2023q3';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*), 0, 0
 FROM staging.pre
 WHERE source_quarter = '2023q3';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*), 0, 0
 FROM staging.tag
 WHERE source_quarter = '2023q3';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*), 0, 0
 FROM staging.num
 WHERE source_quarter = '2023q3';
 
@@ -263,23 +263,23 @@ ALTER TABLE staging.num ALTER COLUMN source_quarter SET DEFAULT '2023q4';
 \copy staging.num (adsh, tag, version, ddate, qtrs, uom, segments, coreg, value, footnote) FROM 'data/raw/sec/2023q4/num.txt' WITH (FORMAT csv, DELIMITER E'\t', HEADER true, QUOTE '"')
 
 -- Rows in = data lines in the file (lines minus the header) = rows loaded
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*), 0, 0
 FROM staging.sub
 WHERE source_quarter = '2023q4';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*), 0, 0
 FROM staging.pre
 WHERE source_quarter = '2023q4';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*), 0, 0
 FROM staging.tag
 WHERE source_quarter = '2023q4';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*), 0, 0
 FROM staging.num
 WHERE source_quarter = '2023q4';
 
@@ -306,23 +306,23 @@ ALTER TABLE staging.num ALTER COLUMN source_quarter SET DEFAULT '2024q1';
 \copy staging.num (adsh, tag, version, ddate, qtrs, uom, segments, coreg, value, footnote) FROM 'data/raw/sec/2024q1/num.txt' WITH (FORMAT csv, DELIMITER E'\t', HEADER true, QUOTE '"')
 
 -- Rows in = data lines in the file (lines minus the header) = rows loaded
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*), 0, 0
 FROM staging.sub
 WHERE source_quarter = '2024q1';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*), 0, 0
 FROM staging.pre
 WHERE source_quarter = '2024q1';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*), 0, 0
 FROM staging.tag
 WHERE source_quarter = '2024q1';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*), 0, 0
 FROM staging.num
 WHERE source_quarter = '2024q1';
 
@@ -349,23 +349,23 @@ ALTER TABLE staging.num ALTER COLUMN source_quarter SET DEFAULT '2024q2';
 \copy staging.num (adsh, tag, version, ddate, qtrs, uom, segments, coreg, value, footnote) FROM 'data/raw/sec/2024q2/num.txt' WITH (FORMAT csv, DELIMITER E'\t', HEADER true, QUOTE '"')
 
 -- Rows in = data lines in the file (lines minus the header) = rows loaded
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*), 0, 0
 FROM staging.sub
 WHERE source_quarter = '2024q2';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*), 0, 0
 FROM staging.pre
 WHERE source_quarter = '2024q2';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*), 0, 0
 FROM staging.tag
 WHERE source_quarter = '2024q2';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*), 0, 0
 FROM staging.num
 WHERE source_quarter = '2024q2';
 
@@ -392,23 +392,23 @@ ALTER TABLE staging.num ALTER COLUMN source_quarter SET DEFAULT '2024q3';
 \copy staging.num (adsh, tag, version, ddate, qtrs, uom, segments, coreg, value, footnote) FROM 'data/raw/sec/2024q3/num.txt' WITH (FORMAT csv, DELIMITER E'\t', HEADER true, QUOTE '"')
 
 -- Rows in = data lines in the file (lines minus the header) = rows loaded
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*), 0, 0
 FROM staging.sub
 WHERE source_quarter = '2024q3';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*), 0, 0
 FROM staging.pre
 WHERE source_quarter = '2024q3';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*), 0, 0
 FROM staging.tag
 WHERE source_quarter = '2024q3';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*), 0, 0
 FROM staging.num
 WHERE source_quarter = '2024q3';
 
@@ -435,23 +435,23 @@ ALTER TABLE staging.num ALTER COLUMN source_quarter SET DEFAULT '2024q4';
 \copy staging.num (adsh, tag, version, ddate, qtrs, uom, segments, coreg, value, footnote) FROM 'data/raw/sec/2024q4/num.txt' WITH (FORMAT csv, DELIMITER E'\t', HEADER true, QUOTE '"')
 
 -- Rows in = data lines in the file (lines minus the header) = rows loaded
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.sub', :sub_lines - 1, count(*), 0, 0
 FROM staging.sub
 WHERE source_quarter = '2024q4';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.pre', :pre_lines - 1, count(*), 0, 0
 FROM staging.pre
 WHERE source_quarter = '2024q4';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.tag', :tag_lines - 1, count(*), 0, 0
 FROM staging.tag
 WHERE source_quarter = '2024q4';
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.num', :num_lines - 1, count(*), 0, 0
 FROM staging.num
 WHERE source_quarter = '2024q4';
 
@@ -488,8 +488,8 @@ BEGIN;
 -- awk "FNR>1" drops the first line (the header) of each file
 \copy staging.prices FROM PROGRAM 'find data/raw/stooq/d_us_txt -type f -name "*.txt" -exec awk "FNR>1" {} +' WITH (FORMAT csv)
 
-INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept)
-SELECT '01_load.sql', 'load', 'staging.prices', :price_lines - :price_files, count(*)
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT '01_load.sql', 'load', 'staging.prices', :price_lines - :price_files, count(*), 0, 0
 FROM staging.prices;
 
 COMMIT;
