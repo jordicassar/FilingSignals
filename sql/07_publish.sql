@@ -7,6 +7,10 @@
 \timing on
 
 -- Drop this script's views and tables
+DROP TABLE IF EXISTS published.data_dictionary;
+DROP TABLE IF EXISTS published.data_quality_report;
+DROP TABLE IF EXISTS published.filing_returns;
+DROP TABLE IF EXISTS published.company_financials;
 DROP TABLE IF EXISTS reporting.data_dictionary;
 DROP VIEW IF EXISTS reporting.data_quality_report;
 DROP VIEW IF EXISTS reporting.filing_returns;
@@ -444,23 +448,22 @@ COMMIT;
 -- The schema isn't public, so Supabase's Data API doesn't expose it. scripts/publish_supabase.sh copies it.
 CREATE SCHEMA IF NOT EXISTS published;
 
-DROP TABLE IF EXISTS published.company_financials;
-DROP TABLE IF EXISTS published.filing_returns;
-DROP TABLE IF EXISTS published.data_quality_report;
-DROP TABLE IF EXISTS published.data_dictionary;
-
 -- Copy each published output into a table
 BEGIN;
 
+-- One row per company and quarter end
 CREATE TABLE published.company_financials AS
 SELECT * FROM reporting.company_financials;
 
+-- One row per filing
 CREATE TABLE published.filing_returns AS
 SELECT * FROM reporting.filing_returns;
 
+-- One row per industry and filing quarter
 CREATE TABLE published.data_quality_report AS
 SELECT * FROM reporting.data_quality_report;
 
+-- One row per published column
 CREATE TABLE published.data_dictionary AS
 SELECT * FROM reporting.data_dictionary;
 
