@@ -362,7 +362,7 @@ The findings from these checks are in [discovery.md](discovery.md#10-validation)
 
 **Script:** `sql/08_analyze.sql` · **Findings:** `analysis.md`
 
-- [ ] Write SQL functions that `RETURNS TABLE` for financials and returns, taking industry and fiscal year as parameters.
+- [x] Write SQL functions that `RETURNS TABLE` for financials and returns, taking industry and fiscal year as parameters: `reporting.financials_for(industry, year)` filters `company_financials` by the quarter end's calendar year, since it has no fiscal year, and `reporting.returns_for(industry, fy)` filters `filing_returns` by fiscal year. NULL means all.
 - [ ] Write one query per research question:
   - [ ] **RQ1:** margins by division and industry, 2023 compared with 2024
   - [ ] **RQ2:** 60-day excess returns for companies whose margins improved, compared with the rest
