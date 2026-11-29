@@ -143,3 +143,4 @@ The password is asked for at a hidden prompt (or read from `~/.pgpass`), so it n
 | [Build plan](docs/plan.md) | Phase-by-phase checklist and corrections to the proposal |
 | [Discovery](docs/discovery.md) | What profiling the raw data revealed, and the decisions it led to |
 | [Benchmarks](docs/benchmarks.md) | Load and query timings, and what made them faster |
+| [Analysis](docs/analysis.md) | Answers to the four research questions, with the queries behind them and their limitations |

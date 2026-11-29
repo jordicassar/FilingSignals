@@ -1,0 +1,168 @@
+# Analysis
+
+Answers to the project's four research questions. Every number comes from the views in the `analysis` schema, built by `sql/08_analyze.sql` from the published views in `reporting` through the functions `reporting.financials_for` and `reporting.returns_for`. The one exception is the list of custom tags in RQ4, which needs tag names and labels that aren't published and so reads the clean tables. Excess returns are a stock's return minus SPY's over the same trading days, measured from the first trading day after the filing date.
+
+## Contents
+
+1. [Summary](#summary)
+2. [Method](#method)
+3. [RQ1: Margins by industry, 2023 and 2024](#rq1-margins-by-industry-2023-and-2024)
+4. [RQ2: Returns after margins improve](#rq2-returns-after-margins-improve)
+5. [RQ3: Filing quality and returns](#rq3-filing-quality-and-returns)
+6. [RQ4: Custom tags by industry](#rq4-custom-tags-by-industry)
+7. [Limitations](#limitations)
+
+## Summary
+
+| Question | Answer |
+|---|---|
+| **RQ1:** How do margins differ across industries, and how did they change from 2023 to 2024? | Median net margins range from 11% in mining to −24% in agriculture. Most industries improved in 2024: services by 4.1 points and manufacturing by 2.7 points. Mining fell 3.7 points. |
+| **RQ2:** Do companies whose margins improve outperform in the next 60 trading days? | Yes, slightly: filings with a higher net margin than a year earlier trail SPY by 2.3% on average, against 3.7% for the rest. The 1.4-point gap is about 3.5 standard errors. |
+| **RQ3:** Do filings that fail validation, are later amended or use many custom tags show different returns? | Filings in the highest quarter of custom-tag use trail those in the lowest by 2.8 points, about 6 standard errors. Failed and amended filings both trail by about 3.5 points, but there are few of them and the gaps are not statistically reliable. |
+| **RQ4:** Which industries rely most on custom tags, and for what? | Investment vehicles without an industry code (15.0% of facts), SPACs (13.7%) and finance (10.6%) use the most; construction (4.5%) the fewest. The most common custom tags cover leases, warrants, SPAC trust accounts and offering costs, and combined basic-and-diluted share counts and EPS. |
+
+The return results describe exchange-listed companies with prices, which are larger and more profitable than the filers left out (see [Limitations](#limitations)).
+
+---
+
+## Method
+
+| Item | Choice |
+|---|---|
+| Filings | 49,083 10-K, 10-Q and amended filings from 2023 Q1 to 2024 Q4 |
+| Financials | `company_financials` (latest values) for RQ1; each filing's own quarter as originally filed for RQ2 and RQ3 |
+| Returns | 20 and 60 trading days from the first trading day after `filed`, from dividend- and split-adjusted closes; NULL when the window can't be filled exactly or contains a flagged price move |
+| Sample for returns | Filings with a 60-day return, SPACs excluded: 27,224 in RQ3, of which 17,722 have a year-over-year margin change for RQ2 |
+| Averages | Medians for margins, which have extreme values; means and medians for returns |
+| Significance | Difference in means divided by its standard error, √(sd₁²/n₁ + sd₂²/n₂). About 2 or more is unlikely to be chance; see the caveat in [Limitations](#limitations) |
+
+---
+
+## RQ1: Margins by industry, 2023 and 2024
+
+**Answer:** margins differ widely by industry. Gross margins run from 18% in construction to 56–61% in services, and median net margins from 11% in mining to −24% in agriculture. From 2023 to 2024 most industries improved, led by services and manufacturing, whose medians are negative because many small listed companies in them lose money. Mining's net margin fell by 3.7 points.
+
+Medians over company-quarters ending in calendar Q1 to Q3 of each year, SPACs excluded:
+
+| Industry | Company-quarters (2023 / 2024) | Gross margin 2023 → 2024 | Operating margin 2023 → 2024 | Net margin 2023 → 2024 | Net margin change |
+|---|---|---|---|---|---|
+| Finance, insurance, real estate | 1,884 / 1,773 | 43.4% → 43.3% | 5.0% → 9.0% | 6.3% → 7.9% | +1.6 pts |
+| Mining | 492 / 432 | 19.1% → 19.7% | 14.6% → 10.5% | 11.3% → 7.6% | −3.7 pts |
+| Construction | 157 / 150 | 17.6% → 15.9% | 5.0% → 4.8% | 5.0% → 5.1% | 0.0 pts |
+| Transportation, communications, utilities | 865 / 773 | 25.3% → 32.4% | 8.8% → 9.4% | 4.7% → 4.3% | −0.3 pts |
+| Retail trade | 703 / 638 | 34.0% → 35.9% | 2.6% → 2.9% | 1.5% → 1.9% | +0.3 pts |
+| Wholesale trade | 320 / 290 | 25.5% → 26.9% | 3.3% → 2.4% | 1.7% → 1.5% | −0.3 pts |
+| Manufacturing | 4,925 / 4,423 | 36.6% → 38.3% | −6.7% → −3.1% | −4.9% → −2.2% | +2.7 pts |
+| Services | 2,798 / 2,453 | 55.9% → 60.7% | −6.1% → −1.4% | −6.5% → −2.3% | +4.1 pts |
+| Agriculture, forestry, fishing | 100 / 96 | 21.0% → 21.4% | −25.6% → −18.6% | −24.3% → −22.9% | +1.4 pts |
+
+Finance's gross margin covers few company-quarters, because banks and insurers don't report gross profit. Filers without an industry code report no revenue, so they have no margins.
+
+**Query:** `analysis.rq1_margins`, which calls `reporting.financials_for(NULL, year)` for 2023 and 2024 with `CROSS JOIN LATERAL`, keeps quarters ending in calendar Q1 to Q3, and takes `percentile_cont(0.5)` per industry and year. Q4 is left out because most 2024 fourth quarters are reported in 10-Ks filed in 2025, after the data ends: 287 company-quarters end in 2024 Q4, against 5,987 in 2023 Q4.
+
+---
+
+## RQ2: Returns after margins improve
+
+**Answer:** yes, by a small margin. Filings whose net margin rose from the same quarter a year earlier underperform SPY less over the following 60 trading days than filings whose margin fell.
+
+| Net margin against a year earlier | Filings | Mean 60-day excess | Median 60-day excess | Beat SPY | Mean 20-day excess |
+|---|---|---|---|---|---|
+| Improved | 9,101 | −2.3% | −3.8% | 40.6% | −0.2% |
+| Declined or flat | 8,621 | −3.7% | −4.8% | 38.0% | −1.1% |
+
+The difference in 60-day means is 1.4 points. With standard deviations of 26.1% and 26.4%, its standard error is 0.39 points, so the difference is about 3.5 standard errors. The gap is already visible after 20 days (0.9 points). Both groups trail SPY on average, as expected for a sample dominated by small companies, so the comparison between the groups is the result, not either group's level.
+
+**Query:** `analysis.rq2_margin_returns`, over `reporting.returns_for()` with `reason_60 = 'ok'`, SPACs excluded and a non-NULL `net_margin_change`. The margin change uses the originally filed values, because restated figures weren't known on the filing date.
+
+---
+
+## RQ3: Filing quality and returns
+
+**Answer:** custom-tag use goes with weaker returns, and clearly so. Filings that fail validation or are later amended also trail, by more, but there are too few of them for the gap to be reliable.
+
+| Flag | Group | Filings | Mean 60-day excess | Median 60-day excess | Beat SPY |
+|---|---|---|---|---|---|
+| Custom-tag share | Lowest quarter | 6,806 | −2.8% | −4.1% | 38.9% |
+| | Second | 6,806 | −2.7% | −4.4% | 39.2% |
+| | Third | 6,806 | −3.9% | −5.4% | 38.2% |
+| | Highest quarter | 6,799 | −5.6% | −5.4% | 37.1% |
+| Failed validation | No | 26,815 | −3.7% | −4.7% | 38.4% |
+| | Yes | 363 | −7.2% | −9.3% | 31.7% |
+| Amended later | No | 26,971 | −3.7% | −4.8% | 38.4% |
+| | Yes | 253 | −8.3% | −12.1% | 30.4% |
+
+| Comparison | Difference in means | Standard error | Standard errors |
+|---|---|---|---|
+| Highest against lowest custom-tag quarter | −2.8 pts | 0.46 pts | 6.1 |
+| Failed against passed validation | −3.5 pts | 2.0 pts | 1.7 |
+| Amended against not, all filings | −4.6 pts | 2.1 pts | 2.2 |
+| Amended against not, within filing quarter | −3.5 pts | about 2.1 pts | about 1.7 |
+
+**Amendments within filing quarters.** Later filings had less time to be amended (67 amended filings from 2023q1, one from 2024q4), so the fair comparison is within each filing quarter. Averaging the quarters' differences, weighted by their amended filings, gives −3.5 points, smaller than the −4.6 points across all filings. Seven of eight quarters show amended filings doing worse, but the differences range from +6.4 to −14 points, and the single amended filing from 2024q4 alone shows −41 points.
+
+| Filing quarter | Amended | Other | Amended mean | Other mean | Difference |
+|---|---|---|---|---|---|
+| 2023q1 | 67 | 3,175 | −8.8% | −8.6% | −0.2 pts |
+| 2023q2 | 41 | 3,344 | −4.0% | −0.3% | −3.7 pts |
+| 2023q3 | 30 | 3,331 | −12.9% | −9.0% | −3.9 pts |
+| 2023q4 | 27 | 3,352 | +7.4% | +1.0% | +6.4 pts |
+| 2024q1 | 44 | 3,166 | −11.0% | −4.5% | −6.5 pts |
+| 2024q2 | 32 | 3,580 | −19.3% | −5.4% | −13.9 pts |
+| 2024q3 | 11 | 3,495 | −1.8% | −0.6% | −1.2 pts |
+| 2024q4 | 1 | 3,528 | −43.5% | −2.6% | −40.9 pts |
+| All, weighted | 253 | 26,971 | | | −3.5 pts |
+
+The custom-tag result is the strongest in the project, but it isn't evidence that custom tags cause weaker returns. Heavy custom-tag users are concentrated in finance, which makes up 43% of the highest quarter against 7% of the lowest, so the industry mix may explain part of the gap. Company size doesn't: median total assets are about the same, $1.5–1.7 billion, in every quarter.
+
+**Queries:** `analysis.rq3_quality_returns`, which groups `reporting.returns_for()` by each flag, with `NTILE(4)` over `custom_tag_share` for the quarters, and `analysis.rq3_amended_by_quarter`.
+
+---
+
+## RQ4: Custom tags by industry
+
+**Answer:** investment vehicles, SPACs and finance companies rely most on custom tags; construction, wholesale and manufacturing the least. The most common custom tags fill gaps around leases, warrants and SPAC structures, or present standard items, such as a single basic-and-diluted EPS line, in the company's own way.
+
+Share of each filing's consolidated facts that use a custom tag:
+
+| Industry | Filings | Median share | Mean share | Filings above 20% |
+|---|---|---|---|---|
+| No industry code (investment vehicles) | 1,128 | 15.0% | 17.3% | 30.5% |
+| SPACs | 2,352 | 13.7% | 14.3% | 22.3% |
+| Finance, insurance, real estate | 9,609 | 10.6% | 12.0% | 12.2% |
+| Agriculture, forestry, fishing | 336 | 8.8% | 10.1% | 11.0% |
+| Mining | 2,108 | 8.6% | 10.3% | 10.5% |
+| Transportation, communications, utilities | 2,819 | 7.9% | 9.1% | 5.2% |
+| Services | 8,739 | 7.3% | 8.5% | 5.7% |
+| Retail trade | 2,131 | 6.3% | 7.5% | 4.4% |
+| Manufacturing | 18,339 | 6.0% | 7.3% | 3.6% |
+| Wholesale trade | 1,009 | 5.1% | 6.8% | 4.9% |
+| Construction | 488 | 4.5% | 6.4% | 4.1% |
+
+The 25 custom tags used by the most filers fall into a few groups:
+
+| Purpose | Examples (filers) |
+|---|---|
+| Leases | `IncreaseDecreaseInOperatingLeaseLiabilities` (278), `NonCashLeaseExpense` (165) and `NoncashLeaseExpense` (138), right-of-use asset changes (90 and 86) |
+| Warrants and share issuance | `StockIssuedDuringPeriodValueWarrantsExercised` (237), `StockIssuedDuringPeriodValueExerciseOfWarrants` (95), `WarrantLiability` (74), reverse recapitalizations and reverse stock splits (100 and 91) |
+| SPAC structure | `DeferredUnderwritingFeePayable` (156), `PaymentsForInvestmentOfCashInTrustAccount` (100), `AccruedOfferingCosts` (90), `DeferredOfferingCostsNoncurrent` (70) |
+| Combined basic and diluted lines | `WeightedAverageNumberOfSharesOutstandingBasicAndDiluted` (150), `EarningPerShareBasicAndDiluted` (108) and several spelling variants |
+| Accruals and related parties | `AccruedExpensesAndOtherCurrentLiabilities` (90), `DueToRelatedPartyCurrent` (105) |
+
+The same idea often appears under several spellings (`NonCashLeaseExpense` and `NoncashLeaseExpense`, or tags ending in `1`), because each company names its own tags.
+
+**Queries:** `analysis.rq4_custom_share`, over `reporting.returns_for()`, and `analysis.rq4_top_custom_tags`, which counts filers per custom tag in the consolidated facts of `clean.num` joined to `clean.tag` and takes each tag's most common label with `mode()`.
+
+---
+
+## Limitations
+
+- **Survivorship and coverage:** only 55.8% of filers have a ticker with prices. The SEC ticker file lists current securities, and Stooq has no OTC prices, so delisted, acquired and OTC companies have no returns. At the median, filers with no ticker have about a tenth of the revenue of those with priced tickers ($21.8M against $200.7M a quarter) and a net margin of −11.0% against +3.1%. The return results describe larger, listed, mostly profitable companies.
+- **Independent observations:** the standard errors treat filings as independent. Many filings share the same weeks and therefore the same market moves, so the true uncertainty is larger and the significance figures are optimistic, which matters most for results near 2.
+- **Confounding:** the comparisons are raw group differences, with no control for company size, industry or timing. A gap between groups shows association, not cause.
+- **Few amendments:** 954 filings were amended, 253 of them in the return sample, and later quarters had little time to be amended. The amendment result rests on small groups.
+- **Missing 2024 Q4:** most fourth quarters of 2024 are reported in 2025, after the data ends, so RQ1 compares only Q1 to Q3.
+- **Quarterly cash flow and gross profit:** cash-flow metrics exist mostly for Q1 and Q4, because 10-Qs report them year to date, and banks and insurers don't report gross profit, so some margins and ratios cover fewer companies.
+- **Latest values mix filings:** `company_financials` takes each metric's newest value on its own, so a company-quarter can combine totals from different filings; 93 company-quarters fail the balance-sheet identity in the latest version, against 15 in the original.
+- **SPACs:** blank-check companies have no revenue and distinctive returns around their mergers, so they're excluded from the margin and return comparisons and shown separately in RQ4.
+- **Total returns:** returns come from dividend- and split-adjusted prices, so they include dividends, for SPY and companies alike.
