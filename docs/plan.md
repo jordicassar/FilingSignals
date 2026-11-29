@@ -363,7 +363,7 @@ The findings from these checks are in [discovery.md](discovery.md#10-validation)
 **Script:** `sql/08_analyze.sql` · **Findings:** `analysis.md`
 
 - [x] Write SQL functions that `RETURNS TABLE` for financials and returns, taking industry and fiscal year as parameters: `reporting.financials_for(industry, year)` filters `company_financials` by the quarter end's calendar year, since it has no fiscal year, and `reporting.returns_for(industry, fy)` filters `filing_returns` by fiscal year. NULL means all.
-- [ ] Write one query per research question:
+- [x] Write one query per research question:
   - [x] **RQ1:** margins by division and industry, 2023 compared with 2024, in `analysis.rq1_margins`: medians over calendar Q1–Q3 of each year, since most 2024 Q4s are filed after the data ends
   - [x] **RQ2:** 60-day excess returns for companies whose margins improved, compared with the rest, in `analysis.rq2_margin_returns`
   - [x] **RQ3:** returns grouped by the quality flags (failed validation, amended, high custom-tag share). Compare amended and non-amended filings within the same filing quarter, since later filings had less time to be amended. In `analysis.rq3_quality_returns` and `analysis.rq3_amended_by_quarter`, with the quarters' differences weighted by their amended filings.
@@ -375,7 +375,7 @@ The findings from these checks are in [discovery.md](discovery.md#10-validation)
 ## Phase 9: Finish
 
 - [ ] Rebuild from scratch: `dropdb`, `createdb`, then run scripts `00` through `08` in order.
-- [ ] Run `EXPLAIN ANALYZE` on the heaviest queries and add any missing indexes.
+- [x] Run `EXPLAIN ANALYZE` on the heaviest queries and add any missing indexes. No index was missing; the returns insert's start day became an equality join to a trading calendar (35.7 s to 6.3 s), and `04_clean.sql` counts `v_facts` once for its audit rows (about 18 s saved). See [benchmarks.md](benchmarks.md#tuning-returns-and-audit-rows).
 - [ ] Make sure the README covers the purpose, data sources, how to run the project, the script order and where the outputs are.
 - [ ] Final review against the deliverables list in the proposal.
 

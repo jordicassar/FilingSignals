@@ -18,6 +18,10 @@ DROP TABLE IF EXISTS clean.missing_values CASCADE;
 DROP TABLE IF EXISTS clean.price_gaps CASCADE;
 DROP TABLE IF EXISTS clean.outliers CASCADE;
 
+-- Count the facts view once: it re-runs a join over clean.num each time it's read, and both
+-- deduplication audit rows need its count
+SELECT count(*) AS v_facts_rows FROM clean.v_facts \gset
+
 -- clean.facts_latest: one value per company, metric and period, from the newest filing
 CREATE TABLE clean.facts_latest (
     cik             BIGINT              NOT NULL,
@@ -63,10 +67,10 @@ SELECT
     '04_clean.sql',
     'clean',
     'clean.facts_latest',
-    (SELECT count(*) FROM clean.v_facts),
+    :v_facts_rows,
     (SELECT count(*) FROM clean.facts_latest),
     0,
-    (SELECT count(*) FROM clean.v_facts) - (SELECT count(*) FROM clean.facts_latest);
+    :v_facts_rows - (SELECT count(*) FROM clean.facts_latest);
 
 COMMIT;
 
@@ -119,10 +123,10 @@ SELECT
     '04_clean.sql',
     'clean',
     'clean.facts_original',
-    (SELECT count(*) FROM clean.v_facts),
+    :v_facts_rows,
     (SELECT count(*) FROM clean.facts_original),
     0,
-    (SELECT count(*) FROM clean.v_facts) - (SELECT count(*) FROM clean.facts_original);
+    :v_facts_rows - (SELECT count(*) FROM clean.facts_original);
 
 COMMIT;
 
