@@ -7,7 +7,7 @@
 \set ON_ERROR_STOP on
 \timing on
 
--- Drop clean objects, dependents first: v_facts reads several tables, tag_map depends
+-- Drop this script's objects, dependents first: v_facts reads several tables, tag_map depends
 -- on tag and metric_dictionary, num on sub
 -- CASCADE also drops later scripts' views that read these tables; re-run those scripts afterwards
 DROP VIEW IF EXISTS clean.v_facts CASCADE;

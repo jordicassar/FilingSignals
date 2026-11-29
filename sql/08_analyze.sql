@@ -210,6 +210,7 @@ WHERE reason_60 = 'ok'
   AND net_margin_change IS NOT NULL
 GROUP BY 1;
 
+
 -- RQ3: do filings that fail validation, are later amended, or rely heavily on custom tags show different
 -- returns after filing? One row per flag and group, over filings with a 60-day return; SPACs are left out.
 -- Custom-tag share is split into quartiles of the same filings (1 = fewest custom tags).
