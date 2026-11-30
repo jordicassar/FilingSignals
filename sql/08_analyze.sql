@@ -7,6 +7,10 @@
 \timing on
 
 -- Drop this script's views and functions
+DROP VIEW IF EXISTS analysis.robust_differences;
+DROP MATERIALIZED VIEW IF EXISTS analysis.pre_filing_returns;
+DROP MATERIALIZED VIEW IF EXISTS analysis.event_study;
+DROP MATERIALIZED VIEW IF EXISTS analysis.trading_days;
 DROP VIEW IF EXISTS analysis.rq4_top_custom_tags;
 DROP VIEW IF EXISTS analysis.rq4_custom_share;
 DROP VIEW IF EXISTS analysis.rq3_amended_by_quarter;
@@ -322,6 +326,194 @@ FROM (
 ) AS ranked
 WHERE rank <= 25;
 
+-- Robustness: does each result survive a look at the days around the filing, shared market moves and
+-- comparisons within similar companies? Three materialized views hold the price-based pieces, because they
+-- read about 3.6M prices; the comparisons are a plain view over them.
+
+-- analysis.trading_days: the trading days of every ticker with a 60-day return, and of SPY, numbered
+-- in order, so "20 trading days earlier" is an index lookup on (ticker, n)
+CREATE MATERIALIZED VIEW analysis.trading_days AS
+SELECT ticker, date, close, ROW_NUMBER() OVER (PARTITION BY ticker ORDER BY date) AS n
+FROM clean.prices
+WHERE ticker IN (SELECT ticker FROM reporting.filing_returns WHERE reason_60 = 'ok')
+   OR ticker = 'SPY';
+
+-- Lookups by trading-day number and by date
+CREATE UNIQUE INDEX ON analysis.trading_days (ticker, n);
+CREATE UNIQUE INDEX ON analysis.trading_days (ticker, date);
+
+-- Gather statistics for the planner
+ANALYZE analysis.trading_days;
+
+
+-- analysis.event_study: mean excess return from the start day (day 0, the first trading day after filing) to
+-- each trading day from 20 before to 60 after, for filings whose net margin improved and the rest. A value
+-- before day 0 is the move from that day to day 0. Day 60 equals the 60-day excess return of RQ2.
+CREATE MATERIALIZED VIEW analysis.event_study AS
+WITH starts AS (
+    SELECT
+        CASE WHEN r.net_margin_change > 0 THEN 'improved' ELSE 'declined or flat' END AS margin_group,
+        d.ticker,
+        d.n         AS n0,
+        d.close     AS close_0,
+        spy.close   AS spy_0
+    FROM reporting.filing_returns AS r
+    JOIN analysis.trading_days AS d ON d.ticker = r.ticker AND d.date = r.start_date
+    JOIN analysis.trading_days AS spy ON spy.ticker = 'SPY' AND spy.date = r.start_date
+    WHERE r.reason_60 = 'ok'
+      AND NOT r.is_spac
+      AND r.net_margin_change IS NOT NULL
+)
+SELECT
+    d.n - st.n0                                                                 AS day,
+    st.margin_group,
+    count(*)                                                                    AS filings,
+    round(avg((d.close / st.close_0 - 1) - (spy.close / st.spy_0 - 1)), 5)      AS mean_excess
+FROM starts AS st
+JOIN analysis.trading_days AS d ON d.ticker = st.ticker AND d.n BETWEEN st.n0 - 20 AND st.n0 + 60
+JOIN analysis.trading_days AS spy ON spy.ticker = 'SPY' AND spy.date = d.date
+GROUP BY 1, 2;
+
+
+-- analysis.pre_filing_returns: each filing's excess return over the 20 trading days ending two trading days
+-- before the start day, so the window closes before the filing day. Used as a placebo: a result that is
+-- caused by the filing shouldn't appear before it.
+CREATE MATERIALIZED VIEW analysis.pre_filing_returns AS
+SELECT
+    r.adsh,
+    (late.close / early.close - 1) - (spy_late.close / spy_early.close - 1) AS pre_excess_20
+FROM reporting.filing_returns AS r
+JOIN analysis.trading_days AS d0 ON d0.ticker = r.ticker AND d0.date = r.start_date
+JOIN analysis.trading_days AS early ON early.ticker = r.ticker AND early.n = d0.n - 22
+JOIN analysis.trading_days AS late ON late.ticker = r.ticker AND late.n = d0.n - 2
+JOIN analysis.trading_days AS spy_early ON spy_early.ticker = 'SPY' AND spy_early.date = early.date
+JOIN analysis.trading_days AS spy_late ON spy_late.ticker = 'SPY' AND spy_late.date = late.date
+WHERE r.reason_60 = 'ok'
+  AND NOT r.is_spac;
+
+
+-- analysis.robust_differences: each comparison as a regression of the excess return on a 0/1 group indicator.
+-- "raw" is the plain difference in means; "within industry, size and quarter" compares filings only inside
+-- the same industry, size quartile and filing quarter (a fixed-effects estimate). Standard errors are plain,
+-- and clustered by filing week, because filings in the same week share the same market moves.
+CREATE VIEW analysis.robust_differences AS
+WITH base AS (
+    SELECT
+        r.adsh,
+        r.excess_60,
+        p.pre_excess_20,
+        r.net_margin_change,
+        r.failed_validation,
+        r.is_amended,
+        r.custom_tag_share,
+        NTILE(4) OVER (ORDER BY r.custom_tag_share)                         AS custom_quartile,
+        r.division || ' | ' || coalesce(NTILE(4) OVER (ORDER BY c.total_assets)::text, 'no assets')
+            || ' | ' || r.filing_quarter                                    AS stratum,
+        date_trunc('week', r.filed)                                         AS filing_week
+    FROM reporting.filing_returns AS r
+    LEFT JOIN reporting.company_financials AS c ON c.cik = r.cik AND c.ddate = r.period
+    LEFT JOIN analysis.pre_filing_returns AS p ON p.adsh = r.adsh
+    WHERE r.reason_60 = 'ok'
+      AND NOT r.is_spac
+),
+comparisons (comparison, y, d, stratum, filing_week) AS (
+    SELECT 'margin improved (60 days after)', excess_60, (net_margin_change > 0)::int, stratum, filing_week
+    FROM base WHERE net_margin_change IS NOT NULL
+    UNION ALL
+    SELECT 'margin improved (20 days before, placebo)', pre_excess_20, (net_margin_change > 0)::int,
+        stratum, filing_week
+    FROM base WHERE net_margin_change IS NOT NULL AND pre_excess_20 IS NOT NULL
+    UNION ALL
+    SELECT 'highest against lowest custom-tag quarter', excess_60, (custom_quartile = 4)::int,
+        stratum, filing_week
+    FROM base WHERE custom_tag_share IS NOT NULL AND custom_quartile IN (1, 4)
+    UNION ALL
+    SELECT 'failed validation', excess_60, failed_validation::int, stratum, filing_week
+    FROM base WHERE failed_validation IS NOT NULL
+    UNION ALL
+    SELECT 'amended later', excess_60, is_amended::int, stratum, filing_week
+    FROM base
+),
+models AS (
+    SELECT comparison, 'raw' AS model, y, d, 'all' AS stratum, filing_week FROM comparisons
+    UNION ALL
+    SELECT comparison, 'within industry, size and quarter', y, d, stratum, filing_week FROM comparisons
+),
+centred AS (
+    SELECT
+        *,
+        d - avg(d) OVER (PARTITION BY comparison, model, stratum) AS d_c,
+        y - avg(y) OVER (PARTITION BY comparison, model, stratum) AS y_c
+    FROM models
+),
+estimate AS (
+    SELECT
+        comparison,
+        model,
+        sum(d)                              AS treated,
+        count(*) - sum(d)                   AS control,
+        sum(d_c * y_c) / sum(d_c * d_c)     AS difference,
+        sum(d_c * d_c)                      AS sxx,
+        count(DISTINCT filing_week)         AS clusters
+    FROM centred
+    GROUP BY comparison, model
+),
+influence AS (
+    SELECT
+        c.comparison,
+        c.model,
+        c.filing_week,
+        c.d_c * (c.y_c - e.difference * c.d_c) / e.sxx AS psi
+    FROM centred AS c
+    JOIN estimate AS e USING (comparison, model)
+),
+variance AS (
+    SELECT comparison, model, sum(psi * psi) AS v_plain
+    FROM influence
+    GROUP BY comparison, model
+),
+clustered AS (
+    SELECT comparison, model, sum(psi_week * psi_week) AS v_week
+    FROM (
+        SELECT comparison, model, filing_week, sum(psi) AS psi_week
+        FROM influence
+        GROUP BY comparison, model, filing_week
+    ) AS weeks
+    GROUP BY comparison, model
+)
+SELECT
+    e.comparison,
+    e.model,
+    e.treated,
+    e.control,
+    e.clusters                                                                  AS filing_weeks,
+    round(e.difference, 4)                                                      AS difference,
+    round(sqrt(v.v_plain), 4)                                                   AS se_plain,
+    round(sqrt(w.v_week * e.clusters / (e.clusters - 1)), 4)                    AS se_clustered,
+    round(e.difference / sqrt(v.v_plain), 2)                                    AS t_plain,
+    round(e.difference / sqrt(w.v_week * e.clusters / (e.clusters - 1)), 2)     AS t_clustered
+FROM estimate AS e
+JOIN variance AS v USING (comparison, model)
+JOIN clustered AS w USING (comparison, model);
+
+-- The event study's day 60 must reproduce RQ2's 60-day means
+BEGIN;
+
+-- Margin groups in = groups whose day-60 mean equals RQ2's mean + groups that differ
+INSERT INTO clean.audit_log (script, stage, table_name, rows_in, rows_kept, rows_rejected, rows_filtered)
+SELECT
+    '08_analyze.sql',
+    'analyze',
+    'analysis.event_study (day 60 = RQ2)',
+    count(*),
+    count(*) FILTER (WHERE round(e.mean_excess, 4) = q.mean_excess_60),
+    0,
+    count(*) FILTER (WHERE round(e.mean_excess, 4) IS DISTINCT FROM q.mean_excess_60)
+FROM analysis.rq2_margin_returns AS q
+LEFT JOIN analysis.event_study AS e ON e.margin_group = q.margin_group AND e.day = 60;
+
+COMMIT;
+
 -- The analyst role can read the answers as well as the published views
 GRANT USAGE ON SCHEMA analysis TO analyst;
 GRANT SELECT ON ALL TABLES IN SCHEMA analysis TO analyst;
@@ -333,3 +525,6 @@ SELECT * FROM analysis.rq3_quality_returns ORDER BY flag, group_value;
 SELECT * FROM analysis.rq3_amended_by_quarter ORDER BY filing_quarter;
 SELECT * FROM analysis.rq4_custom_share ORDER BY median_custom_share DESC;
 SELECT * FROM analysis.rq4_top_custom_tags ORDER BY filers DESC, tag;
+SELECT * FROM analysis.event_study WHERE day IN (-20, -10, -2, -1, 0, 1, 5, 20, 40, 60)
+ORDER BY margin_group, day;
+SELECT * FROM analysis.robust_differences ORDER BY comparison, model;

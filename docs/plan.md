@@ -392,7 +392,7 @@ The findings from these checks are in [discovery.md](discovery.md#10-validation)
 Additions beyond the proposal's deliverables that strengthen the results and the engineering, within the same scope.
 
 - [x] Load: test whether freezing the staging tables during the load (`VACUUM (FREEZE, ANALYZE)` instead of `ANALYZE`) speeds up the first reads, and explain the slower clean rebuild. Freezing made no difference (190 s against 191 s, with the same scan times), so `01_load.sql` is unchanged; a second fresh load ran at the usual speed, so the slow rebuild came from conditions on the machine, not the scripts.
-- [ ] Robustness: an event-study curve of daily excess returns from 5 days before to 60 days after filing, a placebo window before filing, standard errors clustered by filing week, and RQ2 and RQ3 compared within industry, size and filing quarter.
+- [x] Robustness: an event-study curve of daily excess returns around the filing (from 20 trading days before to 60 after), a placebo window before filing, standard errors clustered by filing week, and RQ2 and RQ3 compared within industry, size and filing quarter. The custom-tag result strengthens, the margin result holds but mostly predates the filing, and the failed-validation and amendment gaps disappear within similar companies; see [analysis.md](analysis.md#robustness).
 - [ ] Charts: the main results and the pipeline as Mermaid diagrams in the README and `analysis.md`, with the numbers produced by SQL.
 - [ ] Continuous integration: a GitHub Actions workflow that runs `00` to `08` on a small committed fixture and fails on any unexplained row in the reconciliation.
 
