@@ -1,6 +1,6 @@
 # Analysis
 
-Answers to the project's four research questions. Every number comes from the views in the `analysis` schema, built by `sql/08_analyze.sql` from the published views in `reporting` through the functions `reporting.financials_for` and `reporting.returns_for`. The one exception is the list of custom tags in RQ4, which needs tag names and labels that aren't published and so reads the clean tables. Excess returns are a stock's return minus SPY's over the same trading days, measured from the first trading day after the filing date.
+Answers to the project's four research questions. Every number comes from the views in the `analysis` schema, built by `sql/08_analyze.sql` from the published views in `reporting` through the functions `reporting.financials_for` and `reporting.returns_for`. The exceptions are the list of custom tags in RQ4, which needs tag names and labels that aren't published, and the event study in [Robustness](#robustness), which needs daily prices; both read the clean tables. Excess returns are a stock's return minus SPY's over the same trading days, measured from the first trading day after the filing date.
 
 ## Contents
 
@@ -10,15 +10,16 @@ Answers to the project's four research questions. Every number comes from the vi
 4. [RQ2: Returns after margins improve](#rq2-returns-after-margins-improve)
 5. [RQ3: Filing quality and returns](#rq3-filing-quality-and-returns)
 6. [RQ4: Custom tags by industry](#rq4-custom-tags-by-industry)
-7. [Limitations](#limitations)
+7. [Robustness](#robustness)
+8. [Limitations](#limitations)
 
 ## Summary
 
 | Question | Answer |
 |---|---|
 | **RQ1:** How do margins differ across industries, and how did they change from 2023 to 2024? | Median net margins range from 11% in mining to −24% in agriculture. Most industries improved in 2024: services by 4.1 points and manufacturing by 2.7 points. Mining fell 3.7 points. |
-| **RQ2:** Do companies whose margins improve outperform in the next 60 trading days? | Yes, slightly: filings with a higher net margin than a year earlier trail SPY by 2.3% on average, against 3.7% for the rest. The 1.4-point gap is about 3.5 standard errors. |
-| **RQ3:** Do filings that fail validation, are later amended or use many custom tags show different returns? | Filings in the highest quarter of custom-tag use trail those in the lowest by 2.8 points, about 6 standard errors. Failed and amended filings both trail by about 3.5 points, but there are few of them and the gaps are not statistically reliable. |
+| **RQ2:** Do companies whose margins improve outperform in the next 60 trading days? | Yes, slightly, but mostly before the filing: filings with a higher net margin than a year earlier trail SPY by 2.3% over the next 60 days, against 3.7% for the rest. The 1.4-point gap holds with clustered errors and within similar companies, but a larger gap, 1.7 points, opens in the 20 days before the filing, when earnings are usually announced. |
+| **RQ3:** Do filings that fail validation, are later amended or use many custom tags show different returns? | Filings in the highest quarter of custom-tag use trail those in the lowest by 2.8 points, and by 4.0 points within the same industry, size and quarter, the most robust result in the project. Failed and amended filings trail by 3.5 and 4.6 points overall, but within similar companies the gaps shrink to about 1–2 points and are not statistically reliable. |
 | **RQ4:** Which industries rely most on custom tags, and for what? | Investment vehicles without an industry code (15.0% of facts), SPACs (13.7%) and finance (10.6%) use the most; construction (4.5%) the fewest. The most common custom tags cover leases, warrants, SPAC trust accounts and offering costs, and combined basic-and-diluted share counts and EPS. |
 
 The return results describe exchange-listed companies with prices, which are larger and more profitable than the filers left out (see [Limitations](#limitations)).
@@ -155,11 +156,53 @@ The same idea often appears under several spellings (`NonCashLeaseExpense` and `
 
 ---
 
+## Robustness
+
+Three checks test whether the return results hold up: when the gap between groups opens, whether filings in the same week count as independent evidence, and whether the gap survives comparisons between similar companies.
+
+### When the margin gap opens
+
+Mean excess return from the start day (day 0, the first trading day after filing) to each day around it. A value before day 0 is the move from that day to day 0, so +5.6% at day −20 means the stock fell 5.6% relative to SPY over the 20 days before the start.
+
+| Day | Margin declined or flat | Margin improved | Gap |
+|---|---|---|---|
+| −20 | +5.6% | +1.5% | 4.1 pts |
+| −10 | +3.9% | +0.7% | 3.2 pts |
+| −2 | +2.4% | +0.2% | 2.2 pts |
+| −1 | +1.3% | +0.3% | 0.9 pts |
+| 0 | 0 | 0 | 0 |
+| +5 | −0.3% | −0.1% | 0.2 pts |
+| +20 | −1.1% | −0.1% | 0.9 pts |
+| +40 | −2.7% | −1.4% | 1.3 pts |
+| +60 | −3.7% | −2.3% | 1.4 pts |
+
+Companies whose margins fell were already falling well before the 10-K or 10-Q was filed, and fell further around the filing day itself. Companies announce earnings in a press release days or weeks before the full report, so most of the information reaches prices before the filing. After the filing, the gap keeps widening slowly, by 1.4 points over 60 days.
+
+### Comparisons, with clustered errors and within similar companies
+
+Each comparison is a regression of the excess return on a 0/1 group indicator. "Raw" is the difference in means. "Within" compares filings only inside the same industry, total-assets quartile and filing quarter. Standard errors are clustered by filing week (105 weeks), because filings in the same week share the same market moves. The placebo applies the margin comparison to the 20 trading days ending two days before the start, before the filing day.
+
+| Comparison | Raw difference | t, clustered | Within difference | t, clustered |
+|---|---|---|---|---|
+| Margin improved, 60 days after filing | +1.40 pts | 2.4 | +1.34 pts | 2.7 |
+| Margin improved, 20 days before filing (placebo) | +1.68 pts | 6.3 | +1.69 pts | 6.7 |
+| Highest against lowest custom-tag quarter | −2.80 pts | −3.2 | −3.96 pts | −5.6 |
+| Failed validation | −3.49 pts | −1.3 | −1.23 pts | −0.6 |
+| Amended later | −4.61 pts | −2.7 | −1.84 pts | −1.3 |
+
+- **Margins:** the post-filing gap survives both checks, at about 2.5 clustered standard errors, but the placebo shows a larger gap before the filing. Margin changes are mostly priced before the filing; the filing is followed by a smaller continuation.
+- **Custom tags:** clustering roughly halves the raw t-value, but within the same industry, size and quarter the gap grows to 4.0 points and is the strongest result in the project. Neither the finance mix nor company size explains it.
+- **Failed validation and amendments:** most of the raw gap comes from the kinds of companies involved. Within similar companies neither difference is distinguishable from zero.
+
+**Queries:** `analysis.event_study` and `analysis.pre_filing_returns`, materialized views over `analysis.trading_days`, which numbers each ticker's trading days so that "20 days earlier" is an index lookup, and `analysis.robust_differences`, which computes each estimate and both standard errors from the influence of each filing, summed within filing weeks for the clustered version. The event study's day-60 means reproduce RQ2's exactly, and `08_analyze.sql` logs that check.
+
+---
+
 ## Limitations
 
 - **Survivorship and coverage:** only 55.8% of filers have a ticker with prices. The SEC ticker file lists current securities, and Stooq has no OTC prices, so delisted, acquired and OTC companies have no returns. At the median, filers with no ticker have about a tenth of the revenue of those with priced tickers ($21.8M against $200.7M a quarter) and a net margin of −11.0% against +3.1%. The return results describe larger, listed, mostly profitable companies.
-- **Independent observations:** the standard errors treat filings as independent. Many filings share the same weeks and therefore the same market moves, so the true uncertainty is larger and the significance figures are optimistic, which matters most for results near 2.
-- **Confounding:** the comparisons are raw group differences, with no control for company size, industry or timing. A gap between groups shows association, not cause.
+- **Independent observations:** the standard errors in the RQ sections treat filings as independent. Filings in the same week share market moves, so [Robustness](#robustness) recomputes them clustered by filing week; the clustered figures are the ones to rely on.
+- **Confounding:** the RQ sections compare raw groups. [Robustness](#robustness) repeats each comparison within industry, size quartile and filing quarter, but other differences between companies remain, so a gap shows association, not cause.
 - **Few amendments:** 954 filings were amended, 253 of them in the return sample, and later quarters had little time to be amended. The amendment result rests on small groups.
 - **Missing 2024 Q4:** most fourth quarters of 2024 are reported in 2025, after the data ends, so RQ1 compares only Q1 to Q3.
 - **Quarterly cash flow and gross profit:** cash-flow metrics exist mostly for Q1 and Q4, because 10-Qs report them year to date, and banks and insurers don't report gross profit, so some margins and ratios cover fewer companies.
