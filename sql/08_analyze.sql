@@ -7,6 +7,7 @@
 \timing on
 
 -- Drop this script's views and functions
+DROP VIEW IF EXISTS analysis.out_of_sample;
 DROP VIEW IF EXISTS analysis.robust_differences;
 DROP MATERIALIZED VIEW IF EXISTS analysis.pre_filing_returns;
 DROP MATERIALIZED VIEW IF EXISTS analysis.event_study;
@@ -496,6 +497,97 @@ FROM estimate AS e
 JOIN variance AS v USING (comparison, model)
 JOIN clustered AS w USING (comparison, model);
 
+-- analysis.out_of_sample: the custom-tag comparison tested on data the groups weren't formed on. The quarter
+-- cut-offs of custom-tag share come from 2023 filings only; 2024 filings are grouped with those same
+-- cut-offs and compared, raw and within industry, size and filing quarter, with week-clustered errors.
+CREATE VIEW analysis.out_of_sample AS
+WITH filings AS (
+    SELECT
+        r.excess_60,
+        r.custom_tag_share,
+        left(r.filing_quarter, 4) AS year,
+        r.division || ' | ' || coalesce(NTILE(4) OVER (ORDER BY c.total_assets)::text, 'no assets')
+            || ' | ' || r.filing_quarter                                    AS stratum,
+        date_trunc('week', r.filed)                                         AS filing_week
+    FROM reporting.filing_returns AS r
+    LEFT JOIN reporting.company_financials AS c ON c.cik = r.cik AND c.ddate = r.period
+    WHERE r.reason_60 = 'ok'
+      AND NOT r.is_spac
+      AND r.custom_tag_share IS NOT NULL
+      AND r.filing_quarter LIKE '202_q_'
+),
+cutoffs AS (
+    SELECT
+        percentile_cont(0.25) WITHIN GROUP (ORDER BY custom_tag_share) AS q1_max,
+        percentile_cont(0.75) WITHIN GROUP (ORDER BY custom_tag_share) AS q3_max
+    FROM filings
+    WHERE year = '2023'
+),
+grouped AS (
+    SELECT
+        f.year,
+        f.excess_60 AS y,
+        (f.custom_tag_share > k.q3_max)::int AS d,
+        f.stratum,
+        f.filing_week
+    FROM filings AS f
+    CROSS JOIN cutoffs AS k
+    WHERE f.custom_tag_share <= k.q1_max
+       OR f.custom_tag_share > k.q3_max
+),
+models AS (
+    SELECT year, 'raw' AS model, y, d, 'all' AS stratum, filing_week FROM grouped
+    UNION ALL
+    SELECT year, 'within industry, size and quarter', y, d, stratum, filing_week FROM grouped
+),
+centred AS (
+    SELECT
+        *,
+        d - avg(d) OVER (PARTITION BY year, model, stratum) AS d_c,
+        y - avg(y) OVER (PARTITION BY year, model, stratum) AS y_c
+    FROM models
+),
+estimate AS (
+    SELECT
+        year,
+        model,
+        sum(d)                              AS highest_quarter,
+        count(*) - sum(d)                   AS lowest_quarter,
+        sum(d_c * y_c) / sum(d_c * d_c)     AS difference,
+        sum(d_c * d_c)                      AS sxx,
+        count(DISTINCT filing_week)         AS clusters
+    FROM centred
+    GROUP BY year, model
+),
+clustered AS (
+    SELECT year, model, sum(psi_week * psi_week) AS v_week
+    FROM (
+        SELECT
+            c.year,
+            c.model,
+            c.filing_week,
+            sum(c.d_c * (c.y_c - e.difference * c.d_c) / e.sxx) AS psi_week
+        FROM centred AS c
+        JOIN estimate AS e USING (year, model)
+        GROUP BY c.year, c.model, c.filing_week
+    ) AS weeks
+    GROUP BY year, model
+)
+SELECT
+    e.year,
+    CASE WHEN e.year = '2023' THEN 'formation (cut-offs set here)' ELSE 'test (2023 cut-offs)' END
+                                                                                AS role,
+    e.model,
+    e.highest_quarter,
+    e.lowest_quarter,
+    e.clusters                                                                  AS filing_weeks,
+    round(e.difference, 4)                                                      AS difference,
+    round(sqrt(w.v_week * e.clusters / (e.clusters - 1)), 4)                    AS se_clustered,
+    round(e.difference / sqrt(w.v_week * e.clusters / (e.clusters - 1)), 2)     AS t_clustered
+FROM estimate AS e
+JOIN clustered AS w USING (year, model);
+
+
 -- The event study's day 60 must reproduce RQ2's 60-day means
 BEGIN;
 
@@ -528,3 +620,4 @@ SELECT * FROM analysis.rq4_top_custom_tags ORDER BY filers DESC, tag;
 SELECT * FROM analysis.event_study WHERE day IN (-20, -10, -2, -1, 0, 1, 5, 20, 40, 60)
 ORDER BY margin_group, day;
 SELECT * FROM analysis.robust_differences ORDER BY comparison, model;
+SELECT * FROM analysis.out_of_sample ORDER BY year, model;

@@ -19,7 +19,7 @@ Answers to the project's four research questions. Every number comes from the vi
 |---|---|
 | **RQ1:** How do margins differ across industries, and how did they change from 2023 to 2024? | Median net margins range from 11% in mining to −24% in agriculture. Most industries improved in 2024: services by 4.1 points and manufacturing by 2.7 points. Mining fell 3.7 points. |
 | **RQ2:** Do companies whose margins improve outperform in the next 60 trading days? | Yes, slightly, but mostly before the filing: filings with a higher net margin than a year earlier trail SPY by 2.3% over the next 60 days, against 3.7% for the rest. The 1.4-point gap holds with clustered errors and within similar companies, but a larger gap, 1.7 points, opens in the 20 days before the filing, when earnings are usually announced. |
-| **RQ3:** Do filings that fail validation, are later amended or use many custom tags show different returns? | Filings in the highest quarter of custom-tag use trail those in the lowest by 2.8 points, and by 4.0 points within the same industry, size and quarter, the most robust result in the project. Failed and amended filings trail by 3.5 and 4.6 points overall, but within similar companies the gaps shrink to about 1–2 points and are not statistically reliable. |
+| **RQ3:** Do filings that fail validation, are later amended or use many custom tags show different returns? | Filings in the highest quarter of custom-tag use trail those in the lowest by 2.8 points, and by 4.0 points within the same industry, size and quarter, the most robust result in the project. Tested on 2024 with quarters fixed on 2023 data, the gap within similar companies halves to 2.8 points but stays significant. Failed and amended filings trail by 3.5 and 4.6 points overall, but within similar companies the gaps shrink to about 1–2 points and are not statistically reliable. |
 | **RQ4:** Which industries rely most on custom tags, and for what? | Investment vehicles without an industry code (15.0% of facts), SPACs (13.7%) and finance (10.6%) use the most; construction (4.5%) the fewest. The most common custom tags cover leases, warrants, SPAC trust accounts and offering costs, and combined basic-and-diluted share counts and EPS. |
 
 The return results describe exchange-listed companies with prices, which are larger and more profitable than the filers left out (see [Limitations](#limitations)).
@@ -226,6 +226,22 @@ Each comparison is a regression of the excess return on a 0/1 group indicator. "
 - **Margins:** the post-filing gap survives both checks, at about 2.5 clustered standard errors, but the placebo shows a larger gap before the filing. Margin changes are mostly priced before the filing; the filing is followed by a smaller continuation.
 - **Custom tags:** clustering roughly halves the raw t-value, but within the same industry, size and quarter the gap grows to 4.0 points and is the strongest result in the project. Neither the finance mix nor company size explains it.
 - **Failed validation and amendments:** most of the raw gap comes from the kinds of companies involved. Within similar companies neither difference is distinguishable from zero.
+
+### Out of sample
+
+The custom-tag quarters above are cut from all filings at once. To test the result on data the groups weren't formed on, the cut-offs are set on 2023 filings only, the lowest quarter at a custom-tag share of 3.7% or less and the highest above 10.8%, and 2024 filings are grouped with those same cut-offs.
+
+| Year | Role | Highest / lowest quarter | Raw difference | t, clustered | Within difference | t, clustered |
+|---|---|---|---|---|---|---|
+| 2023 | Formation: cut-offs set here | 3,341 / 3,346 | −4.53 pts | −3.4 | −5.17 pts | −4.9 |
+| 2024 | Test: 2023 cut-offs | 3,445 / 3,520 | −1.20 pts | −1.2 | −2.84 pts | −3.4 |
+
+- **The effect survives, at about half the size.** Within the same industry, size and quarter, filings with heavy custom-tag use still trail by 2.8 points in 2024, at 3.4 clustered standard errors, with groups defined before 2024's returns were seen. Part of the 2023 effect was particular to that year; part persists.
+- **The raw 2024 gap isn't significant on its own** (−1.2 points, t = −1.2), so the comparison within similar companies is what carries the result.
+- **The cut-offs are stable:** 2024 filings split almost evenly between the two outer quarters (3,445 and 3,520), as they would if custom-tag use hadn't shifted between the years.
+- **Out of sample in time, not in companies:** most companies file in both years and keep similar tagging habits, so the test shows the pattern persists over time, not that it holds for companies never seen.
+
+**Query:** `analysis.out_of_sample`, which uses the same regression and week-clustered standard errors as `analysis.robust_differences`, run separately for each year with the 2023 cut-offs.
 
 **Queries:** `analysis.event_study` and `analysis.pre_filing_returns`, materialized views over `analysis.trading_days`, which numbers each ticker's trading days so that "20 days earlier" is an index lookup, and `analysis.robust_differences`, which computes each estimate and both standard errors from the influence of each filing, summed within filing weeks for the clustered version. The event study's day-60 means reproduce RQ2's exactly, and `08_analyze.sql` logs that check.
 
