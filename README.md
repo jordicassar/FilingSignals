@@ -23,6 +23,20 @@ A PostgreSQL pipeline that cleans raw SEC XBRL filings, standardizes 15 core fin
 | Outputs | Three published views with a data dictionary, CSV exports and a hosted copy on Supabase |
 | Findings | Filings that rely heavily on custom tags trail by about 4 points over 60 days, even within the same industry, size and quarter; margin improvers do slightly better, though most of that gap opens before the filing. See [Analysis](docs/analysis.md) |
 
+### Findings at a glance
+
+Filings that rely most on company-defined (custom) tags instead of the US-GAAP standard trail the market most after filing, and the gap grows to 4.0 points within the same industry, size and quarter:
+
+```mermaid
+xychart-beta
+    title "60-day excess return by custom-tag quarter"
+    x-axis "Custom-tag share of the filing's facts" ["Lowest quarter", "Second", "Third", "Highest quarter"]
+    y-axis "Mean excess return over SPY (%)" -6 --> 0
+    bar [-2.83, -2.69, -3.90, -5.62]
+```
+
+The full answers, with the queries behind them and the robustness checks, are in [Analysis](docs/analysis.md).
+
 ---
 
 ## Research questions
@@ -45,6 +59,31 @@ Raw data is downloaded locally and never committed to the repository.
 ## Pipeline
 
 Numbered SQL scripts, run in order, one per stage. Every transformation is a table expression (derived table, CTE, view or table-returning function), and every stage logs its row counts to an audit table.
+
+```mermaid
+flowchart LR
+    raw["Raw files<br/>SEC filings, tickers,<br/>Stooq prices"]
+    staging["staging<br/>all-text tables"]
+    typed["clean<br/>typed tables,<br/>dictionary, tag map"]
+    facts["clean<br/>deduplicated facts,<br/>quarterly financials"]
+    signals["clean<br/>ticker bridge, returns,<br/>derived metrics, flags"]
+    checked["clean<br/>rules, failures,<br/>reconciliation"]
+    reporting["reporting<br/>3 published views,<br/>data dictionary"]
+    analysis["analysis<br/>research questions,<br/>robustness checks"]
+    exports["exports/<br/>CSV files"]
+    supabase["Supabase<br/>published tables"]
+
+    raw -->|01 load| staging
+    staging -->|02 discover| staging
+    staging -->|03 structure| typed
+    typed -->|04 clean| facts
+    facts -->|05 improve| signals
+    signals -->|06 validate| checked
+    checked -->|07 publish| reporting
+    reporting -->|07 publish| exports
+    reporting -->|publish_supabase.sh| supabase
+    reporting -->|08 analyze| analysis
+```
 
 | # | Script | Stage | Time |
 |---|---|---|---|
