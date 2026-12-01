@@ -43,7 +43,9 @@ jobs:
           echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
 
       - name: Put the fixture where the scripts read the source files
-        run: cp -R fixtures/raw data/raw
+        run: |
+          mkdir -p data
+          cp -R fixtures/raw data/raw
 
       - name: Run the pipeline
         run: |
