@@ -1,0 +1,74 @@
+# Runs the whole pipeline, 00_setup.sql to 08_analyze.sql, on the small committed fixture in fixtures/raw,
+# then fails if any stage's row counts don't reconcile.
+name: pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the PostgreSQL 17 client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+
+      - name: Put the fixture where the scripts read the source files
+        run: |
+          mkdir -p data
+          cp -R fixtures/raw data/raw
+
+      - name: Run the pipeline
+        run: |
+          createdb filing_signals
+          for script in sql/0*.sql; do
+            echo "::group::$script"
+            psql -X -v ON_ERROR_STOP=1 -P pager=off -d filing_signals -f "$script"
+            echo "::endgroup::"
+          done
+
+      - name: Check that every stage reconciles
+        run: |
+          checks=$(psql -X -At -d filing_signals -c "SELECT count(*) FROM clean.reconciliation")
+          unexplained=$(psql -X -At -d filing_signals -c \
+            "SELECT count(*) FROM clean.reconciliation WHERE unexplained IS DISTINCT FROM 0")
+          event_study=$(psql -X -At -d filing_signals -c \
+            "SELECT count(*) FROM clean.audit_log
+             WHERE table_name = 'analysis.event_study (day 60 = RQ2)' AND rows_filtered > 0")
+          echo "Reconciliation: $checks checks, $unexplained unexplained"
+          echo "Event study day 60 mismatches: $event_study"
+          psql -X -P pager=off -d filing_signals -c \
+            "SELECT check_type, description, expected, actual FROM clean.reconciliation
+             WHERE unexplained IS DISTINCT FROM 0"
+          test "$checks" -gt 0
+          test "$unexplained" -eq 0
+          test "$event_study" -eq 0

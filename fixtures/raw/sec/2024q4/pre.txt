@@ -1,0 +1,1096 @@
+adsh	report	line	stmt	inpth	rfile	tag	version	plabel	negating
+0000015615-24-000107	2	1	IS	0	H	Revenues	us-gaap/2024	Revenue	0
+0000015615-24-000107	2	4	IS	0	H	CostOfGoodsAndServicesSoldAmortization	us-gaap/2024	Amortization of intangible assets	0
+0000015615-24-000107	2	9	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Other expense (income), net	1
+0000015615-24-000107	2	12	IS	0	H	ProfitLoss	us-gaap/2024	Net income (loss)	0
+0000015615-24-000107	2	14	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income (loss) attributable to MasTec, Inc.	0
+0000015615-24-000107	2	18	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted earnings (loss) per share (in dollars per share)	0
+0000015615-24-000107	3	1	CI	0	H	ProfitLoss	us-gaap/2024	Net income (loss)	0
+0000015615-24-000107	3	3	CI	0	H	OtherComprehensiveIncomeForeignCurrencyTransactionAndTranslationGainLossArisingDuringPeriodNetOfTax	us-gaap/2024	Foreign currency translation (losses) gains, net of tax	0
+0000015615-24-000107	3	4	CI	0	H	OtherComprehensiveIncomeLossCashFlowHedgeGainLossAfterReclassificationAndTax	us-gaap/2024	Unrealized (losses) gains on investment activity, net of tax	0
+0000015615-24-000107	4	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000015615-24-000107	4	9	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000015615-24-000107	4	13	BS	0	H	IntangibleAssetsNetExcludingGoodwill	us-gaap/2024	Other intangible assets, net	0
+0000015615-24-000107	4	15	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0000015615-24-000107	4	18	BS	0	H	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2024	Current portion of long-term debt, including finance leases	0
+0000015615-24-000107	4	25	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000015615-24-000107	4	30	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0000015615-24-000107	4	37	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive loss	0
+0000015615-24-000107	4	39	BS	0	H	StockholdersEquity	us-gaap/2024	Total MasTec, Inc. shareholders equity	0
+0000015615-24-000107	4	41	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total equity	0
+0000015615-24-000107	4	42	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and equity	0
+0000015615-24-000107	5	17	BS	1	H	TreasuryStockCommonShares	us-gaap/2024	Treasury stock, shares (in shares)	0
+0000015615-24-000107	6	14	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Beginning balance	0
+0000015615-24-000107	6	15	EQ	0	H	TreasuryStockCommonShares	us-gaap/2024	Beginning balance, treasury shares (in shares)	1
+0000015615-24-000107	6	16	EQ	0	H	ProfitLoss	us-gaap/2024	Net income (loss)	0
+0000015615-24-000107	6	32	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Ending balance	0
+0000015615-24-000107	6	33	EQ	0	H	TreasuryStockCommonShares	us-gaap/2024	Ending balance, treasury shares (in shares)	1
+0000015615-24-000107	7	2	CF	0	H	ProfitLoss	us-gaap/2024	Net income (loss)	0
+0000015615-24-000107	7	5	CF	0	H	CostOfGoodsAndServicesSoldAmortization	us-gaap/2024	Amortization of intangible assets	0
+0000015615-24-000107	7	18	CF	0	H	IncreaseDecreaseInAccountsPayableAndAccruedLiabilities	us-gaap/2024	Accounts payable and accrued expenses	0
+0000015615-24-000107	7	21	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by operating activities	0
+0000015615-24-000107	7	46	CF	0	H	InterestPaidNet	us-gaap/2024	Interest paid	0
+0000352825-24-000206	3	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000352825-24-000206	3	7	BS	0	H	OtherAssetsCurrent	us-gaap/2023	Other current assets	0
+0000352825-24-000206	3	8	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0000352825-24-000206	3	15	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0000352825-24-000206	3	22	BS	0	H	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2023	Current maturities of long-term debt (Note 10)	0
+0000352825-24-000206	3	24	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0000352825-24-000206	3	25	BS	0	H	LongTermDebtAndCapitalLeaseObligations	us-gaap/2023	Long-term debt (Note 10)	0
+0000352825-24-000206	3	34	BS	0	H	TreasuryStockCommonValue	us-gaap/2023	Treasury stock - at cost, common stock, shares at December 31, 2023 and December 31, 2022, 381,844 and 338,952, respectively (Note 11)	1
+0000352825-24-000206	3	36	BS	0	H	StockholdersEquity	us-gaap/2023	Total L.B. Foster Company stockholders equity	0
+0000352825-24-000206	3	38	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total stockholders equity	0
+0000352825-24-000206	3	39	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY	0
+0000352825-24-000206	4	1	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value (usd per share)	0
+0000352825-24-000206	5	8	IS	0	H	CostOfRevenue	us-gaap/2023	Total cost of sales	0
+0000352825-24-000206	5	9	IS	0	H	GrossProfit	us-gaap/2023	Gross profit	0
+0000352825-24-000206	5	10	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2023	Selling and administrative expenses	0
+0000352825-24-000206	5	11	IS	0	H	AmortizationOfIntangibleAssets	us-gaap/2023	Amortization expense (Note 5)	0
+0000352825-24-000206	5	13	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Operating income (loss)	0
+0000352825-24-000206	5	16	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Income (loss) before income taxes	0
+0000352825-24-000206	5	18	IS	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0000352825-24-000206	5	20	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income (loss) attributable to L.B. Foster Company	0
+0000352825-24-000206	5	22	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted earnings (loss) per common share (usd per share)	0
+0000352825-24-000206	5	23	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Basic weighted average shares outstanding (in shares)	0
+0000352825-24-000206	6	1	CI	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0000352825-24-000206	8	2	CF	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0000352825-24-000206	8	24	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by (used in) operating activities	0
+0000352825-24-000206	8	26	CF	0	H	ProceedsFromSaleOfPropertyPlantAndEquipment	us-gaap/2023	Proceeds from the sale of property, plant, and equipment	0
+0000352825-24-000206	8	27	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capital expenditures on property, plant, and equipment	1
+0000352825-24-000206	9	12	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Beginning balance	0
+0000352825-24-000206	9	13	EQ	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0000352825-24-000206	9	23	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Ending balance	0
+0000352825-24-000209	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000352825-24-000209	2	8	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0000352825-24-000209	2	10	BS	0	H	OperatingLeaseRightOfUseAsset	us-gaap/2023	Operating lease right-of-use assets - net	0
+0000352825-24-000209	2	15	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0000352825-24-000209	2	22	BS	0	H	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2023	Current maturities of long-term debt (Note 7)	0
+0000352825-24-000209	2	24	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0000352825-24-000209	2	25	BS	0	H	LongTermDebtAndCapitalLeaseObligations	us-gaap/2023	Long-term debt (Note 7)	0
+0000352825-24-000209	2	35	BS	0	H	StockholdersEquity	us-gaap/2023	Total L.B. Foster Company stockholders equity	0
+0000352825-24-000209	2	37	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total stockholders equity	0
+0000352825-24-000209	2	38	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY	0
+0000352825-24-000209	3	1	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value (in USD per share)	0
+0000352825-24-000209	4	8	IS	0	H	CostOfRevenue	us-gaap/2023	Total cost of sales	0
+0000352825-24-000209	4	9	IS	0	H	GrossProfit	us-gaap/2023	Gross profit	0
+0000352825-24-000209	4	13	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Operating income	0
+0000352825-24-000209	4	19	IS	0	H	IncomeLossFromContinuingOperationsAttributableToNoncontrollingEntity	us-gaap/2023	Net loss attributable to noncontrolling interest	0
+0000352825-24-000209	4	20	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income (loss) attributable to L.B. Foster Company	0
+0000352825-24-000209	4	23	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted earnings (loss) per common share (in USD per share)	0
+0000352825-24-000209	6	2	CI	1	H	OtherComprehensiveIncomeLossReclassificationAdjustmentFromAOCIPensionAndOtherPostretirementBenefitPlansTax	us-gaap/2023	Reclassification of pension liability adjustments to earnings, tax	0
+0000352825-24-000209	7	22	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash (used in) provided by operating activities	0
+0000352825-24-000209	7	25	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capital expenditures on property, plant, and equipment	1
+0000352825-24-000209	7	26	CF	0	H	ProceedsFromDivestitureOfBusinesses	us-gaap/2023	Proceeds from business dispositions	0
+0000352825-24-000209	7	32	CF	0	H	ProceedsFromMinorityShareholders	us-gaap/2023	Investment of noncontrolling interest	0
+0000352825-24-000209	8	12	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Beginning balance	0
+0000352825-24-000209	8	13	EQ	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0000352825-24-000209	8	20	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	Stock-based compensation	0
+0000352825-24-000209	8	21	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Ending balance	0
+0000352825-24-000210	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000352825-24-000210	2	5	BS	0	H	ContractWithCustomerAssetNet	us-gaap/2024	Contract assets - net (Note 3)	0
+0000352825-24-000210	2	8	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000352825-24-000210	2	15	BS	0	H	Assets	us-gaap/2024	TOTAL ASSETS	0
+0000352825-24-000210	2	24	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000352825-24-000210	2	33	BS	0	H	TreasuryStockCommonValue	us-gaap/2024	Treasury stock - at cost, 332,743 and 381,844 common stock shares at June 30, 2024 and December 31, 2023, respectively	1
+0000352825-24-000210	2	35	BS	0	H	StockholdersEquity	us-gaap/2024	Total L.B. Foster Company stockholders equity	0
+0000352825-24-000210	2	37	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total stockholders equity	0
+0000352825-24-000210	2	38	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY	0
+0000352825-24-000210	4	8	IS	0	H	CostOfRevenue	us-gaap/2024	Total cost of sales	0
+0000352825-24-000210	4	9	IS	0	H	GrossProfit	us-gaap/2024	Gross profit	0
+0000352825-24-000210	4	10	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2024	Selling and administrative expenses	0
+0000352825-24-000210	4	11	IS	0	H	GainLossOnSaleOfPropertyPlantEquipment	us-gaap/2024	(Gain) on sale of former joint venture facility	1
+0000352825-24-000210	4	13	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Operating income	0
+0000352825-24-000210	4	18	IS	0	H	IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Net income	0
+0000352825-24-000210	4	20	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income attributable to L.B. Foster Company	0
+0000352825-24-000210	4	23	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted earnings per common share (in USD per share)	0
+0000352825-24-000210	5	1	CI	0	H	IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Net income	0
+0000352825-24-000210	7	2	CF	0	H	IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Net income	0
+0000352825-24-000210	7	10	CF	0	H	GainLossOnSaleOfBusiness	us-gaap/2024	Loss on asset divestitures	1
+0000352825-24-000210	7	15	CF	0	H	IncreaseDecreaseInOtherCurrentAssets	us-gaap/2024	Other current assets	1
+0000352825-24-000210	7	23	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash used in operating activities	0
+0000352825-24-000210	7	26	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Capital expenditures on property, plant, and equipment	1
+0000352825-24-000210	7	32	CF	0	H	ProceedsFromIssuanceOfOtherLongTermDebt	us-gaap/2024	Proceeds from debt	0
+0000352825-24-000210	8	12	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Beginning balance	0
+0000352825-24-000210	8	13	EQ	0	H	ProfitLoss	us-gaap/2024	Net income (loss)	0
+0000352825-24-000210	8	20	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2024	Stock-based compensation	0
+0000352825-24-000210	8	22	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Ending balance	0
+0000352825-24-000210	9	2	EQ	1	H	StockIssuedDuringPeriodSharesNewIssues	us-gaap/2024	Common shares issues net of shares withheld (in shares)	0
+0000352825-24-000217	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000352825-24-000217	2	5	BS	0	H	ContractWithCustomerAssetNet	us-gaap/2024	Contract assets - net (Note 3)	0
+0000352825-24-000217	2	8	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000352825-24-000217	2	16	BS	0	H	Assets	us-gaap/2024	TOTAL ASSETS	0
+0000352825-24-000217	2	25	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000352825-24-000217	2	35	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive loss	0
+0000352825-24-000217	2	36	BS	0	H	StockholdersEquity	us-gaap/2024	Total L.B. Foster Company stockholders equity	0
+0000352825-24-000217	2	38	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total stockholders equity	0
+0000352825-24-000217	2	39	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY	0
+0000352825-24-000217	3	5	BS	1	H	TreasuryStockCommonShares	us-gaap/2024	Treasury stock shares - at cost, common stock (in shares)	0
+0000352825-24-000217	4	7	IS	0	H	RevenueFromContractWithCustomerIncludingAssessedTax	us-gaap/2024	Total net sales	0
+0000352825-24-000217	4	8	IS	0	H	CostOfRevenue	us-gaap/2024	Total cost of sales	0
+0000352825-24-000217	4	9	IS	0	H	GrossProfit	us-gaap/2024	Gross profit	0
+0000352825-24-000217	4	13	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Operating income	0
+0000352825-24-000217	4	18	IS	0	H	IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Net income	0
+0000352825-24-000217	4	20	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income attributable to L.B. Foster Company	0
+0000352825-24-000217	4	23	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted earnings per common share (in USD per share)	0
+0000352825-24-000217	5	1	CI	0	H	IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Net income	0
+0000352825-24-000217	5	5	CI	0	H	OtherComprehensiveIncomeLossReclassificationAdjustmentFromAOCIPensionAndOtherPostretirementBenefitPlansNetOfTax	us-gaap/2024	Reclassification of pension liability adjustments to earnings, net of tax expense of $7 and $2, respectively	0
+0000352825-24-000217	6	1	CI	1	H	OtherComprehensiveIncomeLossCashFlowHedgeGainLossBeforeReclassificationTax	us-gaap/2024	Unrealized gain on cash flow hedge, tax	0
+0000352825-24-000217	7	2	CF	0	H	IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Net income	0
+0000352825-24-000217	7	10	CF	0	H	GainLossOnSaleOfBusiness	us-gaap/2024	Loss on asset divestitures	1
+0000352825-24-000217	7	23	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash (used in) provided by operating activities	0
+0000352825-24-000217	7	26	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Capital expenditures on property, plant, and equipment	1
+0000352825-24-000217	7	41	CF	0	H	InterestPaidNet	us-gaap/2024	Interest paid	0
+0000352825-24-000217	8	12	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Beginning balance	0
+0000352825-24-000217	8	13	EQ	0	H	ProfitLoss	us-gaap/2024	Net income (loss)	0
+0000352825-24-000217	8	22	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Ending balance	0
+0000726601-24-000040	2	7	BS	0	H	EquitySecuritiesFvNi	us-gaap/2024	Equity Securities	0
+0000726601-24-000040	2	17	BS	0	H	Assets	us-gaap/2024	Total Assets	0
+0000726601-24-000040	2	20	BS	0	H	NoninterestBearingDepositLiabilities	us-gaap/2024	Noninterest Bearing Deposits	0
+0000726601-24-000040	2	27	BS	0	H	Liabilities	us-gaap/2024	Total Liabilities	0
+0000726601-24-000040	2	34	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated Other Comprehensive Loss, net of tax	0
+0000726601-24-000040	2	35	BS	0	H	StockholdersEquity	us-gaap/2024	Total Shareowners' Equity	0
+0000726601-24-000040	2	36	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total Liabilities, Temporary Equity, and Shareowners' Equity	0
+0000726601-24-000040	4	17	IS	0	H	InterestExpenseDeposits	us-gaap/2024	Deposits	0
+0000726601-24-000040	4	18	IS	0	H	InterestExpenseShortTermBorrowings	us-gaap/2024	Short-Term Borrowings	0
+0000726601-24-000040	4	24	IS	0	H	InterestIncomeExpenseAfterProvisionForLoanLoss	us-gaap/2024	Net Interest Income After Provision For Credit Losses	0
+0000726601-24-000040	4	30	IS	0	H	LaborAndRelatedExpense	us-gaap/2024	Compensation	0
+0000726601-24-000040	4	36	IS	0	H	IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	NET INCOME	0
+0000726601-24-000040	4	38	IS	0	H	NetIncomeLoss	us-gaap/2024	NET INCOME ATTRIBUTABLE TO COMMON SHAREOWNERS	0
+0000726601-24-000040	4	40	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	DILUTED NET INCOME PER SHARE (in dollars per shares)	0
+0000726601-24-000040	5	1	CI	0	H	NetIncomeLoss	us-gaap/2024	NET INCOME ATTRIBUTABLE TO COMMON SHAREOWNERS	0
+0000726601-24-000040	5	5	CI	0	H	OciDebtSecuritiesAvailableForSaleTransferToHeldToMaturityAdjustmentFromAociForAmortizationOfGainLossBeforeTax	us-gaap/2024	Amortization of unrealized losses on securities transferred from available for sale to held to maturity	1
+0000726601-24-000040	6	9	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000726601-24-000040	6	11	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net Income Attributable to Common Shareowners	0
+0000726601-24-000040	6	20	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000726601-24-000040	8	2	CF	0	H	NetIncomeLoss	us-gaap/2024	Net Income Attributable to Common Shareowners	0
+0000726601-24-000040	8	14	CF	0	H	IncreaseDecreaseInDeferredIncomeTaxes	us-gaap/2024	Deferred Income Taxes (Benefit)	1
+0000726601-24-000040	8	19	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net Cash Provided By Operating Activities	0
+0000726601-24-000040	8	34	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of Premises and Equipment	1
+0000950170-24-122773	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000950170-24-122773	2	4	BS	0	H	RestrictedCashCurrent	us-gaap/2024	Restricted cash	0
+0000950170-24-122773	2	10	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000950170-24-122773	2	15	BS	0	H	IntangibleAssetsNetExcludingGoodwill	us-gaap/2024	Intangibles	0
+0000950170-24-122773	2	19	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0000950170-24-122773	2	26	BS	0	H	AccruedLoyaltyProgramCurrent	0000950170-24-122773	Accrued loyalty program	0
+0000950170-24-122773	2	31	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000950170-24-122773	2	37	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0000950170-24-122773	2	43	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive loss	0
+0000950170-24-122773	2	45	BS	0	H	StockholdersEquity	us-gaap/2024	Total Village Farms International, Inc. shareholders' equity	0
+0000950170-24-122773	2	47	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total shareholders' equity	0
+0000950170-24-122773	2	48	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities, mezzanine equity and shareholders equity	0
+0000950170-24-122773	3	1	BS	1	H	CommonStockNoParValue	us-gaap/2024	Common stock, no par value	0
+0000950170-24-122773	3	4	BS	1	H	CommonStockSharesOutstanding	us-gaap/2024	Common stock, shares, outstanding	0
+0000950170-24-122773	4	1	IS	0	H	Revenues	us-gaap/2024	Sales	0
+0000950170-24-122773	4	2	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of sales	1
+0000950170-24-122773	4	3	IS	0	H	GrossProfit	us-gaap/2024	Gross profit	0
+0000950170-24-122773	4	8	IS	0	H	OtherNonoperatingIncomeExpense	us-gaap/2024	Other income (loss)	0
+0000950170-24-122773	4	12	IS	0	H	ProfitLoss	us-gaap/2024	Loss including non-controlling interests	0
+0000950170-24-122773	4	14	IS	0	H	NetIncomeLoss	us-gaap/2024	Net loss attributable to Village Farms International, Inc. shareholders	0
+0000950170-24-122773	4	16	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted loss per share attributable to Village Farms International, Inc. shareholders	0
+0000950170-24-122773	4	20	IS	0	H	ProfitLoss	us-gaap/2024	Loss including non-controlling interests	0
+0000950170-24-122773	5	14	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Beginning Balance	0
+0000950170-24-122773	5	16	EQ	0	H	TemporaryEquityCarryingAmountIncludingPortionAttributableToNoncontrollingInterests	us-gaap/2024	Mezzanine Equity, Beginning balance	0
+0000950170-24-122773	5	17	EQ	0	H	StockIssuedDuringPeriodValueNewIssues	us-gaap/2024	Proceeds from issuance of common stock / Shares issued in public offering, net of issuance costs	0
+0000950170-24-122773	5	31	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Ending Balance	0
+0000950170-24-122773	5	33	EQ	0	H	TemporaryEquityCarryingAmountIncludingPortionAttributableToNoncontrollingInterests	us-gaap/2024	Mezzanine Equity, Ending balance	0
+0000950170-24-122773	6	2	CF	0	H	NetIncomeLoss	us-gaap/2024	Net loss attributable to Village Farms International, Inc. shareholders	0
+0000950170-24-122773	6	11	CF	0	H	NonCashLeaseExpenses	0000950170-24-122773	Non-cash lease expense	0
+0000950170-24-122773	6	15	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by operating activities	0
+0000950170-24-122773	6	17	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property, plant and equipment	1
+0000950170-24-125601	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000950170-24-125601	2	8	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000950170-24-125601	2	15	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0000950170-24-125601	2	25	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000950170-24-125601	2	33	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0000950170-24-125601	2	38	BS	0	H	TreasuryStockValue	us-gaap/2024	Treasury stock, at cost, 5,164,666 and 5,035,306 shares, respectively	1
+0000950170-24-125601	2	40	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive loss	0
+0000950170-24-125601	2	41	BS	0	H	StockholdersEquity	us-gaap/2024	Total Radiant Logistics, Inc. stockholders equity	0
+0000950170-24-125601	2	43	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total equity	0
+0000950170-24-125601	2	44	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and equity	0
+0000950170-24-125601	4	5	IS	0	H	LaborAndRelatedExpense	us-gaap/2024	Personnel costs	0
+0000950170-24-125601	4	9	IS	0	H	OperatingExpenses	us-gaap/2024	Total operating expenses	0
+0000950170-24-125601	4	10	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income from operations	0
+0000950170-24-125601	4	13	IS	0	H	InterestExpenseNonoperating	us-gaap/2024	Interest expense	1
+0000950170-24-125601	4	17	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Total other income	0
+0000950170-24-125601	4	20	IS	0	H	ProfitLoss	us-gaap/2024	Net income	0
+0000950170-24-125601	4	22	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income attributable to Radiant Logistics, Inc.	0
+0000950170-24-125601	4	25	IS	0	H	ComprehensiveIncomeAvailableToCommonStockholdersBasicNetOfTax	0000950170-24-125601	Comprehensive income	0
+0000950170-24-125601	4	28	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted	0
+0000950170-24-125601	5	12	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0000950170-24-125601	5	22	EQ	0	H	ProfitLoss	us-gaap/2024	Net income	0
+0000950170-24-125601	5	24	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0000950170-24-125601	6	4	CF	0	H	ProfitLoss	us-gaap/2024	Net income	0
+0000950170-24-125601	6	15	CF	0	H	IncreaseDecreaseInAccountsReceivable	us-gaap/2024	Accounts receivable	1
+0000950170-24-125601	6	25	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by operating activities	0
+0000950170-24-125601	6	28	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property, technology, and equipment	1
+0000950170-24-125601	6	35	CF	0	H	RepaymentsOfNotesPayableAndFinanceLeaseLiability	0000950170-24-125601	Repayments of notes payable and finance lease liabilities	1
+0000950170-24-125601	6	42	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect	us-gaap/2024	NET INCREASE (DECREASE) IN CASH, CASH EQUIVALENTS, AND RESTRICTED CASH	0
+0000950170-24-125601	6	46	CF	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000950170-24-125685	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000950170-24-125685	2	9	BS	0	H	AssetsCurrent	us-gaap/2024	Total Current Assets	0
+0000950170-24-125685	2	13	BS	0	H	IntangibleAssetsNetExcludingGoodwill	us-gaap/2024	Intangibles, net	0
+0000950170-24-125685	2	16	BS	0	H	Assets	us-gaap/2024	Total Assets	0
+0000950170-24-125685	2	21	BS	0	H	AccruedLiabilitiesAndOtherLiabilities	us-gaap/2024	Accrued expenses and other liabilities	0
+0000950170-24-125685	2	24	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total Current Liabilities	0
+0000950170-24-125685	2	32	BS	0	H	Liabilities	us-gaap/2024	Total Liabilities	0
+0000950170-24-125685	2	38	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive income	0
+0000950170-24-125685	2	39	BS	0	H	RetainedEarningsAccumulatedDeficit	us-gaap/2024	Retained deficit	0
+0000950170-24-125685	2	40	BS	0	H	TreasuryStockValue	us-gaap/2024	Treasury stock at cost: 266 and 297 shares as of September 30, 2024 and December 31, 2023, respectively	1
+0000950170-24-125685	2	41	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total Equity	0
+0000950170-24-125685	2	42	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total Liabilities, Redeemable Non-Controlling Interest and Equity	0
+0000950170-24-125685	4	9	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	Total Revenue	0
+0000950170-24-125685	4	11	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Total Cost of Revenue	0
+0000950170-24-125685	4	12	IS	0	H	GrossProfit	us-gaap/2024	Gross Profit	0
+0000950170-24-125685	4	16	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Operating Loss	0
+0000950170-24-125685	4	23	IS	0	H	ProfitLoss	us-gaap/2024	Net Loss	0
+0000950170-24-125685	4	25	IS	0	H	NetIncomeLoss	us-gaap/2024	Net Loss attributable to ADTRAN Holdings, Inc.	0
+0000950170-24-125685	4	29	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Loss per common share attributable to ADTRAN Holdings, Inc. - diluted	0
+0000950170-24-125685	6	1	CI	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0000950170-24-125685	7	14	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Beginning Balance	0
+0000950170-24-125685	7	27	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2024	ADTRAN Stock-based compensation expense	0
+0000950170-24-125685	7	31	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Ending Balance	0
+0000950170-24-125685	9	2	CF	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0000950170-24-125685	9	23	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by (used in) operating activities	0
+0000950170-24-125685	9	25	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property, plant and equipment	1
+0000950170-24-125685	9	26	CF	0	H	ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities	us-gaap/2024	Proceeds from sales and maturities of available-for-sale investments	0
+0000950170-24-125685	9	41	CF	0	H	RepaymentsOfNotesPayable	us-gaap/2024	Repayment of notes payable	1
+0000950170-24-125685	9	48	CF	0	H	InterestPaidNet	us-gaap/2024	Cash paid for interest	0
+0000950170-24-127837	2	5	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000950170-24-127837	2	10	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000950170-24-127837	2	18	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0000950170-24-127837	2	22	BS	0	H	OperatingLeaseLiabilityCurrent	us-gaap/2024	Operating lease liability	0
+0000950170-24-127837	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000950170-24-127837	2	28	BS	0	H	OperatingLeaseLiabilityNoncurrent	us-gaap/2024	Noncurrent operating lease liability	0
+0000950170-24-127837	2	29	BS	0	H	BusinessCombinationContingentConsiderationLiabilityNoncurrent	us-gaap/2024	Noncurrent contingent consideration	0
+0000950170-24-127837	2	32	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0000950170-24-127837	2	40	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders' equity	0
+0000950170-24-127837	2	41	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders' equity	0
+0000950170-24-127837	3	5	BS	1	H	PreferredStockSharesAuthorized	us-gaap/2024	Preferred stock, shares authorized	0
+0000950170-24-127837	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of product revenue	0
+0000950170-24-127837	4	14	IS	0	H	CostsAndExpenses	us-gaap/2024	Total costs and operating expenses	0
+0000950170-24-127837	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income from operations	0
+0000950170-24-127837	4	19	IS	0	H	AmortizationOfDebtIssuanceCost	0000950170-24-127837	Amortization of debt issuance costs	1
+0000950170-24-127837	4	24	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127837	4	27	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted (Note 11)	0
+0000950170-24-127837	4	31	IS	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127837	4	33	IS	0	H	OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax	us-gaap/2024	Foreign currency translation adjustment	0
+0000950170-24-127837	5	15	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127837	5	17	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127837	5	27	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127837	6	4	CF	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127837	6	9	CF	0	H	DeferredIncomeTaxExpenseBenefit	us-gaap/2024	Deferred income taxes, net	0
+0000950170-24-127837	6	22	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Total cash provided by operating activities	0
+0000950170-24-127837	6	25	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property, plant and equipment	1
+0000950170-24-127837	6	33	CF	0	H	EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2024	Effect of exchange rate changes on cash, cash equivalents and restricted cash	0
+0000950170-24-127839	2	5	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000950170-24-127839	2	10	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000950170-24-127839	2	18	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0000950170-24-127839	2	22	BS	0	H	OperatingLeaseLiabilityCurrent	us-gaap/2024	Operating lease liability	0
+0000950170-24-127839	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000950170-24-127839	2	28	BS	0	H	OperatingLeaseLiabilityNoncurrent	us-gaap/2024	Noncurrent operating lease liability	0
+0000950170-24-127839	2	29	BS	0	H	BusinessCombinationContingentConsiderationLiabilityNoncurrent	us-gaap/2024	Noncurrent contingent consideration	0
+0000950170-24-127839	2	32	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0000950170-24-127839	2	40	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders' equity	0
+0000950170-24-127839	2	41	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders' equity	0
+0000950170-24-127839	3	5	BS	1	H	PreferredStockSharesAuthorized	us-gaap/2024	Preferred stock, shares authorized	0
+0000950170-24-127839	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of product revenue	0
+0000950170-24-127839	4	12	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2024	Selling, general and administrative	0
+0000950170-24-127839	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income from operations	0
+0000950170-24-127839	4	24	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127839	4	27	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted (Note 12)	0
+0000950170-24-127839	4	31	IS	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127839	5	16	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127839	5	18	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127839	5	21	EQ	0	H	StockIssuedDuringPeriodValueShareBasedCompensation	us-gaap/2024	Exercise of stock options and vesting of stock units	0
+0000950170-24-127839	5	29	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2024	Stock-based compensation expense	0
+0000950170-24-127839	5	32	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127839	6	8	CF	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127839	6	12	CF	0	H	ShareBasedCompensation	us-gaap/2024	Stock-based compensation	0
+0000950170-24-127839	6	16	CF	0	H	IncreasedecreaseInOperatingLeaseRightOfUseAsset	0000950170-24-127839	Operating lease right of use asset amortization	1
+0000950170-24-127839	6	27	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Total cash provided by operating activities	0
+0000950170-24-127839	6	30	CF	0	H	ProceedsFromSaleAndMaturityOfHeldToMaturitySecurities	us-gaap/2024	Proceeds from maturity of marketable securities held to maturity	0
+0000950170-24-127839	6	32	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property, plant and equipment	1
+0000950170-24-127841	2	5	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000950170-24-127841	2	10	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000950170-24-127841	2	18	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0000950170-24-127841	2	22	BS	0	H	OperatingLeaseLiabilityCurrent	us-gaap/2024	Operating lease liability	0
+0000950170-24-127841	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000950170-24-127841	2	28	BS	0	H	OperatingLeaseLiabilityNoncurrent	us-gaap/2024	Noncurrent operating lease liability	0
+0000950170-24-127841	2	29	BS	0	H	BusinessCombinationContingentConsiderationLiabilityNoncurrent	us-gaap/2024	Noncurrent contingent consideration	0
+0000950170-24-127841	2	32	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0000950170-24-127841	2	39	BS	0	H	RetainedEarningsAccumulatedDeficit	us-gaap/2024	Accumulated earnings	0
+0000950170-24-127841	2	40	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders' equity	0
+0000950170-24-127841	2	41	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders' equity	0
+0000950170-24-127841	3	5	BS	1	H	PreferredStockSharesAuthorized	us-gaap/2024	Preferred stock, shares authorized	0
+0000950170-24-127841	4	8	IS	0	H	RevenueFromContractWithCustomerIncludingAssessedTax	us-gaap/2024	Revenue	0
+0000950170-24-127841	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of product revenue	0
+0000950170-24-127841	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income from operations	0
+0000950170-24-127841	4	21	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Other income (expenses), net	0
+0000950170-24-127841	4	24	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127841	4	27	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted (Note 13)	0
+0000950170-24-127841	4	31	IS	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127841	5	15	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127841	5	17	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127841	5	22	EQ	0	H	AdjustmentsRelatedToTaxWithholdingForShareBasedCompensation	us-gaap/2024	Tax withholding on vesting of restricted stock units	1
+0000950170-24-127841	5	31	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127841	6	8	CF	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127841	6	12	CF	0	H	ShareBasedCompensation	us-gaap/2024	Stock-based compensation	0
+0000950170-24-127841	6	27	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Total cash provided by operating activities	0
+0000950170-24-127841	6	32	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property, plant and equipment	1
+0000950170-24-127842	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000950170-24-127842	2	8	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000950170-24-127842	2	9	BS	0	H	PropertyPlantAndEquipmentNet	us-gaap/2024	Property, plant and equipment, net	0
+0000950170-24-127842	2	16	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0000950170-24-127842	2	20	BS	0	H	OperatingLeaseLiabilityCurrent	us-gaap/2024	Operating lease liability	0
+0000950170-24-127842	2	23	BS	0	H	ConvertibleNotesPayableCurrent	us-gaap/2024	Convertible Senior Notes due 2024, net	0
+0000950170-24-127842	2	24	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000950170-24-127842	2	27	BS	0	H	OperatingLeaseLiabilityNoncurrent	us-gaap/2024	Noncurrent operating lease liability	0
+0000950170-24-127842	2	28	BS	0	H	BusinessCombinationContingentConsiderationLiabilityNoncurrent	us-gaap/2024	Noncurrent contingent consideration	0
+0000950170-24-127842	2	31	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0000950170-24-127842	2	39	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders' equity	0
+0000950170-24-127842	2	40	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders' equity	0
+0000950170-24-127842	3	5	BS	1	H	PreferredStockSharesAuthorized	us-gaap/2024	Preferred stock, shares authorized	0
+0000950170-24-127842	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of product revenue	0
+0000950170-24-127842	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income from operations	0
+0000950170-24-127842	4	21	IS	0	H	OtherNonoperatingIncomeExpense	us-gaap/2024	Other income (expenses)	0
+0000950170-24-127842	4	25	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127842	4	28	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted	0
+0000950170-24-127842	4	31	IS	0	H	WeightedAverageNumberOfDilutedSharesOutstanding	us-gaap/2024	Diluted	0
+0000950170-24-127842	4	32	IS	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127842	5	18	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127842	5	20	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127842	5	37	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127842	6	7	CF	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127842	6	18	CF	0	H	OtherNoncashIncomeExpense	us-gaap/2024	Other	1
+0000950170-24-127842	6	27	CF	0	H	IncreaseDecreaseInOtherNoncurrentLiabilities	us-gaap/2024	Long-term liabilities	0
+0000950170-24-127842	6	28	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Total cash provided by operating activities	0
+0000950170-24-127842	6	34	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property, plant and equipment	1
+0000950170-24-127844	2	5	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000950170-24-127844	2	6	BS	0	H	AccountsReceivableNetCurrent	us-gaap/2024	Accounts receivable, net of reserves of $1,918 and $2,122 at March 31, 2024 and December 31, 2023, respectively	0
+0000950170-24-127844	2	10	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000950170-24-127844	2	18	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0000950170-24-127844	2	25	BS	0	H	ConvertibleNotesPayableCurrent	us-gaap/2024	Convertible Senior Notes due 2024, net	0
+0000950170-24-127844	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000950170-24-127844	2	28	BS	0	H	DeferredTaxAndOtherLiabilitiesNoncurrent	us-gaap/2024	Deferred tax liabilities	0
+0000950170-24-127844	2	33	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0000950170-24-127844	2	41	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders' equity	0
+0000950170-24-127844	2	42	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders' equity	0
+0000950170-24-127844	4	8	IS	0	H	RevenueFromContractWithCustomerIncludingAssessedTax	us-gaap/2024	Revenue	0
+0000950170-24-127844	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of goods sold	0
+0000950170-24-127844	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income from operations	0
+0000950170-24-127844	4	17	IS	0	H	InvestmentIncomeNet	us-gaap/2024	Investment income	0
+0000950170-24-127844	4	19	IS	0	H	AmortizationOfDebtIssuanceCost	0000950170-24-127844	Amortization of debt issuance costs	1
+0000950170-24-127844	4	21	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Other (expense) income, net	0
+0000950170-24-127844	4	24	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127844	4	27	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted	0
+0000950170-24-127844	4	31	IS	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127844	5	9	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127844	5	11	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127844	5	21	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127844	6	8	CF	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127844	6	12	CF	0	H	ShareBasedCompensation	us-gaap/2024	Stock-based compensation	0
+0000950170-24-127844	6	13	CF	0	H	DeferredIncomeTaxExpenseBenefit	us-gaap/2024	Deferred income taxes, net	0
+0000950170-24-127844	6	26	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Total cash provided by operating activities	0
+0000950170-24-127844	6	29	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property, plant and equipment	1
+0000950170-24-127844	6	39	CF	0	H	EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2024	Effect of exchange rate changes on cash and cash equivalents	0
+0000950170-24-127845	2	5	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000950170-24-127845	2	10	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000950170-24-127845	2	18	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0000950170-24-127845	2	25	BS	0	H	ConvertibleNotesPayableCurrent	us-gaap/2024	Convertible Senior Notes due 2024, net	0
+0000950170-24-127845	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000950170-24-127845	2	29	BS	0	H	OperatingLeaseLiabilityNoncurrent	us-gaap/2024	Noncurrent operating lease liability	0
+0000950170-24-127845	2	33	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0000950170-24-127845	2	41	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders' equity	0
+0000950170-24-127845	2	42	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders' equity	0
+0000950170-24-127845	3	5	BS	1	H	PreferredStockSharesAuthorized	us-gaap/2024	Preferred stock, shares authorized	0
+0000950170-24-127845	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of goods sold	0
+0000950170-24-127845	4	12	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2024	Selling, general and administrative	0
+0000950170-24-127845	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income from operations	0
+0000950170-24-127845	4	17	IS	0	H	InvestmentIncomeNet	us-gaap/2024	Investment income	0
+0000950170-24-127845	4	24	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127845	4	27	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted (Note 13)	0
+0000950170-24-127845	4	31	IS	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127845	5	12	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127845	5	14	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net income, as restated	0
+0000950170-24-127845	5	17	EQ	0	H	StockIssuedDuringPeriodValueShareBasedCompensation	us-gaap/2024	Exercise of stock options and vesting of stock units	0
+0000950170-24-127845	5	25	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2024	Stock-based compensation expense as restated	0
+0000950170-24-127845	5	27	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127845	6	7	CF	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127845	6	11	CF	0	H	ShareBasedCompensation	us-gaap/2024	Stock-based compensation	0
+0000950170-24-127845	6	18	CF	0	H	IncreaseDecreaseInAccountsReceivable	us-gaap/2024	Accounts receivable	1
+0000950170-24-127845	6	26	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Total cash provided by operating activities	0
+0000950170-24-127845	6	29	CF	0	H	ProceedsFromSaleAndMaturityOfHeldToMaturitySecurities	us-gaap/2024	Proceeds from maturity of marketable securities held to maturity	0
+0000950170-24-127845	6	31	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property, plant and equipment	1
+0000950170-24-127846	2	5	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0000950170-24-127846	2	9	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0000950170-24-127846	2	11	BS	0	H	IntangibleAssetsNetExcludingGoodwill	us-gaap/2024	Intangible assets, net	0
+0000950170-24-127846	2	17	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0000950170-24-127846	2	24	BS	0	H	ConvertibleNotesPayableCurrent	us-gaap/2024	Convertible Senior Notes due 2024, net	0
+0000950170-24-127846	2	25	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0000950170-24-127846	2	32	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0000950170-24-127846	2	38	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive loss	0
+0000950170-24-127846	2	40	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders' equity	0
+0000950170-24-127846	2	41	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders' equity	0
+0000950170-24-127846	4	8	IS	0	H	RevenueFromContractWithCustomerIncludingAssessedTax	us-gaap/2024	Revenue	0
+0000950170-24-127846	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of goods sold	0
+0000950170-24-127846	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income from operations	0
+0000950170-24-127846	4	18	IS	0	H	InterestExpenseNonoperating	us-gaap/2024	Interest expense	1
+0000950170-24-127846	4	21	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Other income (expenses), net	0
+0000950170-24-127846	4	24	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0000950170-24-127846	4	27	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted (Note 13)	0
+0000950170-24-127846	4	31	IS	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127846	5	12	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127846	5	14	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127846	5	19	EQ	0	H	AdjustmentsRelatedToTaxWithholdingForShareBasedCompensation	us-gaap/2024	Tax withholding on vesting of restricted stock units	1
+0000950170-24-127846	5	27	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0000950170-24-127846	6	7	CF	0	H	NetIncomeLoss	us-gaap/2024	Net Income (Loss)	0
+0000950170-24-127846	6	9	CF	0	H	DepreciationAndAmortization	us-gaap/2024	Depreciation and amortization	0
+0000950170-24-127846	6	24	CF	0	H	IncreaseDecreaseInOperatingLeaseLiability	us-gaap/2024	Operating lease liabilities	0
+0000950170-24-127846	6	26	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Total cash provided by operating activities	0
+0000950170-24-127846	6	31	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property, plant and equipment	1
+0001040130-24-000117	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001040130-24-000117	2	4	BS	0	H	AccountsReceivableNetCurrent	us-gaap/2024	Accounts receivable, less allowance for credit losses of $27 and $273, respectively	0
+0001040130-24-000117	2	7	BS	0	H	PrepaidTaxes	us-gaap/2024	Prepaid income taxes	0
+0001040130-24-000117	2	8	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001040130-24-000117	2	16	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001040130-24-000117	2	24	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001040130-24-000117	2	26	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0001040130-24-000117	2	33	BS	0	H	StockholdersEquity	us-gaap/2024	Total shareholders' equity	0
+0001040130-24-000117	2	34	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and shareholders' equity	0
+0001040130-24-000117	4	1	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	Net sales	0
+0001040130-24-000117	4	2	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of sales	0
+0001040130-24-000117	4	3	IS	0	H	GrossProfit	us-gaap/2024	Gross profit	0
+0001040130-24-000117	4	8	IS	0	H	OperatingExpenses	us-gaap/2024	Total operating expenses	0
+0001040130-24-000117	4	9	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income (loss) from operations	0
+0001040130-24-000117	4	11	IS	0	H	InterestIncomeExpenseNonoperatingNet	us-gaap/2024	Interest income, net	0
+0001040130-24-000117	4	13	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Total other income	0
+0001040130-24-000117	4	16	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income (loss)	0
+0001040130-24-000117	4	18	IS	0	H	EarningsPerShareBasic	us-gaap/2024	Basic (in dollars per share)	0
+0001040130-24-000117	4	19	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted (in dollars per share)	0
+0001040130-24-000117	4	23	IS	0	H	CommonStockDividendsPerShareDeclared	us-gaap/2024	Cash dividends declared per common share (in dollars per share)	0
+0001040130-24-000117	5	2	CF	0	H	NetIncomeLoss	us-gaap/2024	Net income (loss)	0
+0001040130-24-000117	5	12	CF	0	H	IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets	us-gaap/2024	Prepaid expenses and other current assets	1
+0001040130-24-000117	5	19	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash (used in) provided by operating activities	0
+0001040130-24-000117	5	22	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property and equipment	1
+0001040130-24-000117	5	31	CF	0	H	IncomeTaxesPaidNet	us-gaap/2024	Cash paid for income taxes	0
+0001133311-24-000037	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001133311-24-000037	2	7	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001133311-24-000037	2	13	BS	0	H	IntangibleAssetsNetExcludingGoodwill	us-gaap/2024	Intangible assets, net	0
+0001133311-24-000037	2	15	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001133311-24-000037	2	25	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001133311-24-000037	2	29	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0001133311-24-000037	2	37	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive loss	0
+0001133311-24-000037	2	38	BS	0	H	StockholdersEquity	us-gaap/2024	Total Travelzoo stockholders equity (deficit)	0
+0001133311-24-000037	2	40	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total stockholders equity	0
+0001133311-24-000037	2	41	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders equity	0
+0001133311-24-000037	4	7	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	Revenues	0
+0001133311-24-000037	4	8	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of revenues	0
+0001133311-24-000037	4	9	IS	0	H	GrossProfit	us-gaap/2024	Gross profit	0
+0001133311-24-000037	4	14	IS	0	H	OperatingExpenses	us-gaap/2024	Total operating expenses	0
+0001133311-24-000037	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Operating income	0
+0001133311-24-000037	4	19	IS	0	H	IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Income from continuing operations	0
+0001133311-24-000037	4	21	IS	0	H	ProfitLoss	us-gaap/2024	Net income	0
+0001133311-24-000037	4	23	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income attributable to Travelzoo	0
+0001133311-24-000037	4	24	IS	0	H	IncomeLossFromContinuingOperations	us-gaap/2024	Net income attributable to Travelzoocontinuing operations	0
+0001133311-24-000037	4	31	IS	0	H	IncomeLossFromContinuingOperationsPerDilutedShare	us-gaap/2024	Continuing operations (in dollars per share)	0
+0001133311-24-000037	4	33	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Income per share - diluted (in dollars per share)	0
+0001133311-24-000037	5	1	CI	0	H	ProfitLoss	us-gaap/2024	Net income	0
+0001133311-24-000037	6	2	CF	0	H	ProfitLoss	us-gaap/2024	Net income	0
+0001133311-24-000037	6	4	CF	0	H	DepreciationAndAmortization	us-gaap/2024	Depreciation and amortization	0
+0001133311-24-000037	6	14	CF	0	H	IncreaseDecreaseInAccountsPayableTrade	us-gaap/2024	Accounts payable	0
+0001133311-24-000037	6	20	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by operating activities	0
+0001133311-24-000037	6	23	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property and equipment	1
+0001133311-24-000037	6	27	CF	0	H	ExerciseOfStockOptionsNetOfTaxBenefitExpense	0001133311-24-000037	Exercise of stock options, net of taxes paid for net share settlement	1
+0001133311-24-000037	6	38	CF	0	H	AccruedExciseTaxForShareRepurchases	0001133311-24-000037	Accrued excise tax for share repurchases	0
+0001133311-24-000037	7	16	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Beginning balance	0
+0001133311-24-000037	7	25	EQ	0	H	ProfitLoss	us-gaap/2024	Net income	0
+0001133311-24-000037	7	27	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Ending balance	0
+0001213900-24-098443	2	10	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001213900-24-098443	2	16	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001213900-24-098443	2	21	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001213900-24-098443	2	30	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001213900-24-098443	2	35	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0001213900-24-098443	2	42	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders equity (deficit) attributable to Agrify	0
+0001213900-24-098443	2	44	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total stockholders equity (deficit)	0
+0001213900-24-098443	2	45	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders equity (deficit)	0
+0001213900-24-098443	4	1	IS	0	H	Revenues	us-gaap/2024	Revenue (including $0, $0, $0, and $46 from related parties, respectively)	0
+0001213900-24-098443	4	2	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of goods sold	0
+0001213900-24-098443	4	3	IS	0	H	GrossProfit	us-gaap/2024	Gross profit	0
+0001213900-24-098443	4	10	IS	0	H	BusinessCombinationContingentConsiderationArrangementsChangeInAmountOfContingentConsiderationAsset1	us-gaap/2024	Change in contingent consideration	1
+0001213900-24-098443	4	11	IS	0	H	OperatingExpenses	us-gaap/2024	Total operating expenses	0
+0001213900-24-098443	4	12	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Operating loss	0
+0001213900-24-098443	4	17	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Total other income (expense), net	0
+0001213900-24-098443	4	18	IS	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001213900-24-098443	4	20	IS	0	H	NetIncomeLoss	us-gaap/2024	Net loss attributable to Agrify Corporation	0
+0001213900-24-098443	4	22	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Net loss per share attributable to Common Stockholders  diluted (in Dollars per share)	0
+0001213900-24-098443	6	12	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0001213900-24-098443	6	47	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0001213900-24-098443	7	2	CF	0	H	NetIncomeLoss	us-gaap/2024	Net income (loss) attributable to Agrify Corporation	0
+0001213900-24-098443	7	4	CF	0	H	DepreciationAndAmortization	us-gaap/2024	Depreciation and amortization	0
+0001213900-24-098443	7	7	CF	0	H	OperatingLeaseRightOfUseAssetAmortizationExpense	us-gaap/2024	Amortization of right of use assets	0
+0001213900-24-098443	7	25	CF	0	H	IncreaseDecreaseInAccountsPayableAndAccruedLiabilities	us-gaap/2024	Accrued expenses and other current liabilities	0
+0001213900-24-098443	7	26	CF	0	H	IncreaseDecreaseInOperatingLeaseLiability	us-gaap/2024	Operating lease liabilities	0
+0001213900-24-098443	7	28	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash and cash equivalents used in operating activities	0
+0001213900-24-098443	7	30	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property and equipment	1
+0001213900-24-098443	7	34	CF	0	H	PaymentsForProceedsFromLoansReceivable	us-gaap/2024	Proceeds from repayment of loans receivable	1
+0001213900-24-098443	7	42	CF	0	H	RepaymentsOfNotesPayable	us-gaap/2024	Repayments of notes payable, other	1
+0001213900-24-098443	7	52	CF	0	H	InterestPaidNet	us-gaap/2024	Cash paid for interest	0
+0001227654-24-000210	3	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001227654-24-000210	3	7	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001227654-24-000210	3	13	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001227654-24-000210	3	22	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001227654-24-000210	3	30	BS	0	H	TreasuryStockValue	us-gaap/2023	Treasury stock, at cost  1,038,168 shares at September 30, 2023 and 1,196,300 shares at September 30, 2022	1
+0001227654-24-000210	3	33	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders' equity	0
+0001227654-24-000210	3	34	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders' equity	0
+0001227654-24-000210	5	7	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Sales	0
+0001227654-24-000210	5	8	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of goods and services	0
+0001227654-24-000210	5	9	IS	0	H	GrossProfit	us-gaap/2023	Gross profit	0
+0001227654-24-000210	5	11	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Operating earnings	0
+0001227654-24-000210	5	16	IS	0	H	IncomeLossFromEquityMethodInvestments	us-gaap/2023	Net loss in equity investees	1
+0001227654-24-000210	5	20	IS	0	H	IncomeTaxExpenseBenefit	us-gaap/2023	Income tax expense from continuing operations	0
+0001227654-24-000210	5	21	IS	0	H	IncomeLossFromContinuingOperations	us-gaap/2023	Net earnings (loss) from continuing operations	0
+0001227654-24-000210	5	23	IS	0	H	NetIncomeLoss	us-gaap/2023	Net earnings (loss)	0
+0001227654-24-000210	5	24	IS	0	H	IncomeLossFromContinuingOperationsPerBasicShare	us-gaap/2023	Basic net earnings (loss) from continuing operations per common share (in dollars per share)	0
+0001227654-24-000210	5	29	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted net earnings (loss) per common share (in dollars per share)	0
+0001227654-24-000210	6	1	CI	0	H	NetIncomeLoss	us-gaap/2023	Net earnings (loss)	0
+0001227654-24-000210	6	5	CI	0	H	OtherComprehensiveIncomeLossCashFlowHedgeGainLossBeforeReclassificationAfterTax	us-gaap/2023	Unrealized gain (loss) on cash flow hedges, net of tax of $0.4, $0.7 and $(1.0) in fiscal years 2023, 2022 and 2021, respectively	0
+0001227654-24-000210	8	11	EQ	0	H	StockholdersEquity	us-gaap/2023	Beginning balance	0
+0001227654-24-000210	8	19	EQ	0	H	StockholdersEquity	us-gaap/2023	Ending balance	0
+0001227654-24-000210	10	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net earnings (loss)	0
+0001227654-24-000210	10	17	CF	0	H	IncreaseDecreaseInInventories	us-gaap/2023	Inventories	1
+0001227654-24-000210	10	21	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001227654-24-000210	10	27	CF	0	H	PaymentsForProceedsFromOtherInvestingActivities	us-gaap/2023	Other, net	1
+0001227654-24-000210	10	28	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	Net cash (used in) provided by investing activities	0
+0001227654-24-000210	10	40	CF	0	H	NetCashProvidedByUsedInFinancingActivities	us-gaap/2023	Net cash provided by (used in) financing activities	0
+0001227654-24-000212	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001227654-24-000212	2	7	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001227654-24-000212	2	12	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001227654-24-000212	2	21	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001227654-24-000212	2	25	BS	0	H	CommitmentsAndContingencies	us-gaap/2023	Commitments and contingencies	0
+0001227654-24-000212	2	32	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders equity	0
+0001227654-24-000212	2	33	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders equity	0
+0001227654-24-000212	4	7	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Sales	0
+0001227654-24-000212	4	9	IS	0	H	GrossProfit	us-gaap/2023	Gross profit	0
+0001227654-24-000212	4	11	IS	0	H	GoodwillAndIntangibleAssetImpairment	us-gaap/2023	Loss on impairments	0
+0001227654-24-000212	4	13	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Operating (loss) earnings	0
+0001227654-24-000212	4	17	IS	0	H	ForeignCurrencyTransactionGainLossBeforeTax	us-gaap/2023	(Gain) loss on foreign exchange	1
+0001227654-24-000212	4	22	IS	0	H	IncomeLossFromContinuingOperations	us-gaap/2023	Net loss	0
+0001227654-24-000212	4	24	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted net loss per common share (in dollars per share)	0
+0001227654-24-000212	5	1	CI	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001227654-24-000212	7	11	EQ	0	H	StockholdersEquity	us-gaap/2023	Beginning balance	0
+0001227654-24-000212	7	17	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	Stock-based compensation	0
+0001227654-24-000212	7	18	EQ	0	H	StockholdersEquity	us-gaap/2023	Ending balance	0
+0001227654-24-000212	9	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001227654-24-000212	9	8	CF	0	H	UnrealizedGainLossOnDerivativesAndCommodityContracts	us-gaap/2023	Unrealized foreign exchange (gain) loss	1
+0001227654-24-000212	9	9	CF	0	H	GoodwillAndIntangibleAssetImpairment	us-gaap/2023	Loss on impairments	0
+0001227654-24-000212	9	17	CF	0	H	IncreaseDecreaseInOtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	Accounts payable and accrued expenses and other current liabilities	0
+0001227654-24-000212	9	19	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001227654-24-000212	9	23	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	Net cash used in investing activities	0
+0001227654-24-000212	9	37	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect	us-gaap/2023	Net change in cash and cash equivalents	0
+0001227654-24-000215	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001227654-24-000215	2	7	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001227654-24-000215	2	12	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001227654-24-000215	2	21	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001227654-24-000215	2	29	BS	0	H	TreasuryStockCommonValue	us-gaap/2024	Treasury stock, at cost  835,419 shares at June 30, 2024 and 1,038,168 shares at September 30, 2023	1
+0001227654-24-000215	2	30	BS	0	H	RetainedEarningsAccumulatedDeficit	us-gaap/2024	Retained earnings	0
+0001227654-24-000215	2	32	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders equity	0
+0001227654-24-000215	2	33	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders equity	0
+0001227654-24-000215	4	7	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	Sales	0
+0001227654-24-000215	4	9	IS	0	H	GrossProfit	us-gaap/2024	Gross profit	0
+0001227654-24-000215	4	13	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Operating earnings (loss)	0
+0001227654-24-000215	4	25	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted net (loss) earnings per common share (in dollars per share)	0
+0001227654-24-000215	5	1	CI	0	H	NetIncomeLoss	us-gaap/2024	Net (loss) earnings	0
+0001227654-24-000215	5	3	CI	0	H	OtherComprehensiveIncomeDefinedBenefitPlansNetUnamortizedGainLossArisingDuringPeriodNetOfTax	us-gaap/2024	Unrealized gain from change in pension obligations, net of tax of $0.0 for the three months ended June 30, 2024 and 2023, and $(0.2) and $0.0 for the nine months ended June 30, 2024 and 2023, respectively	0
+0001227654-24-000215	6	3	CI	1	H	OtherComprehensiveIncomeLossCashFlowHedgeGainLossBeforeReclassificationTax	us-gaap/2024	Unrealized income (loss) on cash flow hedges, tax	0
+0001227654-24-000215	7	11	EQ	0	H	StockholdersEquity	us-gaap/2024	Beginning balance	0
+0001227654-24-000215	7	12	EQ	0	H	TreasuryStockCommonValue	us-gaap/2024	Beginning balance, treasury stock	1
+0001227654-24-000215	7	14	EQ	0	H	DividendsCommonStockCash	us-gaap/2024	Dividends on common stock	1
+0001227654-24-000215	7	17	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2024	Stock-based compensation	0
+0001227654-24-000215	7	18	EQ	0	H	StockholdersEquity	us-gaap/2024	Ending balance	0
+0001227654-24-000215	7	19	EQ	0	H	TreasuryStockCommonValue	us-gaap/2024	Ending balance, treasury stock	1
+0001227654-24-000215	9	2	CF	0	H	NetIncomeLoss	us-gaap/2024	Net (loss) earnings	0
+0001227654-24-000215	9	21	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by operating activities	0
+0001227654-24-000215	9	37	CF	0	H	ProceedsFromPaymentsForOtherFinancingActivities	us-gaap/2024	Other, net	0
+0001227654-24-000215	9	40	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect	us-gaap/2024	Net change in cash and cash equivalents	0
+0001227654-24-000215	9	45	CF	0	H	IncomeTaxesPaidNet	us-gaap/2024	Income taxes paid, net of refunds	0
+0001227654-24-000230	3	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001227654-24-000230	3	7	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001227654-24-000230	3	9	BS	0	H	IntangibleAssetsNetExcludingGoodwill	us-gaap/2024	Intangible assets, net	0
+0001227654-24-000230	3	12	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001227654-24-000230	3	21	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001227654-24-000230	3	29	BS	0	H	TreasuryStockValue	us-gaap/2024	Treasury stock, at cost  816,013 shares at September 30, 2024 and 1,038,168 shares at September 30, 2023	1
+0001227654-24-000230	3	30	BS	0	H	RetainedEarningsAccumulatedDeficit	us-gaap/2024	Retained earnings	0
+0001227654-24-000230	3	31	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive loss	0
+0001227654-24-000230	3	32	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders' equity	0
+0001227654-24-000230	3	33	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders' equity	0
+0001227654-24-000230	5	7	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	Sales	0
+0001227654-24-000230	5	9	IS	0	H	GrossProfit	us-gaap/2024	Gross profit	0
+0001227654-24-000230	5	13	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Operating (loss) earnings	0
+0001227654-24-000230	5	25	IS	0	H	NetIncomeLoss	us-gaap/2024	Net (loss) earnings	0
+0001227654-24-000230	5	30	IS	0	H	IncomeLossFromDiscontinuedOperationsNetOfTaxPerDilutedShare	us-gaap/2024	Diluted net earnings from discontinued operations per common share (in dollars per share)	0
+0001227654-24-000230	5	31	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted net (loss) earnings per common share (in dollars per share)	0
+0001227654-24-000230	6	1	CI	0	H	NetIncomeLoss	us-gaap/2024	Net (loss) earnings	0
+0001227654-24-000230	8	11	EQ	0	H	StockholdersEquity	us-gaap/2024	Beginning balance	0
+0001227654-24-000230	8	15	EQ	0	H	StockIssuedDuringPeriodValueShareBasedCompensation	us-gaap/2024	Shares issued for stock units, net of shares withheld for taxes	0
+0001227654-24-000230	8	18	EQ	0	H	StockholdersEquity	us-gaap/2024	Ending balance	0
+0001227654-24-000230	10	2	CF	0	H	NetIncomeLoss	us-gaap/2024	Net (loss) earnings	0
+0001227654-24-000230	10	7	CF	0	H	ShareBasedCompensation	us-gaap/2024	Stock-based compensation	0
+0001227654-24-000230	10	13	CF	0	H	EquityMethodInvestmentRealizedGainLossOnDisposal	us-gaap/2024	Gain from remeasurement of equity method investment	1
+0001227654-24-000230	10	22	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by operating activities	0
+0001227654-24-000230	10	43	CF	0	H	EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents	us-gaap/2024	Effect of exchange rate changes on cash and cash equivalents	0
+0001227654-24-000230	10	49	CF	0	H	IncomeTaxesPaidNet	us-gaap/2024	Income taxes paid, net of refunds	0
+0001410578-24-002104	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001410578-24-002104	2	10	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001410578-24-002104	2	12	BS	0	H	AccumulatedDepreciationDepletionAndAmortizationPropertyPlantAndEquipment	us-gaap/2024	less accumulated depreciation	1
+0001410578-24-002104	2	15	BS	0	H	IntangibleAssetsNetExcludingGoodwill	us-gaap/2024	Intangible assets, net	0
+0001410578-24-002104	2	17	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001410578-24-002104	2	22	BS	0	H	OperatingLeaseLiabilityCurrent	us-gaap/2024	Current maturities of operating lease liabilities	0
+0001410578-24-002104	2	27	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001410578-24-002104	2	31	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0001410578-24-002104	2	34	BS	0	H	TreasuryStockValue	us-gaap/2024	Treasury stock, 1,289,728 shares at September 30, 2024 and 1,282,827 at 2023	1
+0001410578-24-002104	2	36	BS	0	H	RetainedEarningsAccumulatedDeficit	us-gaap/2024	Retained deficit	0
+0001410578-24-002104	2	37	BS	0	H	StockholdersEquity	us-gaap/2024	Total shareholders' equity	0
+0001410578-24-002104	2	38	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and shareholders' equity	0
+0001410578-24-002104	4	2	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of revenue	0
+0001410578-24-002104	4	3	IS	0	H	GrossProfit	us-gaap/2024	Gross profit	0
+0001410578-24-002104	4	5	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income from operations	0
+0001410578-24-002104	4	11	IS	0	H	GainLossOnSaleOfPropertyPlantEquipment	us-gaap/2024	Gain on sale of equipment	0
+0001410578-24-002104	4	15	IS	0	H	IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Net income	0
+0001410578-24-002104	4	19	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Earnings per share available to common shareholders-diluted	0
+0001410578-24-002104	5	2	CF	0	H	IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Net income	0
+0001410578-24-002104	5	6	CF	0	H	GainLossOnSaleOfPropertyPlantEquipment	us-gaap/2024	Gain on sale of equipment	1
+0001410578-24-002104	5	12	CF	0	H	IncreaseDecreaseInAccountsReceivable	us-gaap/2024	Increase in accounts receivable-trade	1
+0001410578-24-002104	5	20	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by operating activities	0
+0001410578-24-002104	5	22	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Investment in property and equipment	1
+0001410578-24-002104	6	10	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance at the beginning	0
+0001410578-24-002104	6	12	EQ	0	H	IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Net income (loss)	0
+0001410578-24-002104	6	13	EQ	0	H	DividendsCommonStockCash	us-gaap/2024	Dividends on common stock	1
+0001410578-24-002104	6	18	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance at the end	0
+0001437749-24-035294	2	11	BS	0	H	CashHeldInForeignCurrency	us-gaap/2024	Foreign currency at value (cost $2,629 and $2,629)	0
+0001437749-24-035294	2	15	BS	0	H	Assets	us-gaap/2024	Total Assets	0
+0001437749-24-035294	2	22	BS	0	H	Liabilities	us-gaap/2024	Total Liabilities	0
+0001437749-24-035294	2	23	BS	0	H	AssetsNet	us-gaap/2024	NET ASSETS	0
+0001437749-24-035294	2	28	BS	0	H	AssetsNet	us-gaap/2024	NET ASSETS	0
+0001437749-24-035294	2	30	BS	0	H	TreasuryStockCommonShares	us-gaap/2024	Shares of Treasury Stock outstanding (in shares)	1
+0001437749-24-035294	2	32	BS	0	H	NetAssetValuePerShare	us-gaap/2024	Net asset value per share (Note 2) (in dollars per share)	0
+0001437749-24-035294	4	14	IS	0	H	CustodyFeeReversal	0001437749-24-035294	Custody fees	0
+0001437749-24-035294	4	16	IS	0	H	InvestmentCompanyRegistrationExpenseReversal	0001437749-24-035294	Registration and filing fees	0
+0001437749-24-035294	4	18	IS	0	H	NoninterestExpenseIncomePrintingAndFulfillment	0001437749-24-035294	Printing fees	0
+0001437749-24-035294	4	29	IS	0	H	RealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2024	Net realized gains (losses)	0
+0001437749-24-035294	4	34	IS	0	H	RealizedAndUnrealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2024	Net Realized and Unrealized Gain (Loss) on Investments	0
+0001437749-24-035294	4	35	IS	0	H	NetIncomeLoss	us-gaap/2024	Net increase (decrease) in net assets from operations	0
+0001437749-24-035294	5	4	CF	0	H	NetIncomeLoss	us-gaap/2024	Net increase (decrease) in Net Assets resulting from operations	0
+0001437749-24-035294	5	17	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by (used in) operating activities	0
+0001437749-24-035294	5	20	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect	us-gaap/2024	Net increase (decrease) in cash	0
+0001437749-24-035294	6	5	UN	0	H	RealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2024	Net realized gain (loss) from security transactions and foreign currency	0
+0001437749-24-035294	6	7	UN	0	H	NetIncomeLoss	us-gaap/2024	Net increase (decrease) in net assets from operations	0
+0001437749-24-035294	6	8	UN	0	H	NetIncomeLoss	us-gaap/2024	TOTAL INCREASE (DECREASE) IN NET ASSETS	0
+0001437749-24-035294	6	10	UN	0	H	AssetsNet	us-gaap/2024	Beginning of period	0
+0001437749-24-035294	6	11	UN	0	H	AssetsNet	us-gaap/2024	End of period	0
+0001493152-24-044040	2	2	BS	0	H	Cash	us-gaap/2024	Cash	0
+0001493152-24-044040	2	7	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001493152-24-044040	2	9	BS	0	H	CapitalizedComputerSoftwareNet	us-gaap/2024	Software development costs, net	0
+0001493152-24-044040	2	15	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001493152-24-044040	2	25	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001493152-24-044040	2	31	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0001493152-24-044040	2	36	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive income	0
+0001493152-24-044040	2	38	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders deficit	0
+0001493152-24-044040	2	39	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders deficit	0
+0001493152-24-044040	4	8	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	Total revenue	0
+0001493152-24-044040	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of sales	1
+0001493152-24-044040	4	13	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Net operating income	0
+0001493152-24-044040	4	17	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Total other expense, net	0
+0001493152-24-044040	4	20	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income (loss)	0
+0001493152-24-044040	4	24	IS	0	H	OtherComprehensiveIncomeLossReclassificationAdjustmentFromAOCIPensionAndOtherPostretirementBenefitPlansNetOfTax	us-gaap/2024	Actuarial gains on pension plan	0
+0001493152-24-044040	4	28	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Net income per common share  diluted	0
+0001493152-24-044040	5	9	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0001493152-24-044040	5	12	EQ	0	H	OtherComprehensiveIncomeDefinedBenefitPlansNetUnamortizedGainLossArisingDuringPeriodNetOfTax	us-gaap/2024	Reclassification of loss on pension plan to comprehensive income	0
+0001493152-24-044040	5	15	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2024	Stock-based compensation expense	0
+0001493152-24-044040	5	16	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net income (loss)	0
+0001493152-24-044040	5	20	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0001493152-24-044040	6	2	CF	0	H	NetIncomeLoss	us-gaap/2024	Net (loss) income	0
+0001493152-24-044040	6	5	CF	0	H	OperatingLeaseRightOfUseAssetAmortizationExpense	us-gaap/2024	Amortization of right of use asset	0
+0001493152-24-044040	6	14	CF	0	H	IncreaseDecreaseInAccountsPayableAndAccruedLiabilities	us-gaap/2024	Accounts payable and accrued expenses	0
+0001493152-24-044040	6	18	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by operating activities	0
+0001493152-24-044040	6	20	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property and equipment	1
+0001493152-24-044040	6	34	CF	0	H	Cash	us-gaap/2024	Cash	0
+0001493152-24-044040	6	37	CF	0	H	InterestPaidNet	us-gaap/2024	Cash paid during the period for interest	0
+0001493152-24-044298	2	12	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001493152-24-044298	2	15	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001493152-24-044298	2	16	BS	0	H	PropertyPlantAndEquipmentNet	us-gaap/2024	Property and equipment, net	0
+0001493152-24-044298	2	19	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001493152-24-044298	2	26	BS	0	H	OperatingLeaseLiabilityCurrent	us-gaap/2024	Operating lease liabilities	0
+0001493152-24-044298	2	27	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001493152-24-044298	2	29	BS	0	H	OperatingLeaseLiabilityNoncurrent	us-gaap/2024	Operating lease liabilities	0
+0001493152-24-044298	2	32	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0001493152-24-044298	2	36	BS	0	H	AdditionalPaidInCapital	us-gaap/2024	Additional paid-in capital	0
+0001493152-24-044298	2	39	BS	0	H	StockholdersEquity	us-gaap/2024	Total Atlas Lithium Co. stockholders equity	0
+0001493152-24-044298	2	41	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total stockholders equity	0
+0001493152-24-044298	2	42	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders equity	0
+0001493152-24-044298	4	1	IS	0	H	Revenues	us-gaap/2024	Revenue	0
+0001493152-24-044298	4	2	IS	0	H	CostOfRevenue	us-gaap/2024	Cost of revenue	0
+0001493152-24-044298	4	3	IS	0	H	GrossProfit	us-gaap/2024	Gross loss	0
+0001493152-24-044298	4	10	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Loss from operations	0
+0001493152-24-044298	4	12	IS	0	H	OtherNonoperatingIncomeExpense	us-gaap/2024	Other expense (income)	1
+0001493152-24-044298	4	18	IS	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001493152-24-044298	4	20	IS	0	H	NetIncomeLoss	us-gaap/2024	Net loss attributable to Atlas Lithium Corporation stockholders	0
+0001493152-24-044298	4	22	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Net loss per share attributable to Atlas Lithium Corporation common stockholders diluted	0
+0001493152-24-044298	5	15	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0001493152-24-044298	5	27	EQ	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001493152-24-044298	5	34	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0001493152-24-044298	6	2	CF	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001493152-24-044298	6	4	CF	0	H	AllocatedShareBasedCompensationExpense	us-gaap/2024	Stock based compensation and services	0
+0001493152-24-044298	6	8	CF	0	H	OtherNoncashIncomeExpense	us-gaap/2024	Other non-cash expenses	1
+0001493152-24-044298	6	15	CF	0	H	IncreaseDecreaseInOtherNoncurrentLiabilities	us-gaap/2024	Other noncurrent liabilities	0
+0001493152-24-044298	6	16	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash (used) by operating activities	0
+0001493152-24-044298	6	18	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Acquisition of capital assets	1
+0001493152-24-044298	6	20	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2024	Net cash used in investing activities	0
+0001493152-24-044298	6	27	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect	us-gaap/2024	Net increase (decrease) in cash and cash equivalents	0
+0001493152-24-044304	2	9	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001493152-24-044304	2	13	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001493152-24-044304	2	17	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001493152-24-044304	2	23	BS	0	H	OtherLiabilitiesCurrent	us-gaap/2024	Other current liabilities	0
+0001493152-24-044304	2	25	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001493152-24-044304	2	29	BS	0	H	OtherLiabilitiesNoncurrent	us-gaap/2024	Other noncurrent liabilities	0
+0001493152-24-044304	2	30	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0001493152-24-044304	2	37	BS	0	H	StockholdersEquity	us-gaap/2024	Total Atlas Lithium Co. stockholders equity	0
+0001493152-24-044304	2	39	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total stockholders equity	0
+0001493152-24-044304	2	40	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders equity	0
+0001493152-24-044304	4	1	IS	0	H	Revenues	us-gaap/2024	Revenue	0
+0001493152-24-044304	4	2	IS	0	H	CostOfRevenue	us-gaap/2024	Cost of revenue	0
+0001493152-24-044304	4	3	IS	0	H	GrossProfit	us-gaap/2024	Gross profit	0
+0001493152-24-044304	4	5	IS	0	H	GeneralAndAdministrativeExpense	us-gaap/2024	General and administrative expenses	0
+0001493152-24-044304	4	6	IS	0	H	ShareBasedCompensation	us-gaap/2024	Stock-based compensation	0
+0001493152-24-044304	4	8	IS	0	H	OtherGeneralExpense	us-gaap/2024	Other operating expenses	0
+0001493152-24-044304	4	10	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Loss from operations	0
+0001493152-24-044304	4	15	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Total other expense (income)	1
+0001493152-24-044304	4	18	IS	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001493152-24-044304	4	20	IS	0	H	NetIncomeLoss	us-gaap/2024	Net loss attributable to Atlas Lithium Corporation stockholders	0
+0001493152-24-044304	4	23	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Net loss per share attributable to Atlas Lithium Corporation common stockholders diluted	0
+0001493152-24-044304	5	15	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0001493152-24-044304	5	23	EQ	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001493152-24-044304	5	26	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0001493152-24-044304	6	2	CF	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001493152-24-044304	6	6	CF	0	H	InterestExpense	us-gaap/2024	Interest expense	0
+0001493152-24-044304	6	13	CF	0	H	IncreaseDecreaseInCustomerAdvancesAndDeposits	us-gaap/2024	Deposits and advances	0
+0001493152-24-044304	6	16	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided (used) by operating activities	0
+0001493152-24-044304	6	18	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Acquisition of capital assets	1
+0001493152-24-044304	6	19	CF	0	H	PaymentsToAcquireIntangibleAssets	us-gaap/2024	Increase in intangible assets	1
+0001493152-24-044309	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001493152-24-044309	2	7	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001493152-24-044309	2	12	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001493152-24-044309	2	20	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001493152-24-044309	2	22	BS	0	H	OperatingLeaseLiabilityNoncurrent	us-gaap/2024	Operating lease liabilities	0
+0001493152-24-044309	2	25	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0001493152-24-044309	2	32	BS	0	H	StockholdersEquity	us-gaap/2024	Total Atlas Lithium Co. stockholders equity	0
+0001493152-24-044309	2	34	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total stockholders equity	0
+0001493152-24-044309	2	35	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders equity	0
+0001493152-24-044309	4	1	IS	0	H	Revenues	us-gaap/2024	Revenue	0
+0001493152-24-044309	4	2	IS	0	H	CostOfRevenue	us-gaap/2024	Cost of revenue	0
+0001493152-24-044309	4	3	IS	0	H	GrossProfit	us-gaap/2024	Gross margin	0
+0001493152-24-044309	4	6	IS	0	H	ShareBasedCompensation	us-gaap/2024	Stock-based compensation	0
+0001493152-24-044309	4	10	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Loss from operations	0
+0001493152-24-044309	4	18	IS	0	H	ProfitLoss	us-gaap/2024	Net gain / (loss)	0
+0001493152-24-044309	4	20	IS	0	H	NetIncomeLoss	us-gaap/2024	Net gain / (loss) attributable to Atlas Lithium Corporation stockholders	0
+0001493152-24-044309	4	23	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Net loss per share attributable to Atlas Lithium Corporation common stockholders diluted	0
+0001493152-24-044309	4	26	IS	0	H	OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentBeforeTax	us-gaap/2024	Foreign currency translation adjustment	0
+0001493152-24-044309	5	15	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0001493152-24-044309	5	24	EQ	0	H	StockIssuedDuringPeriodValueShareBasedCompensation	us-gaap/2024	Stock based compensation	0
+0001493152-24-044309	5	27	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalStockIssuedIssuanceCosts	us-gaap/2024	Sale of Jupiter Gold common stock in connection with equity offerings	0
+0001493152-24-044309	5	28	EQ	0	H	StockIssuedDuringPeriodValueSaleOfCommonStockInConnectionWithEquityOfferings	0001493152-24-044309	Sale of Apollo Resources common stock in connection with equity offerings	0
+0001493152-24-044309	5	29	EQ	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001493152-24-044309	5	34	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0001493152-24-044309	6	2	CF	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001493152-24-044309	6	6	CF	0	H	InterestExpense	us-gaap/2024	Interest expense	0
+0001493152-24-044309	6	10	CF	0	H	IncreaseDecreaseInAccountsReceivable	us-gaap/2024	Accounts receivable	1
+0001493152-24-044309	6	13	CF	0	H	IncreaseDecreaseInCustomerAdvancesAndDeposits	us-gaap/2024	Deposits and advances	0
+0001493152-24-044309	6	18	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided (used) by operating activities	0
+0001493152-24-044309	6	20	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Acquisition of capital assets	1
+0001493152-24-044309	6	26	CF	0	H	ProceedsFromMinorityShareholders	us-gaap/2024	Proceeds from sale of subsidiary common stock to noncontrolling interests	0
+0001493152-24-044315	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001493152-24-044315	2	8	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001493152-24-044315	2	10	BS	0	H	IntangibleAssetsNetExcludingGoodwill	us-gaap/2024	Intangible assets, net	0
+0001493152-24-044315	2	13	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001493152-24-044315	2	21	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001493152-24-044315	2	26	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0001493152-24-044315	2	31	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive loss	0
+0001493152-24-044315	2	33	BS	0	H	StockholdersEquity	us-gaap/2024	Total Atlas Lithium Co. stockholders equity	0
+0001493152-24-044315	2	35	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Total stockholders equity	0
+0001493152-24-044315	2	36	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders equity	0
+0001493152-24-044315	4	1	IS	0	H	Revenues	us-gaap/2024	Revenue	0
+0001493152-24-044315	4	2	IS	0	H	CostOfRevenue	us-gaap/2024	Cost of revenue	0
+0001493152-24-044315	4	3	IS	0	H	GrossProfit	us-gaap/2024	Gross margin	0
+0001493152-24-044315	4	8	IS	0	H	OtherOperatingIncomeExpenses	0001493152-24-044315	Other operating expenses	0
+0001493152-24-044315	4	9	IS	0	H	OperatingExpenses	us-gaap/2024	Total operating expenses	0
+0001493152-24-044315	4	10	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Loss from operations	0
+0001493152-24-044315	4	12	IS	0	H	OtherNoncashIncomeExpense	us-gaap/2024	Other expenses (income)	1
+0001493152-24-044315	4	15	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Total other expenses (income)	1
+0001493152-24-044315	4	18	IS	0	H	ProfitLoss	us-gaap/2024	Net gain / (loss)	0
+0001493152-24-044315	4	20	IS	0	H	NetIncomeLoss	us-gaap/2024	Net gain / (loss) attributable to Atlas Lithium Corporation stockholders	0
+0001493152-24-044315	4	22	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Net loss per share attributable to Atlas Lithium Corporation common stockholders diluted	0
+0001493152-24-044315	5	15	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0001493152-24-044315	5	17	EQ	0	H	StockIssuedDuringPeriodValueNewIssues	us-gaap/2024	Issuance of common stock in connection with sales made under private offerings	0
+0001493152-24-044315	5	21	EQ	0	H	StockIssuedDuringPeriodValueConversionOfConvertibleSecurities	us-gaap/2024	Conversion of Convertible Preferred D stock into Common Stock	0
+0001493152-24-044315	5	27	EQ	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001493152-24-044315	5	34	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Balance	0
+0001493152-24-044315	6	2	CF	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001493152-24-044315	6	5	CF	0	H	DepreciationAndAmortization	us-gaap/2024	Depreciation and amortization	0
+0001493152-24-044315	6	13	CF	0	H	IncreaseDecreaseInAccountsPayableAndAccruedLiabilities	us-gaap/2024	Accounts payable and accrued expenses	0
+0001493152-24-044315	6	16	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided (used) by operating activities	0
+0001493152-24-044315	6	18	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Acquisition of capital assets	1
+0001493152-24-044765	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001493152-24-044765	2	10	BS	0	H	AssetsCurrent	us-gaap/2024	Total Current Assets	0
+0001493152-24-044765	2	14	BS	0	H	Assets	us-gaap/2024	TOTAL ASSETS	0
+0001493152-24-044765	2	23	BS	0	H	Liabilities	us-gaap/2024	TOTAL LIABILITIES	0
+0001493152-24-044765	2	29	BS	0	H	StockholdersEquity	us-gaap/2024	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-044765	2	30	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-044765	3	5	BS	1	H	CommonStockSharesOutstanding	us-gaap/2024	Common stock, shares outstanding	0
+0001493152-24-044765	4	2	IS	0	H	LaborAndRelatedExpense	us-gaap/2024	Officer compensation and wage expense  related party	0
+0001493152-24-044765	4	5	IS	0	H	DevelopmentCosts	us-gaap/2024	Software development expense  related party	0
+0001493152-24-044765	4	7	IS	0	H	OtherGeneralAndAdministrativeExpense	us-gaap/2024	Administration expense and other	0
+0001493152-24-044765	4	8	IS	0	H	OperatingExpenses	us-gaap/2024	Total expenses	0
+0001493152-24-044765	4	12	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Total other income and expense	0
+0001493152-24-044765	4	15	IS	0	H	NetIncomeLoss	us-gaap/2024	Net gain/(loss)	0
+0001493152-24-044765	4	16	IS	0	H	EarningsPerShareBasic	us-gaap/2024	Basic loss per share	0
+0001493152-24-044765	4	17	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted loss per share	0
+0001493152-24-044765	5	8	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0001493152-24-044765	5	10	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net gain/(loss)	0
+0001493152-24-044765	5	12	EQ	0	H	StockholdersEquity	us-gaap/2024	Balance	0
+0001493152-24-044765	6	8	CF	0	H	NetIncomeLoss	us-gaap/2024	Net gain/(loss)	0
+0001493152-24-044765	6	14	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net Cash (Used in) Operating Activities	0
+0001493152-24-044765	6	16	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Capitalized proto-pod costs  related party	1
+0001493152-24-044765	6	21	CF	0	H	ProceedsFromNotesPayable	us-gaap/2024	Loan proceeds - notes payable	0
+0001493152-24-044765	6	29	CF	0	H	InterestPaidNet	us-gaap/2024	Interest	0
+0001493152-24-044765	6	30	CF	0	H	IncomeTaxesPaidNet	us-gaap/2024	Income taxes	0
+0001558370-24-015139	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001558370-24-015139	2	7	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001558370-24-015139	2	11	BS	0	H	Assets	us-gaap/2024	Total assets	0
+0001558370-24-015139	2	19	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total current liabilities	0
+0001558370-24-015139	2	24	BS	0	H	Liabilities	us-gaap/2024	Total liabilities	0
+0001558370-24-015139	2	30	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive income	0
+0001558370-24-015139	2	32	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders' equity	0
+0001558370-24-015139	2	33	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total liabilities and stockholders' equity	0
+0001558370-24-015139	4	1	IS	0	H	RevenueFromContractWithCustomerIncludingAssessedTax	us-gaap/2024	Revenue	0
+0001558370-24-015139	4	2	IS	0	H	CostOfRevenue	us-gaap/2024	Cost of revenue	0
+0001558370-24-015139	4	3	IS	0	H	GrossProfit	us-gaap/2024	Total gross profit	0
+0001558370-24-015139	4	7	IS	0	H	RestructuringCharges	us-gaap/2024	Restructuring	0
+0001558370-24-015139	4	8	IS	0	H	OperatingExpenses	us-gaap/2024	Total operating expenses	0
+0001558370-24-015139	4	9	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Loss from operations	0
+0001558370-24-015139	4	15	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Total other income (expense), net	0
+0001558370-24-015139	4	18	IS	0	H	NetIncomeLoss	us-gaap/2024	Net loss	0
+0001558370-24-015139	4	20	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Net loss per share attributable to common stockholders-diluted (in $ per share)	0
+0001558370-24-015139	5	1	CI	0	H	NetIncomeLoss	us-gaap/2024	Net loss	0
+0001558370-24-015139	6	2	CF	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001558370-24-015139	6	19	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash used in operating activities	0
+0001558370-24-015139	6	21	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchases of property and equipment	1
+0001558370-24-015139	6	26	CF	0	H	RepaymentsOfNotesPayable	us-gaap/2024	Payments of principal of notes payable	1
+0001558370-24-015139	6	37	CF	0	H	InterestPaidNet	us-gaap/2024	Cash paid for interest	0
+0001558370-24-015139	6	43	CF	0	H	UnrealizedGainLossOnInvestments	us-gaap/2024	Unrealized gain on short term investments	0
+0001628280-24-046787	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001628280-24-046787	2	6	BS	0	H	AssetsCurrent	us-gaap/2024	Total current assets	0
+0001628280-24-046787	2	11	BS	0	H	Assets	us-gaap/2024	Total Assets	0
+0001628280-24-046787	2	21	BS	0	H	StockholdersEquity	us-gaap/2024	Total stockholders equity	0
+0001628280-24-046787	2	22	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total Liabilities and Stockholders' Equity	0
+0001628280-24-046787	4	4	IS	0	H	AmortizationOfDeferredCharges	us-gaap/2024	Amortization	0
+0001628280-24-046787	4	5	IS	0	H	OperatingExpenses	us-gaap/2024	Total expenses	0
+0001628280-24-046787	4	8	IS	0	H	InterestExpenseNonoperating	us-gaap/2024	Interest expense	1
+0001628280-24-046787	4	10	IS	0	H	OtherNonoperatingIncomeExpense	us-gaap/2024	Other income	0
+0001628280-24-046787	4	11	IS	0	H	NonoperatingIncomeExpense	us-gaap/2024	Other income	0
+0001628280-24-046787	4	14	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0001628280-24-046787	4	18	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted (in dollars per share)	0
+0001628280-24-046787	5	14	EQ	0	H	StockholdersEquity	us-gaap/2024	Equity, attributable to parent, beginning balance	0
+0001628280-24-046787	5	15	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2024	Stock-based compensation	0
+0001628280-24-046787	5	20	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net income (loss)	0
+0001628280-24-046787	5	22	EQ	0	H	StockholdersEquity	us-gaap/2024	Equity, attributable to parent, ending balance	0
+0001628280-24-046787	6	2	CF	0	H	NetIncomeLoss	us-gaap/2024	Net income (loss)	0
+0001628280-24-046787	6	4	CF	0	H	AmortizationOfDeferredCharges	us-gaap/2024	Amortization	0
+0001628280-24-046787	6	11	CF	0	H	IncreaseDecreaseInAccountsPayableAndAccruedLiabilities	us-gaap/2024	Accounts payable and other accrued liabilities	0
+0001628280-24-046787	6	13	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by operating activities	0
+0001628280-24-046787	6	19	CF	0	H	RepaymentsOfLinesOfCredit	us-gaap/2024	Repayment of Credit facility	1
+0001628280-24-046787	6	25	CF	0	H	InterestPaidNet	us-gaap/2024	Interest paid	0
+0001628280-24-050870	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001628280-24-050870	2	6	BS	0	H	PrepaidExpenseCurrent	us-gaap/2024	Prepaid expenses	0
+0001628280-24-050870	2	8	BS	0	H	AssetsCurrent	us-gaap/2024	Total Current Assets	0
+0001628280-24-050870	2	10	BS	0	H	OperatingLeaseRightOfUseAsset	us-gaap/2024	Operating lease right-of-use assets	0
+0001628280-24-050870	2	14	BS	0	H	OtherAssetsMiscellaneous	us-gaap/2024	Other assets	0
+0001628280-24-050870	2	15	BS	0	H	Assets	us-gaap/2024	Total Assets	0
+0001628280-24-050870	2	24	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total Current Liabilities	0
+0001628280-24-050870	2	28	BS	0	H	Liabilities	us-gaap/2024	Total Liabilities	0
+0001628280-24-050870	2	31	BS	0	H	PreferredStockValue	us-gaap/2024	Preferred Stock $0.00001 par value, 10,000,000 shares authorized, no shares issued or outstanding as of November 3, 2024 and February 4, 2024.	0
+0001628280-24-050870	2	35	BS	0	H	StockholdersEquity	us-gaap/2024	Stockholders' Equity	0
+0001628280-24-050870	2	36	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total Liabilities and Stockholders' Equity	0
+0001628280-24-050870	3	4	BS	1	H	PreferredStockSharesOutstanding	us-gaap/2024	Preferred stock, shares outstanding (in shares)	0
+0001628280-24-050870	3	5	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2024	Common stock, par value (in dollars per share)	0
+0001628280-24-050870	4	1	IS	0	H	Revenues	us-gaap/2024	Net sales	0
+0001628280-24-050870	4	2	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2024	Cost of merchandise sold	0
+0001628280-24-050870	4	3	IS	0	H	GrossProfit	us-gaap/2024	Gross profit	0
+0001628280-24-050870	4	9	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Operating loss	0
+0001628280-24-050870	4	10	IS	0	H	InterestIncomeExpenseNonoperatingNet	us-gaap/2024	Interest income, net	0
+0001628280-24-050870	4	13	IS	0	H	NetIncomeLoss	us-gaap/2024	Net loss	0
+0001628280-24-050870	4	16	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted (in dollars per share)	0
+0001628280-24-050870	4	19	IS	0	H	WeightedAverageNumberOfDilutedSharesOutstanding	us-gaap/2024	Diluted (in shares)	0
+0001628280-24-050870	5	10	EQ	0	H	StockholdersEquity	us-gaap/2024	Beginning balance	0
+0001628280-24-050870	5	11	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net loss	0
+0001628280-24-050870	5	19	EQ	0	H	StockholdersEquity	us-gaap/2024	Ending balance	0
+0001628280-24-050870	6	2	CF	0	H	NetIncomeLoss	us-gaap/2024	Net loss	0
+0001628280-24-050870	6	19	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash (used in) provided by operating activities	0
+0001628280-24-050870	6	21	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchase of property and equipment	1
+0001628280-24-050870	6	34	CF	0	H	InterestPaidNet	us-gaap/2024	Cash paid for interest	0
+0001632127-24-000123	3	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001632127-24-000123	3	6	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001632127-24-000123	3	12	BS	0	H	Assets	us-gaap/2023	Total Assets	0
+0001632127-24-000123	3	17	BS	0	H	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2023	Current portion of long-term debt	0
+0001632127-24-000123	3	18	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total Current Liabilities	0
+0001632127-24-000123	3	22	BS	0	H	Liabilities	us-gaap/2023	Total Liabilities	0
+0001632127-24-000123	3	30	BS	0	H	TreasuryStockCommonValue	us-gaap/2023	Treasury stock, at cost (558,412 and 409,388 shares held as of December 31, 2023 and 2022, respectively)	1
+0001632127-24-000123	3	31	BS	0	H	StockholdersEquity	us-gaap/2023	Total Stockholders' Equity	0
+0001632127-24-000123	3	32	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total Liabilities and Stockholders' Equity	0
+0001632127-24-000123	5	4	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2023	Selling, general and administrative	0
+0001632127-24-000123	5	9	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Income from operations	0
+0001632127-24-000123	5	14	IS	0	H	IncomeLossFromContinuingOperationsBeforeEquityMethodInvestments	0001632127-24-000123	Income before equity method investment income (loss), net	0
+0001632127-24-000123	5	16	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001632127-24-000123	5	19	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted (in dollars per share)	0
+0001632127-24-000123	5	21	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Basic (in shares)	0
+0001632127-24-000123	6	12	EQ	0	H	StockholdersEquity	us-gaap/2023	Beginning balance	0
+0001632127-24-000123	6	13	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001632127-24-000123	6	20	EQ	0	H	AdjustmentsRelatedToTaxWithholdingForShareBasedCompensation	us-gaap/2023	Withholding tax for equity awards	1
+0001632127-24-000123	6	23	EQ	0	H	StockholdersEquity	us-gaap/2023	Ending balance	0
+0001632127-24-000123	8	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001632127-24-000123	8	5	CF	0	H	AmortizationOfFinancingCostsAndDiscounts	us-gaap/2023	Non-cash interest expense, net	0
+0001632127-24-000123	8	8	CF	0	H	IncreaseDecreaseInDeferredIncomeTaxes	us-gaap/2023	Change in deferred income taxes	1
+0001632127-24-000123	8	20	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001632127-24-000123	8	26	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capital expenditures	1
+0001632127-24-000123	8	33	CF	0	H	ProceedsFromIssuanceOfLongTermDebt	us-gaap/2023	Proceeds from long-term debt borrowings	0
+0001632127-24-000123	8	35	CF	0	H	RepaymentsOfLongTermDebt	us-gaap/2023	Payments on long-term debt	1
+0001632127-24-000124	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001632127-24-000124	2	6	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001632127-24-000124	2	12	BS	0	H	Assets	us-gaap/2023	Total Assets	0
+0001632127-24-000124	2	15	BS	0	H	AccountsPayableAndAccruedLiabilitiesCurrent	us-gaap/2023	Accounts payable and accrued liabilities	0
+0001632127-24-000124	2	17	BS	0	H	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2023	Current portion of long-term debt	0
+0001632127-24-000124	2	18	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total Current Liabilities	0
+0001632127-24-000124	2	22	BS	0	H	Liabilities	us-gaap/2023	Total Liabilities	0
+0001632127-24-000124	2	23	BS	0	H	CommitmentsAndContingencies	us-gaap/2023	Commitments and contingencies (refer to note 15)	0
+0001632127-24-000124	2	31	BS	0	H	StockholdersEquity	us-gaap/2023	Total Stockholders' Equity	0
+0001632127-24-000124	2	32	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total Liabilities and Stockholders' Equity	0
+0001632127-24-000124	4	5	IS	0	H	DepreciationAndAmortization	us-gaap/2023	Depreciation and amortization	0
+0001632127-24-000124	4	6	IS	0	H	GainLossOnDispositionOfAssets1	us-gaap/2023	(Gain) loss on asset sales and disposals, net	1
+0001632127-24-000124	4	8	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Income from operations	0
+0001632127-24-000124	4	15	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001632127-24-000124	4	18	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted (in dollars per share)	0
+0001632127-24-000124	5	12	EQ	0	H	StockholdersEquity	us-gaap/2023	Beginning balance	0
+0001632127-24-000124	5	13	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001632127-24-000124	5	15	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	Equity-based compensation	0
+0001632127-24-000124	5	19	EQ	0	H	SharesPaidForTaxWithholdingForShareBasedCompensation	us-gaap/2023	Withholding tax for equity awards (in shares)	1
+0001632127-24-000124	5	23	EQ	0	H	StockholdersEquity	us-gaap/2023	Ending balance	0
+0001632127-24-000124	7	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001632127-24-000124	7	9	CF	0	H	GainLossOnDispositionOfAssets1	us-gaap/2023	(Gain) loss on asset sales and disposals, net	1
+0001632127-24-000124	7	15	CF	0	H	IncreaseDecreaseInAccountsPayableAndAccruedLiabilities	us-gaap/2023	Accounts payable and accrued liabilities	0
+0001632127-24-000124	7	18	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001632127-24-000124	7	20	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capital expenditures	1
+0001632127-24-000124	7	26	CF	0	H	ProceedsFromIssuanceOfLongTermDebt	us-gaap/2023	Proceeds from long-term debt borrowings	0
+0001632127-24-000125	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001632127-24-000125	2	6	BS	0	H	AssetsCurrent	us-gaap/2024	Total Current Assets	0
+0001632127-24-000125	2	12	BS	0	H	Assets	us-gaap/2024	Total Assets	0
+0001632127-24-000125	2	17	BS	0	H	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2024	Current portion of long-term debt	0
+0001632127-24-000125	2	18	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total Current Liabilities	0
+0001632127-24-000125	2	22	BS	0	H	Liabilities	us-gaap/2024	Total Liabilities	0
+0001632127-24-000125	2	30	BS	0	H	TreasuryStockCommonValue	us-gaap/2024	Treasury stock, at cost (556,199 and 558,412 shares held as of June 30, 2024 and December 31, 2023, respectively)	1
+0001632127-24-000125	2	31	BS	0	H	StockholdersEquity	us-gaap/2024	Total Stockholders' Equity	0
+0001632127-24-000125	2	32	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total Liabilities and Stockholders' Equity	0
+0001632127-24-000125	3	2	BS	1	H	PreferredStockSharesAuthorized	us-gaap/2024	Preferred stock, shares authorized (in shares)	0
+0001632127-24-000125	3	9	BS	1	H	TreasuryStockCommonShares	us-gaap/2024	Treasury stock, shares (in shares)	0
+0001632127-24-000125	4	4	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2024	Selling, general and administrative	0
+0001632127-24-000125	4	8	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income from operations	0
+0001632127-24-000125	4	15	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0001632127-24-000125	4	18	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted (in dollars per share)	0
+0001632127-24-000125	4	22	IS	0	H	OtherComprehensiveIncomeLossDeferredGainLossOnCashFlowHedgesAndOtherNetOfTax	0001632127-24-000125	Unrealized gain (loss) on cash flow hedges and other, net of tax	0
+0001632127-24-000125	5	12	EQ	0	H	StockholdersEquity	us-gaap/2024	Beginning balance	0
+0001632127-24-000125	5	13	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0001632127-24-000125	5	14	EQ	0	H	OtherComprehensiveIncomeLossDeferredGainLossOnCashFlowHedgesAndOtherNetOfTax	0001632127-24-000125	Unrealized gain (loss) on cash flow hedges and other, net of tax	0
+0001632127-24-000125	5	15	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2024	Equity-based compensation	0
+0001632127-24-000125	5	21	EQ	0	H	Dividends	us-gaap/2024	Dividends paid to stockholders	1
+0001632127-24-000125	5	23	EQ	0	H	StockholdersEquity	us-gaap/2024	Ending balance	0
+0001632127-24-000125	7	2	CF	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0001632127-24-000125	7	13	CF	0	H	IncreaseDecreaseInAccountsReceivable	us-gaap/2024	Accounts receivable, net	1
+0001632127-24-000125	7	18	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by operating activities	0
+0001632127-24-000125	7	20	CF	0	H	PaymentsToAcquireInvestments	us-gaap/2024	Cash paid for debt and equity investments	1
+0001632127-24-000125	7	21	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Capital expenditures	1
+0001632127-24-000133	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	Cash and cash equivalents	0
+0001632127-24-000133	2	6	BS	0	H	AssetsCurrent	us-gaap/2024	Total Current Assets	0
+0001632127-24-000133	2	9	BS	0	H	IntangibleAssetsNetExcludingGoodwill	us-gaap/2024	Intangible assets, net	0
+0001632127-24-000133	2	12	BS	0	H	Assets	us-gaap/2024	Total Assets	0
+0001632127-24-000133	2	19	BS	0	H	LiabilitiesCurrent	us-gaap/2024	Total Current Liabilities	0
+0001632127-24-000133	2	23	BS	0	H	Liabilities	us-gaap/2024	Total Liabilities	0
+0001632127-24-000133	2	29	BS	0	H	RetainedEarningsAccumulatedDeficit	us-gaap/2024	Retained earnings	0
+0001632127-24-000133	2	30	BS	0	H	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	Accumulated other comprehensive income (loss)	0
+0001632127-24-000133	2	32	BS	0	H	StockholdersEquity	us-gaap/2024	Total Stockholders' Equity	0
+0001632127-24-000133	2	33	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	Total Liabilities and Stockholders' Equity	0
+0001632127-24-000133	4	1	IS	0	H	RevenueFromContractWithCustomerIncludingAssessedTax	us-gaap/2024	Revenues	0
+0001632127-24-000133	4	8	IS	0	H	OperatingIncomeLoss	us-gaap/2024	Income from operations	0
+0001632127-24-000133	4	15	IS	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0001632127-24-000133	4	18	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	Diluted (in dollars per share)	0
+0001632127-24-000133	5	16	EQ	0	H	StockholdersEquity	us-gaap/2024	Beginning balance	0
+0001632127-24-000133	5	17	EQ	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0001632127-24-000133	5	27	EQ	0	H	StockholdersEquity	us-gaap/2024	Ending balance	0
+0001632127-24-000133	5	28	EQ	0	H	RetainedEarningsAccumulatedDeficit	us-gaap/2024	Retained earnings	0
+0001632127-24-000133	7	2	CF	0	H	NetIncomeLoss	us-gaap/2024	Net income	0
+0001632127-24-000133	7	7	CF	0	H	WriteOffOfDeferredDebtIssuanceCost	us-gaap/2024	Write-off of debt issuance costs	0
+0001632127-24-000133	7	8	CF	0	H	IncreaseDecreaseInDeferredIncomeTaxes	us-gaap/2024	Change in deferred income taxes	1
+0001632127-24-000133	7	15	CF	0	H	IncreaseDecreaseInAccountsPayableAndAccruedLiabilities	us-gaap/2024	Accounts payable and accrued liabilities	0
+0001632127-24-000133	7	18	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash provided by operating activities	0
+0001632127-24-000133	7	20	CF	0	H	PaymentsToAcquireBusinessesGross	us-gaap/2024	Purchase of business	1
+0001632127-24-000133	7	22	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Capital expenditures	1
+0001632127-24-000133	7	26	CF	0	H	ProceedsFromSaleOfEquityMethodInvestments	us-gaap/2024	Proceeds from sales of equity investments	0
+0001680873-24-000065	2	12	BS	0	H	Cash	us-gaap/2024	Cash	0
+0001680873-24-000065	2	16	BS	0	H	AssetsCurrent	us-gaap/2024	TOTAL CURRENT ASSETS	0
+0001680873-24-000065	2	24	BS	0	H	Assets	us-gaap/2024	TOTAL ASSETS	0
+0001680873-24-000065	2	27	BS	0	H	BankOverdrafts	us-gaap/2024	Checks issued not presented for payment	0
+0001680873-24-000065	2	34	BS	0	H	LiabilitiesCurrent	us-gaap/2024	TOTAL CURRENT LIABILITIES	0
+0001680873-24-000065	2	40	BS	0	H	Liabilities	us-gaap/2024	TOTAL LIABILITIES	0
+0001680873-24-000065	2	48	BS	0	H	StockholdersEquity	us-gaap/2024	TOTAL SHAREHOLDERS EQUITY ATTRIBUTABLE TO HF FOODS GROUP INC.	0
+0001680873-24-000065	2	50	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	TOTAL SHAREHOLDERS EQUITY	0
+0001680873-24-000065	2	51	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2024	TOTAL LIABILITIES AND SHAREHOLDERS EQUITY	0
+0001680873-24-000065	4	7	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	TOTAL NET REVENUE	0
+0001680873-24-000065	4	8	IS	0	H	CostOfRevenue	us-gaap/2024	TOTAL COST OF REVENUE	0
+0001680873-24-000065	4	9	IS	0	H	GrossProfit	us-gaap/2024	GROSS PROFIT	0
+0001680873-24-000065	4	11	IS	0	H	OperatingIncomeLoss	us-gaap/2024	INCOME (LOSS) FROM OPERATIONS	0
+0001680873-24-000065	4	13	IS	0	H	InterestExpenseNonoperating	us-gaap/2024	Interest expense	0
+0001680873-24-000065	4	14	IS	0	H	OtherNonoperatingIncomeExpense	us-gaap/2024	Other (income) expense, net	1
+0001680873-24-000065	4	19	IS	0	H	ProfitLoss	us-gaap/2024	NET (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME	0
+0001680873-24-000065	4	21	IS	0	H	NetIncomeLoss	us-gaap/2024	NET (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME ATTRIBUTABLE TO HF FOODS GROUP INC.	0
+0001680873-24-000065	4	23	IS	0	H	EarningsPerShareDiluted	us-gaap/2024	(LOSS) EARNINGS PER COMMON SHARE - DILUTED (in USD per share)	0
+0001680873-24-000065	5	2	CF	0	H	ProfitLoss	us-gaap/2024	Net loss	0
+0001680873-24-000065	5	10	CF	0	H	OperatingLeaseRightOfUseAssetAmortizationExpense	us-gaap/2024	Non-cash lease expense	0
+0001680873-24-000065	5	21	CF	0	H	IncreaseDecreaseInOperatingLeaseLiability	us-gaap/2024	Operating lease liabilities	0
+0001680873-24-000065	5	23	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	Net cash (used in) provided by operating activities	0
+0001680873-24-000065	5	25	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	Purchase of property and equipment	1
+0001680873-24-000065	5	32	CF	0	H	RepaymentsOfLinesOfCredit	us-gaap/2024	Repayment of line of credit	1
+0001680873-24-000065	6	13	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Beginning balance	0
+0001680873-24-000065	6	14	EQ	0	H	TreasuryStockCommonShares	us-gaap/2024	Beginning balance, Treasury Stock (in shares)	1
+0001680873-24-000065	6	15	EQ	0	H	ProfitLoss	us-gaap/2024	Net (loss) income	0
+0001680873-24-000065	6	18	EQ	0	H	AdjustmentsRelatedToTaxWithholdingForShareBasedCompensation	us-gaap/2024	Shares withheld for tax withholdings on vested awards	1
+0001680873-24-000065	6	20	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2024	Stock-based compensation	0
+0001680873-24-000065	6	22	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	Ending balance	0
+0001680873-24-000065	6	23	EQ	0	H	TreasuryStockCommonShares	us-gaap/2024	Ending balance, Treasury Stock (in shares)	1
+0001730984-24-000087	2	7	BS	0	H	EquitySecuritiesFvNiCurrentAndNoncurrent	us-gaap/2023	Equity securities, at fair value	0
+0001730984-24-000087	2	18	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001730984-24-000087	2	26	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001730984-24-000087	2	27	BS	0	H	CommitmentsAndContingencies	us-gaap/2023	Commitments and contingencies (Note 17)	0
+0001730984-24-000087	2	34	BS	0	H	StockholdersEquity	us-gaap/2023	Total shareholders' equity	0
+0001730984-24-000087	2	35	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and shareholders' equity	0
+0001730984-24-000087	4	11	IS	0	H	InterestIncomeDepositsWithOtherFederalHomeLoanBanks	us-gaap/2023	Fed funds sold and interest-bearing balances in banks	0
+0001730984-24-000087	4	12	IS	0	H	InterestIncomeFederalHomeLoanBankAdvances	us-gaap/2023	FHLB dividends	0
+0001730984-24-000087	4	16	IS	0	H	InterestExpenseDeposits	us-gaap/2023	Deposits	0
+0001730984-24-000087	4	20	IS	0	H	InterestIncomeExpenseNet	us-gaap/2023	Net interest income	0
+0001730984-24-000087	4	26	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Service charges and other fees	0
+0001730984-24-000087	4	32	IS	0	H	LaborAndRelatedExpense	us-gaap/2023	Salaries and employee benefits	0
+0001730984-24-000087	4	39	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001730984-24-000087	4	43	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted earnings per common share (in dollars per share)	0
+0001730984-24-000087	5	2	CI	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001730984-24-000087	6	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001730984-24-000087	6	15	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001730984-24-000087	6	25	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001730984-24-000087	8	2	CF	0	H	ProfitLoss	us-gaap/2023	Net income	0
+0001730984-24-000087	8	23	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001730984-24-000087	8	32	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchase of equipment and leasehold improvements, net	1
+0001730984-24-000087	8	36	CF	0	H	IncreaseDecreaseInTimeDeposits	us-gaap/2023	Increase in time deposits, net	0

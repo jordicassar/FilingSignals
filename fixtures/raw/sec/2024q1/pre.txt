@@ -1,0 +1,1194 @@
+adsh	report	line	stmt	inpth	rfile	tag	version	plabel	negating
+0000015615-24-000021	3	1	IS	0	H	Revenues	us-gaap/2023	Revenue	0
+0000015615-24-000021	3	9	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	(Loss) income before income taxes	0
+0000015615-24-000021	3	11	IS	0	H	ProfitLoss	us-gaap/2023	Net (loss) income	0
+0000015615-24-000021	3	13	IS	0	H	NetIncomeLoss	us-gaap/2023	Net (loss) income attributable to MasTec, Inc.	0
+0000015615-24-000021	3	16	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Basic weighted average common shares outstanding (in shares)	0
+0000015615-24-000021	3	17	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted (loss) earnings per share (in dollars per share)	0
+0000015615-24-000021	4	1	CI	0	H	ProfitLoss	us-gaap/2023	Net (loss) income	0
+0000015615-24-000021	5	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000015615-24-000021	5	9	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0000015615-24-000021	5	15	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0000015615-24-000021	5	18	BS	0	H	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2023	Current portion of long-term debt, including finance leases	0
+0000015615-24-000021	5	25	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0000015615-24-000021	5	30	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0000015615-24-000021	5	31	BS	0	H	CommitmentsAndContingencies	us-gaap/2023	Commitments and contingencies (Note 14)	0
+0000015615-24-000021	5	35	BS	0	H	AdditionalPaidInCapitalCommonStock	us-gaap/2023	Capital surplus	0
+0000015615-24-000021	5	38	BS	0	H	TreasuryStockCommonValue	us-gaap/2023	Treasury stock, at cost: 19,813,055 and 19,933,055 shares as of December 31, 2023 and 2022, respectively	1
+0000015615-24-000021	5	39	BS	0	H	StockholdersEquity	us-gaap/2023	Total MasTec, Inc. shareholders equity	0
+0000015615-24-000021	5	41	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total equity	0
+0000015615-24-000021	5	42	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and equity	0
+0000015615-24-000021	7	14	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Beginning balance	0
+0000015615-24-000021	7	16	EQ	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0000015615-24-000021	7	33	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Ending balance	0
+0000015615-24-000021	8	2	CF	0	H	ProfitLoss	us-gaap/2023	Net (loss) income	0
+0000015615-24-000021	8	10	CF	0	H	AmortizationOfFinancingCostsAndDiscounts	us-gaap/2023	Non-cash interest expense, net	0
+0000015615-24-000021	8	20	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0000015615-24-000021	8	27	CF	0	H	PaymentsForProceedsFromOtherInvestingActivities	us-gaap/2023	Other investing activities, net	1
+0000015615-24-000021	8	31	CF	0	H	RepaymentsOfLongTermLinesOfCredit	us-gaap/2023	Repayments of credit facilities	1
+0000015615-24-000021	8	48	CF	0	H	RightOfUseAssetObtainedInExchangeForFinanceLeaseAndOtherFinancingArrangementsLiability	0000015615-24-000021	Additions to property and equipment from finance leases and other financing arrangements	0
+0000352825-24-000076	3	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000352825-24-000076	3	7	BS	0	H	OtherAssetsCurrent	us-gaap/2023	Other current assets	0
+0000352825-24-000076	3	8	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0000352825-24-000076	3	15	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0000352825-24-000076	3	22	BS	0	H	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2023	Current maturities of long-term debt (Note 10)	0
+0000352825-24-000076	3	24	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0000352825-24-000076	3	25	BS	0	H	LongTermDebtAndCapitalLeaseObligations	us-gaap/2023	Long-term debt (Note 10)	0
+0000352825-24-000076	3	34	BS	0	H	TreasuryStockCommonValue	us-gaap/2023	Treasury stock - at cost, common stock, shares at December 31, 2023 and December 31, 2022, 381,844 and 338,952, respectively (Note 11)	1
+0000352825-24-000076	3	36	BS	0	H	StockholdersEquity	us-gaap/2023	Total L.B. Foster Company stockholders equity	0
+0000352825-24-000076	3	38	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total stockholders equity	0
+0000352825-24-000076	3	39	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY	0
+0000352825-24-000076	4	1	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value (usd per share)	0
+0000352825-24-000076	5	8	IS	0	H	CostOfRevenue	us-gaap/2023	Total cost of sales	0
+0000352825-24-000076	5	9	IS	0	H	GrossProfit	us-gaap/2023	Gross profit	0
+0000352825-24-000076	5	10	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2023	Selling and administrative expenses	0
+0000352825-24-000076	5	11	IS	0	H	AmortizationOfIntangibleAssets	us-gaap/2023	Amortization expense (Note 5)	0
+0000352825-24-000076	5	13	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Operating income (loss)	0
+0000352825-24-000076	5	16	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Income (loss) before income taxes	0
+0000352825-24-000076	5	18	IS	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0000352825-24-000076	5	20	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income (loss) attributable to L.B. Foster Company	0
+0000352825-24-000076	5	22	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted earnings (loss) per common share (usd per share)	0
+0000352825-24-000076	5	23	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Basic weighted average shares outstanding (in shares)	0
+0000352825-24-000076	6	1	CI	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0000352825-24-000076	8	2	CF	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0000352825-24-000076	8	24	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by (used in) operating activities	0
+0000352825-24-000076	8	26	CF	0	H	ProceedsFromSaleOfPropertyPlantAndEquipment	us-gaap/2023	Proceeds from the sale of property, plant, and equipment	0
+0000352825-24-000076	8	27	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capital expenditures on property, plant, and equipment	1
+0000352825-24-000076	9	12	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Beginning balance	0
+0000352825-24-000076	9	13	EQ	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0000352825-24-000076	9	23	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Ending balance	0
+0000726601-24-000007	2	17	BS	0	H	Assets	us-gaap/2023	Total Assets	0
+0000726601-24-000007	2	27	BS	0	H	Liabilities	us-gaap/2023	Total Liabilities	0
+0000726601-24-000007	2	35	BS	0	H	StockholdersEquity	us-gaap/2023	Total Shareowners' Equity	0
+0000726601-24-000007	2	36	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total Liabilities, Temporary Equity, and Shareowners' Equity	0
+0000726601-24-000007	4	14	IS	0	H	InterestIncomeFederalFundsSold	us-gaap/2023	Federal Funds Sold and Interest Bearing Deposits	0
+0000726601-24-000007	4	20	IS	0	H	InterestExpenseOtherLongTermDebt	us-gaap/2023	Other Long-Term Borrowings	0
+0000726601-24-000007	4	23	IS	0	H	ProvisionForLoanLeaseAndOtherLosses	us-gaap/2023	Provision for Credit Losses	0
+0000726601-24-000007	4	38	IS	0	H	NetIncomeLoss	us-gaap/2023	NET INCOME ATTRIBUTABLE TO COMMON SHAREOWNERS	0
+0000726601-24-000007	4	40	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	DILUTED NET INCOME PER SHARE (in dollars per share)	0
+0000726601-24-000007	5	1	CI	0	H	NetIncomeLoss	us-gaap/2023	NET INCOME ATTRIBUTABLE TO COMMON SHAREOWNERS	0
+0000726601-24-000007	5	4	CI	0	H	OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodBeforeTax	us-gaap/2023	Net unrealized (loss) gain on securities available-for-sale	0
+0000726601-24-000007	6	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance beginning	0
+0000726601-24-000007	6	15	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net Income Attributable to Common Shareowners	0
+0000726601-24-000007	6	24	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance ending	0
+0000726601-24-000007	8	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net Income Attributable to Common Shareowners	0
+0000726601-24-000007	8	4	CF	0	H	ProvisionForLoanLeaseAndOtherLosses	us-gaap/2023	Provision for Credit Losses	0
+0000726601-24-000007	8	7	CF	0	H	AmortizationOfIntangibleAssets	us-gaap/2023	Amortization of Intangible Assets	0
+0000726601-24-000007	8	12	CF	0	H	GainLossOnSaleOfMortgageLoans	us-gaap/2023	Mortgage Banking Revenues	1
+0000726601-24-000007	8	16	CF	0	H	NetTaxBenefitFromStockCompensation	0000726601-24-000007	Net Tax Benefit from Stock Compensation	1
+0000726601-24-000007	8	17	CF	0	H	IncreaseDecreaseInDeferredIncomeTaxes	us-gaap/2023	Deferred Income Taxes	1
+0000726601-24-000007	8	22	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash Provided By (Used In) Operating Activities	0
+0000726601-24-000007	8	28	CF	0	H	PaymentsToAcquireAvailableForSaleSecuritiesDebt	us-gaap/2023	Purchases	1
+0000726601-24-000007	8	35	CF	0	H	PaymentsForProceedsFromLoansReceivable	us-gaap/2023	Net (Increase) Decrease in Loans	1
+0000726601-24-000007	8	38	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of Premises and Equipment, net	1
+0000950170-24-012870	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000950170-24-012870	2	8	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0000950170-24-012870	2	11	BS	0	H	FiniteLivedIntangibleAssetsNet	us-gaap/2023	Intangible assets, net	0
+0000950170-24-012870	2	15	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0000950170-24-012870	2	27	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0000950170-24-012870	2	33	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0000950170-24-012870	2	41	BS	0	H	StockholdersEquity	us-gaap/2023	Total Radiant Logistics, Inc. stockholders equity	0
+0000950170-24-012870	2	43	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total equity	0
+0000950170-24-012870	2	44	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and equity	0
+0000950170-24-012870	4	10	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Income from operations	0
+0000950170-24-012870	4	16	IS	0	H	OtherNonoperatingIncomeExpense	us-gaap/2023	Other	0
+0000950170-24-012870	4	20	IS	0	H	ProfitLoss	us-gaap/2023	Net income	0
+0000950170-24-012870	4	22	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income attributable to Radiant Logistics, Inc.	0
+0000950170-24-012870	4	24	IS	0	H	OtherComprehensiveIncomeForeignCurrencyTransactionAndTranslationAdjustmentNetOfTaxPortionAttributableToParent	us-gaap/2023	Foreign currency translation loss	0
+0000950170-24-012870	4	28	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted	0
+0000950170-24-012870	5	12	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0000950170-24-012870	5	14	EQ	0	H	StockRepurchasedDuringPeriodValue	us-gaap/2023	Repurchase of common stock	1
+0000950170-24-012870	5	19	EQ	0	H	StockIssuedDuringPeriodSharesStockOptionsExercised	us-gaap/2023	Issuance of common stock upon exercise of stock options, net of taxes withheld and paid, shares	0
+0000950170-24-012870	5	20	EQ	0	H	MinorityInterestDecreaseFromDistributionsToNoncontrollingInterestHolders	us-gaap/2023	Distribution to non-controlling interest	1
+0000950170-24-012870	5	22	EQ	0	H	ProfitLoss	us-gaap/2023	Net income	0
+0000950170-24-012870	5	24	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0000950170-24-012870	6	4	CF	0	H	ProfitLoss	us-gaap/2023	Net income	0
+0000950170-24-012870	6	8	CF	0	H	DepreciationDepletionAndAmortization	us-gaap/2023	Depreciation and amortization of property, technology, and equipment	0
+0000950170-24-012870	6	16	CF	0	H	IncreaseDecreaseInContractWithCustomerAsset	us-gaap/2023	Contract assets	1
+0000950170-24-012870	6	25	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0000950170-24-012870	6	28	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property, technology, and equipment	1
+0000950170-24-012870	6	39	CF	0	H	ProceedsFromStockOptionsExercised	us-gaap/2023	Proceeds from exercise of stock options	0
+0000950170-24-012870	6	47	CF	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000950170-24-018809	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000950170-24-018809	2	8	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0000950170-24-018809	2	16	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0000950170-24-018809	2	21	BS	0	H	BusinessCombinationContingentConsiderationLiabilityCurrent	us-gaap/2023	Current contingent consideration	0
+0000950170-24-018809	2	24	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0000950170-24-018809	2	25	BS	0	H	ConvertibleDebtNoncurrent	us-gaap/2023	Convertible Senior Notes due 2028, net	0
+0000950170-24-018809	2	31	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0000950170-24-018809	2	36	BS	0	H	AdditionalPaidInCapitalCommonStock	us-gaap/2023	Additional paid-in capital	0
+0000950170-24-018809	2	39	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders' equity	0
+0000950170-24-018809	2	40	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders' equity	0
+0000950170-24-018809	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of product revenue	0
+0000950170-24-018809	4	12	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2023	Selling, general and administrative	0
+0000950170-24-018809	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Income from operations	0
+0000950170-24-018809	4	19	IS	0	H	GainsLossesOnExtinguishmentOfDebt	us-gaap/2023	Loss on extinguishment of debt	0
+0000950170-24-018809	4	23	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Income before income taxes	0
+0000950170-24-018809	4	25	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0000950170-24-018809	4	28	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted	0
+0000950170-24-018809	4	30	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Basic	0
+0000950170-24-018809	4	32	IS	0	H	NetIncomeLoss	us-gaap/2023	Net Income (Loss)	0
+0000950170-24-018809	5	18	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0000950170-24-018809	5	20	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net Income (Loss)	0
+0000950170-24-018809	5	29	EQ	0	H	AdjustmentsRelatedToTaxWithholdingForShareBasedCompensation	us-gaap/2023	Tax withholding on vesting of restricted stock	1
+0000950170-24-018809	5	35	EQ	0	H	DeferredTaxImpactOnConversionFeature	0000950170-24-018809	Deferred tax impact on conversion feature	0
+0000950170-24-018809	5	37	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0000950170-24-018809	6	7	CF	0	H	NetIncomeLoss	us-gaap/2023	Net Income (Loss)	0
+0000950170-24-018809	6	16	CF	0	H	GainsLossesOnExtinguishmentOfDebt	us-gaap/2023	Loss on extinguishment of debt	1
+0000950170-24-018809	6	28	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Total cash provided by operating activities	0
+0000950170-24-018809	6	34	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property, plant and equipment	1
+0000950170-24-018809	6	36	CF	0	H	PaymentsForProceedsFromOtherInvestingActivities	us-gaap/2023	Other investing activities	1
+0000950170-24-030499	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000950170-24-030499	2	4	BS	0	H	RestrictedCashCurrent	us-gaap/2023	Restricted cash	0
+0000950170-24-030499	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0000950170-24-030499	2	19	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0000950170-24-030499	2	22	BS	0	H	LinesOfCreditCurrent	us-gaap/2023	Line of credit	0
+0000950170-24-030499	2	31	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0000950170-24-030499	2	37	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0000950170-24-030499	2	38	BS	0	H	CommitmentsAndContingencies	us-gaap/2023	Commitments and contingencies (note 11)	0
+0000950170-24-030499	2	43	BS	0	H	AdditionalPaidInCapitalCommonStock	us-gaap/2023	Additional paid in capital	0
+0000950170-24-030499	2	46	BS	0	H	StockholdersEquity	us-gaap/2023	Total Village Farms International, Inc. shareholders' equity	0
+0000950170-24-030499	2	48	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total shareholders' equity	0
+0000950170-24-030499	2	49	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities, mezzanine equity and shareholders equity	0
+0000950170-24-030499	4	1	IS	0	H	Revenues	us-gaap/2023	Sales	0
+0000950170-24-030499	4	2	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of sales	1
+0000950170-24-030499	4	3	IS	0	H	GrossProfit	us-gaap/2023	Gross margin	0
+0000950170-24-030499	4	4	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2023	Selling, general and administrative expenses	1
+0000950170-24-030499	4	14	IS	0	H	ProfitLoss	us-gaap/2023	Loss including non-controlling interests	0
+0000950170-24-030499	4	16	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss attributable to Village Farms International, Inc. shareholders	0
+0000950170-24-030499	4	18	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share attributable to Village Farms International, Inc. shareholders	0
+0000950170-24-030499	4	20	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Basic	0
+0000950170-24-030499	4	22	IS	0	H	ProfitLoss	us-gaap/2023	Loss including non-controlling interests	0
+0000950170-24-030499	5	10	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Beginning Balance	0
+0000950170-24-030499	5	25	EQ	0	H	NoncontrollingInterestIncreaseFromBusinessCombination	us-gaap/2023	Recognition of non-controlling interest on acquisition	0
+0000950170-24-030499	5	29	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net Income (Loss)	0
+0000950170-24-030499	5	32	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Ending Balance	0
+0000950170-24-030499	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss attributable to Village Farms International, Inc. shareholders	0
+0000950170-24-030499	6	10	CF	0	H	PaymentOfInterestOnLongTermDebt	0000950170-24-030499	Interest paid on long-term debt	1
+0000950170-24-030499	6	21	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by (used in) operating activities	0
+0000950170-24-030499	6	23	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property, plant and equipment	1
+0000950170-24-030499	6	31	CF	0	H	ProceedsFromIssuanceOfLongTermDebt	us-gaap/2023	Proceeds from borrowings	0
+0000950170-24-030499	6	32	CF	0	H	RepaymentsOfLongTermDebt	us-gaap/2023	Repayments on borrowings	1
+0000950170-24-031683	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000950170-24-031683	2	6	BS	0	H	OtherReceivablesNetCurrent	us-gaap/2023	Other receivables	0
+0000950170-24-031683	2	9	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0000950170-24-031683	2	12	BS	0	H	Goodwill	us-gaap/2023	Goodwill	0
+0000950170-24-031683	2	16	BS	0	H	Assets	us-gaap/2023	Total Assets	0
+0000950170-24-031683	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total Current Liabilities	0
+0000950170-24-031683	2	34	BS	0	H	Liabilities	us-gaap/2023	Total Liabilities	0
+0000950170-24-031683	2	39	BS	0	H	AdditionalPaidInCapitalCommonStock	us-gaap/2023	Additional paid-in capital	0
+0000950170-24-031683	2	42	BS	0	H	TreasuryStockCommonValue	us-gaap/2023	Treasury stock at cost: 294 and 198 shares as of March 31, 2023 and December 31, 2022, respectively	1
+0000950170-24-031683	2	44	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total Equity	0
+0000950170-24-031683	2	45	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total Liabilities, Redeemable Non-Controlling Interest and Equity	0
+0000950170-24-031683	4	8	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Total Revenue	0
+0000950170-24-031683	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Total Cost of Revenue	0
+0000950170-24-031683	4	11	IS	0	H	GrossProfit	us-gaap/2023	Gross Profit	0
+0000950170-24-031683	4	14	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Operating Loss	0
+0000950170-24-031683	4	21	IS	0	H	ProfitLoss	us-gaap/2023	Net Loss	0
+0000950170-24-031683	4	23	IS	0	H	NetIncomeLoss	us-gaap/2023	Net Loss attributable to ADTRAN Holdings, Inc.	0
+0000950170-24-031683	4	27	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Loss per common share attributable to ADTRAN Holdings, Inc. - diluted	0
+0000950170-24-031683	6	1	CI	0	H	ProfitLoss	us-gaap/2023	Net Loss	0
+0000950170-24-031683	6	5	CI	0	H	OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax	us-gaap/2023	Foreign currency translation gain (loss)	0
+0000950170-24-031683	7	14	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Beginning Balance	0
+0000950170-24-031683	7	16	EQ	0	H	ProfitLossIncludingPortionAttributableToPostDominationAndProfitAndLossTransferAgreement	0000950170-24-031683	Net loss	0
+0000950170-24-031683	7	26	EQ	0	H	StockIssuedDuringPeriodSharesStockOptionsExercised	us-gaap/2023	ADTRAN Stock options exercised, Shares	0
+0000950170-24-031683	7	27	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	ADTRAN Stock-based compensation expense	0
+0000950170-24-031683	7	30	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Ending Balance	0
+0000950170-24-031683	9	2	CF	0	H	ProfitLoss	us-gaap/2023	Net loss	0
+0000950170-24-031683	9	19	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash (used in) provided by operating activities	0
+0000950170-24-031683	9	21	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property, plant and equipment	1
+0000950170-24-031683	9	30	CF	0	H	ProceedsFromLinesOfCredit	us-gaap/2023	Proceeds from draw on revolving credit agreements	0
+0000950170-24-031683	9	41	CF	0	H	CashUsedInOperatingActivitiesRelatedToOperatingLeases	0000950170-24-031683	Cash used in operating activities related to operating leases	0
+0000950170-24-031688	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000950170-24-031688	2	9	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0000950170-24-031688	2	16	BS	0	H	Assets	us-gaap/2023	Total Assets	0
+0000950170-24-031688	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total Current Liabilities	0
+0000950170-24-031688	2	30	BS	0	H	DefinedBenefitPensionPlanLiabilitiesNoncurrent	us-gaap/2023	Pension liability	0
+0000950170-24-031688	2	34	BS	0	H	Liabilities	us-gaap/2023	Total Liabilities	0
+0000950170-24-031688	2	39	BS	0	H	AdditionalPaidInCapitalCommonStock	us-gaap/2023	Additional paid-in capital	0
+0000950170-24-031688	2	44	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total Equity	0
+0000950170-24-031688	2	45	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total Liabilities, Redeemable Non-Controlling Interest and Equity	0
+0000950170-24-031688	4	8	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Total Revenue	0
+0000950170-24-031688	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Total Cost of Revenue	0
+0000950170-24-031688	4	11	IS	0	H	GrossProfit	us-gaap/2023	Gross Profit	0
+0000950170-24-031688	4	14	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Operating (Loss) Income	0
+0000950170-24-031688	4	21	IS	0	H	ProfitLoss	us-gaap/2023	Net (Loss) Income	0
+0000950170-24-031688	4	23	IS	0	H	NetIncomeLoss	us-gaap/2023	Net (Loss) Income attributable to ADTRAN Holdings, Inc.	0
+0000950170-24-031688	4	27	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	(Loss) earnings per common share attributable to ADTRAN Holdings, Inc. - diluted	0
+0000950170-24-031688	6	1	CI	0	H	ProfitLoss	us-gaap/2023	Net (loss) income	0
+0000950170-24-031688	6	3	CI	0	H	OtherComprehensiveIncomeLossAvailableForSaleSecuritiesAdjustmentNetOfTax	us-gaap/2023	Net unrealized (loss) gain on available-for-sale securities	0
+0000950170-24-031688	6	5	CI	0	H	OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax	us-gaap/2023	Foreign currency translation gain (loss)	0
+0000950170-24-031688	6	7	CI	0	H	ComprehensiveIncomeNetOfTaxIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Comprehensive (Loss) Income, net of tax	0
+0000950170-24-031688	7	14	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Beginning Balance	0
+0000950170-24-031688	7	28	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	ADTRAN Stock-based compensation expense	0
+0000950170-24-031688	7	31	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Ending Balance	0
+0000950170-24-031688	9	2	CF	0	H	ProfitLoss	us-gaap/2023	Net (loss) income	0
+0000950170-24-031688	9	14	CF	0	H	IncreaseDecreaseInInventories	us-gaap/2023	Inventory	1
+0000950170-24-031688	9	19	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash used in operating activities	0
+0000950170-24-031688	9	21	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property, plant and equipment	1
+0000950170-24-031688	9	23	CF	0	H	PaymentsToAcquireAvailableForSaleSecuritiesDebt	us-gaap/2023	Purchases of available-for-sale investments	1
+0000950170-24-031688	9	37	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	Cash and cash equivalents, beginning of period	0
+0000950170-24-031688	9	38	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	Cash and cash equivalents, end of period	0
+0000950170-24-031690	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000950170-24-031690	2	9	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0000950170-24-031690	2	16	BS	0	H	Assets	us-gaap/2023	Total Assets	0
+0000950170-24-031690	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total Current Liabilities	0
+0000950170-24-031690	2	27	BS	0	H	LongTermLineOfCredit	us-gaap/2023	Non-current revolving credit agreement outstanding	0
+0000950170-24-031690	2	34	BS	0	H	Liabilities	us-gaap/2023	Total Liabilities	0
+0000950170-24-031690	2	39	BS	0	H	AdditionalPaidInCapitalCommonStock	us-gaap/2023	Additional paid-in capital	0
+0000950170-24-031690	2	44	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total Equity	0
+0000950170-24-031690	2	45	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total Liabilities, Redeemable Non-Controlling Interest and Equity	0
+0000950170-24-031690	3	3	BS	1	H	AvailableForSaleSecuritiesDebtSecuritiesNoncurrent	us-gaap/2023	Long-term investments, available-for-sale securities fair value	0
+0000950170-24-031690	4	9	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Total Revenue	0
+0000950170-24-031690	4	11	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Total Cost of Revenue	0
+0000950170-24-031690	4	12	IS	0	H	GrossProfit	us-gaap/2023	Gross Profit	0
+0000950170-24-031690	4	17	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Operating Loss	0
+0000950170-24-031690	4	18	IS	0	H	InvestmentIncomeInterestAndDividend	us-gaap/2023	Interest and dividend income	0
+0000950170-24-031690	4	24	IS	0	H	ProfitLoss	us-gaap/2023	Net Loss	0
+0000950170-24-031690	4	26	IS	0	H	NetIncomeLoss	us-gaap/2023	Net Loss attributable to ADTRAN Holdings, Inc.	0
+0000950170-24-031690	4	30	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Loss per common share attributable to ADTRAN Holdings, Inc. - diluted	0
+0000950170-24-031690	6	1	CI	0	H	ProfitLoss	us-gaap/2023	Net loss	0
+0000950170-24-031690	6	4	CI	0	H	OtherComprehensiveIncomeLossPensionAndOtherPostretirementBenefitPlansAdjustmentNetOfTax	us-gaap/2023	Defined benefit plan adjustments	1
+0000950170-24-031690	7	15	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Beginning Balance	0
+0000950170-24-031690	7	33	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	ADTRAN Stock-based compensation expense	0
+0000950170-24-031690	7	35	EQ	0	H	RedeemableNonControllingInterestEquityRedemptionValues	0000950170-24-031690	Redemption of redeemable non-controlling interest	0
+0000950170-24-031690	7	37	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Ending Balance	0
+0000950170-24-031690	9	2	CF	0	H	ProfitLoss	us-gaap/2023	Net loss	0
+0000950170-24-031690	9	12	CF	0	H	InventoryWriteDown	us-gaap/2023	Inventory write down	0
+0000950170-24-031690	9	22	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash used in operating activities	0
+0000950170-24-031690	9	24	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property, plant and equipment	1
+0000950170-24-031690	9	27	CF	0	H	ProceedsFromBeneficialInterestsInSecuritizedAccountsReceivable	0000950170-24-031690	Proceeds from beneficial interests in securitized accounts receivable	0
+0000950170-24-031690	9	47	CF	0	H	CashUsedInOperatingActivitiesRelatedToOperatingLeases	0000950170-24-031690	Cash used in operating activities related to operating leases	0
+0000950170-24-032089	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0000950170-24-032089	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0000950170-24-032089	2	17	BS	0	H	Assets	us-gaap/2023	Total Assets	0
+0000950170-24-032089	2	27	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total Current Liabilities	0
+0000950170-24-032089	2	35	BS	0	H	Liabilities	us-gaap/2023	Total Liabilities	0
+0000950170-24-032089	2	40	BS	0	H	AdditionalPaidInCapitalCommonStock	us-gaap/2023	Additional paid-in capital	0
+0000950170-24-032089	2	45	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total Equity	0
+0000950170-24-032089	2	46	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total Liabilities and Equity	0
+0000950170-24-032089	4	9	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Total Revenue	0
+0000950170-24-032089	4	11	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Total Cost of Revenue	0
+0000950170-24-032089	4	12	IS	0	H	GrossProfit	us-gaap/2023	Gross Profit	0
+0000950170-24-032089	4	13	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2023	Selling, general and administrative expenses	0
+0000950170-24-032089	4	17	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Operating Loss	0
+0000950170-24-032089	4	20	IS	0	H	GainLossOnInvestments	us-gaap/2023	Net investment gain (loss)	0
+0000950170-24-032089	4	22	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Loss Before Income Taxes	0
+0000950170-24-032089	4	24	IS	0	H	ProfitLoss	us-gaap/2023	Net Loss	0
+0000950170-24-032089	4	26	IS	0	H	NetIncomeLoss	us-gaap/2023	Net Loss attributable to ADTRAN Holdings, Inc.	0
+0000950170-24-032089	4	27	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Weighted average shares outstanding  basic	0
+0000950170-24-032089	4	30	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Loss per common share attributable to ADTRAN Holdings, Inc. - diluted	0
+0000950170-24-032089	6	1	CI	0	H	ProfitLoss	us-gaap/2023	Net Loss	0
+0000950170-24-032089	7	14	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Beginning Balance	0
+0000950170-24-032089	7	33	EQ	0	H	NoncontrollingInterestIncreaseFromBusinessCombination	us-gaap/2023	Reclassification of Adtran Networks stock options	0
+0000950170-24-032089	7	36	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Ending Balance	0
+0000950170-24-032089	9	2	CF	0	H	ProfitLoss	us-gaap/2023	Net Loss	0
+0000950170-24-032089	9	25	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash (used in) provided by operating activities	0
+0000950170-24-032089	9	27	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property, plant and equipment	1
+0000950170-24-032089	9	38	CF	0	H	PaymentsOfDividendsCommonStock	us-gaap/2023	Dividend payments	1
+0000950170-24-032089	9	39	CF	0	H	ProceedsFromReceivablesPurchaseAgreement	0000950170-24-032089	Proceeds from receivables purchase agreement	0
+0000950170-24-032089	9	40	CF	0	H	ProceedsFromLinesOfCredit	us-gaap/2023	Proceeds from draw on revolving credit agreements	0
+0000950170-24-032089	9	42	CF	0	H	PaymentsForRepurchaseOfRedeemableNoncontrollingInterest	us-gaap/2023	Redemption of redeemable non-controlling interest	1
+0001133311-24-000008	3	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001133311-24-000008	3	8	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001133311-24-000008	3	16	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001133311-24-000008	3	20	BS	0	H	MerchantPayableCurrent	0001133311-24-000008	Merchant payables	0
+0001133311-24-000008	3	26	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001133311-24-000008	3	30	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001133311-24-000008	3	31	BS	0	H	CommitmentsAndContingencies	us-gaap/2023	Commitments and contingencies	0
+0001133311-24-000008	3	35	BS	0	H	TreasuryStockCommonValue	us-gaap/2023	Treasury stock, at cost (801 shares as of December 31, 2022)	1
+0001133311-24-000008	3	36	BS	0	H	AdditionalPaidInCapitalCommonStock	us-gaap/2023	Additional paid-in capital	0
+0001133311-24-000008	3	41	BS	0	H	StockholdersEquity	us-gaap/2023	Total Travelzoo stockholders equity	0
+0001133311-24-000008	3	43	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total stockholders equity	0
+0001133311-24-000008	3	44	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders equity	0
+0001133311-24-000008	5	7	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Revenues	0
+0001133311-24-000008	5	8	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of revenues	0
+0001133311-24-000008	5	9	IS	0	H	GrossProfit	us-gaap/2023	Gross profit	0
+0001133311-24-000008	5	15	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Operating income	0
+0001133311-24-000008	5	17	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Income from continuing operations before income taxes	0
+0001133311-24-000008	5	21	IS	0	H	ProfitLoss	us-gaap/2023	Net income	0
+0001133311-24-000008	5	23	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income attributable to Travelzoo	0
+0001133311-24-000008	5	33	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Net income per share - diluted (in dollars per share)	0
+0001133311-24-000008	5	34	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Shares used in per share calculation from continuing and discontinued operationsbasic (in shares)	0
+0001133311-24-000008	6	1	CI	0	H	ProfitLoss	us-gaap/2023	Net income	0
+0001133311-24-000008	7	15	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Beginning balance	0
+0001133311-24-000008	7	28	EQ	0	H	ProfitLoss	us-gaap/2023	Net incomeTravelzoo	0
+0001133311-24-000008	7	30	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Ending balance	0
+0001133311-24-000008	8	2	CF	0	H	ProfitLoss	us-gaap/2023	Net income	0
+0001133311-24-000008	8	7	CF	0	H	GoodwillAndIntangibleAssetImpairment	us-gaap/2023	Impairment of intangible assets and goodwill	0
+0001133311-24-000008	8	14	CF	0	H	IncreaseDecreaseInIncomeTaxesReceivable	us-gaap/2023	Prepaid income taxes	1
+0001133311-24-000008	8	21	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by (used in) operating activities	0
+0001133311-24-000008	8	23	CF	0	H	PaymentsToAcquireIntangibleAssets	us-gaap/2023	Purchases of intangible assets	1
+0001133311-24-000008	8	26	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property and equipment	1
+0001133311-24-000008	8	31	CF	0	H	ProceedsFromShortSwingSettlement	0001133311-24-000008	Proceeds from short swing settlement	0
+0001213900-24-000433	2	10	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001213900-24-000433	2	16	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001213900-24-000433	2	21	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001213900-24-000433	2	30	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001213900-24-000433	2	31	BS	0	H	WarrantsAndRightsOutstanding	us-gaap/2023	Warrant liabilities	0
+0001213900-24-000433	2	35	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001213900-24-000433	2	39	BS	0	H	PreferredStockValue	us-gaap/2023	Preferred Stock	0
+0001213900-24-000433	2	42	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders deficit attributable to Agrify	0
+0001213900-24-000433	2	44	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders equity	0
+0001213900-24-000433	3	15	BS	1	H	PreferredStockSharesIssued	us-gaap/2023	Preferred stock, shares issued	0
+0001213900-24-000433	4	1	IS	0	H	Revenues	us-gaap/2023	Revenue (including $0, $0, $46, and $1,763 from related parties, respectively)	0
+0001213900-24-000433	4	2	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of goods sold	0
+0001213900-24-000433	4	3	IS	0	H	GrossProfit	us-gaap/2023	Gross profit (loss)	0
+0001213900-24-000433	4	11	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Loss from operations	0
+0001213900-24-000433	4	14	IS	0	H	GainOnExtinguishmentOfNotesPayable	0001213900-24-000433	Loss on extinguishment of notes payable	0
+0001213900-24-000433	4	18	IS	0	H	IncomeTaxExpenseBenefit	us-gaap/2023	Income tax benefit	1
+0001213900-24-000433	4	19	IS	0	H	ProfitLoss	us-gaap/2023	Net loss	0
+0001213900-24-000433	4	20	IS	0	H	NetIncomeLossAttributableToNoncontrollingInterest	us-gaap/2023	(Loss) income attributable to non-controlling interest	1
+0001213900-24-000433	4	21	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss attributable to Agrify Corporation	0
+0001213900-24-000433	5	7	IS	1	H	EarningsPerShareDiluted	us-gaap/2023	Net loss per share attributable to Common Stockholders  diluted	0
+0001213900-24-000433	6	11	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0001213900-24-000433	6	46	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0001213900-24-000433	7	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss attributable to Agrify Corporation	0
+0001213900-24-000433	7	17	CF	0	H	InventoryWriteDown	us-gaap/2023	(Recovery of) provision for slow-moving inventory	0
+0001213900-24-000433	7	22	CF	0	H	IncreaseDecreaseInAccountsReceivable	us-gaap/2023	Accounts receivable	1
+0001213900-24-000433	7	31	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash and cash equivalents used in operating activities	0
+0001213900-24-000433	7	33	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property and equipment	1
+0001213900-24-000433	7	36	CF	0	H	ProceedsFromSaleAndMaturityOfMarketableSecurities	us-gaap/2023	Proceeds from sale of securities	0
+0001213900-24-000433	7	60	CF	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001213900-24-013681	2	10	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001213900-24-013681	2	16	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001213900-24-013681	2	19	BS	0	H	OperatingLeaseRightOfUseAsset	us-gaap/2023	Operating lease right-of-use assets	0
+0001213900-24-013681	2	23	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001213900-24-013681	2	31	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001213900-24-013681	2	36	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001213900-24-013681	2	39	BS	0	H	PreferredStockValue	us-gaap/2023	Preferred stock, value	0
+0001213900-24-013681	2	42	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders deficit attributable to Agrify	0
+0001213900-24-013681	2	44	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders equity	0
+0001213900-24-013681	4	1	IS	0	H	Revenues	us-gaap/2023	Revenue	0
+0001213900-24-013681	4	2	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of goods sold	0
+0001213900-24-013681	4	3	IS	0	H	GrossProfit	us-gaap/2023	Gross profit (loss)	0
+0001213900-24-013681	4	8	IS	0	H	GainOnDisposal	0001213900-24-013681	Gain on disposal	0
+0001213900-24-013681	4	12	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Loss from operations	0
+0001213900-24-013681	4	19	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Net loss before income taxes	0
+0001213900-24-013681	4	21	IS	0	H	ProfitLoss	us-gaap/2023	Net loss	0
+0001213900-24-013681	4	23	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss attributable to Agrify Corporation	0
+0001213900-24-013681	4	25	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Weighted average common shares outstanding - basic (in Shares)	0
+0001213900-24-013681	5	2	IS	1	H	EarningsPerShareDiluted	us-gaap/2023	Net loss per share attributable to Common Stockholders  diluted	0
+0001213900-24-013681	6	11	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0001213900-24-013681	6	49	EQ	0	H	AcquisitionOfPrecisionAndCascade	0001213900-24-013681	Acquisition of Precision and Cascade	0
+0001213900-24-013681	6	62	EQ	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0001213900-24-013681	6	63	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0001213900-24-013681	7	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss attributable to Agrify Corporation	0
+0001213900-24-013681	7	7	CF	0	H	GainsLossesOnExtinguishmentOfDebt	us-gaap/2023	Loss on extinguishment of notes payable, net	1
+0001213900-24-013681	7	11	CF	0	H	ProvisionForDoubtfulAccounts	us-gaap/2023	Provision for doubtful accounts	0
+0001213900-24-013681	7	12	CF	0	H	InventoryWriteDown	us-gaap/2023	(Recovery of) provision for slow-moving inventory	0
+0001213900-24-013681	7	38	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash and cash equivalents used in operating activities	0
+0001213900-24-013681	7	40	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property and equipment	1
+0001213900-24-013681	7	44	CF	0	H	ProceedsFromSaleAndMaturityOfMarketableSecurities	us-gaap/2023	Proceeds from sale of securities	0
+0001213900-24-013681	7	74	CF	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001227654-24-000036	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001227654-24-000036	2	7	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001227654-24-000036	2	11	BS	0	H	OtherAssetsNoncurrent	us-gaap/2023	Other	0
+0001227654-24-000036	2	12	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001227654-24-000036	2	17	BS	0	H	EmployeeRelatedLiabilitiesCurrent	us-gaap/2023	Accrued salaries and wages	0
+0001227654-24-000036	2	21	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001227654-24-000036	2	25	BS	0	H	CommitmentsAndContingencies	us-gaap/2023	Commitments and contingencies	0
+0001227654-24-000036	2	32	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders equity	0
+0001227654-24-000036	2	33	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders equity	0
+0001227654-24-000036	3	5	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par or stated value per share (in dollars per share)	0
+0001227654-24-000036	4	7	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Sales	0
+0001227654-24-000036	4	9	IS	0	H	GrossProfit	us-gaap/2023	Gross profit	0
+0001227654-24-000036	4	13	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Operating (loss) earnings	0
+0001227654-24-000036	4	17	IS	0	H	ForeignCurrencyTransactionGainLossBeforeTax	us-gaap/2023	Loss on foreign exchange	1
+0001227654-24-000036	4	24	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted net loss per common share (in dollars per share)	0
+0001227654-24-000036	5	1	CI	0	H	NetIncomeLoss	us-gaap/2023	Net earnings (loss)	0
+0001227654-24-000036	7	11	EQ	0	H	StockholdersEquity	us-gaap/2023	Beginning balance	0
+0001227654-24-000036	7	15	EQ	0	H	StockIssuedDuringPeriodValueNewIssues	us-gaap/2023	Shares issued for stock units, net of shares withheld for taxes	0
+0001227654-24-000036	7	17	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	Stock-based compensation	0
+0001227654-24-000036	7	18	EQ	0	H	StockholdersEquity	us-gaap/2023	Ending balance	0
+0001227654-24-000036	9	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net earnings (loss)	0
+0001227654-24-000036	9	8	CF	0	H	UnrealizedGainLossOnDerivativesAndCommodityContracts	us-gaap/2023	Unrealized foreign exchange loss	1
+0001227654-24-000036	9	18	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash (used in) provided by operating activities	0
+0001227654-24-000036	9	22	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	Net cash used in investing activities	0
+0001227654-24-000036	9	29	CF	0	H	PaymentsOfDividendsCommonStock	us-gaap/2023	Dividends paid	1
+0001410578-24-000014	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001410578-24-000014	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001410578-24-000014	2	17	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001410578-24-000014	2	25	BS	0	H	ContractWithCustomerLiabilityCurrent	us-gaap/2023	Contract liabilities	0
+0001410578-24-000014	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001410578-24-000014	2	30	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001410578-24-000014	2	33	BS	0	H	TreasuryStockValue	us-gaap/2023	Treasury stock, 1,318,430 shares at September 30, 2023 and 1,218,430 at September 30, 2022	1
+0001410578-24-000014	2	36	BS	0	H	StockholdersEquity	us-gaap/2023	Total shareholders' equity	0
+0001410578-24-000014	2	37	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and shareholders' equity	0
+0001410578-24-000014	4	2	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of revenues	0
+0001410578-24-000014	4	3	IS	0	H	GrossProfit	us-gaap/2023	Gross profit	0
+0001410578-24-000014	4	5	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Income from operations	0
+0001410578-24-000014	4	7	IS	0	H	InvestmentIncomeInterest	us-gaap/2023	Interest income	0
+0001410578-24-000014	4	18	IS	0	H	EarningsPerShareBasic	us-gaap/2023	Earnings per share-basic available to common shareholders (in dollars per share)	0
+0001410578-24-000014	4	19	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Earnings per share-diluted available to common shareholders (in dollars per share)	0
+0001410578-24-000014	5	8	CF	0	H	ProvisionForOtherCreditLosses	us-gaap/2023	Provision for loss on contract	0
+0001410578-24-000014	5	12	CF	0	H	IncreaseDecreaseInRetainageReceivablesCurrent	0001410578-24-000014	Increase in retainage receivable	1
+0001410578-24-000014	5	19	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001410578-24-000014	5	21	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Investment in property and equipment	1
+0001410578-24-000014	5	24	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	Net cash used in investing activities	0
+0001410578-24-000014	5	30	CF	0	H	PaymentsOfDividendsCommonStock	us-gaap/2023	Special cash dividend on common stock	1
+0001410578-24-000014	5	32	CF	0	H	NetCashProvidedByUsedInFinancingActivities	us-gaap/2023	Net cash used in financing activities	0
+0001410578-24-000014	5	41	CF	0	H	SellersNoteForAcquisitionNonCash	0001410578-24-000014	Sellers' note Tri-State Paving acquisition	0
+0001410578-24-000014	6	10	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance at the beginning	0
+0001410578-24-000014	6	21	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance at the end	0
+0001410578-24-000038	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001410578-24-000038	2	4	BS	0	H	AccountsReceivableGrossCurrent	us-gaap/2023	Accounts receivable-trade	0
+0001410578-24-000038	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001410578-24-000038	2	14	BS	0	H	OperatingLeaseRightOfUseAsset	us-gaap/2023	Right-of-use assets-operating lease	0
+0001410578-24-000038	2	17	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001410578-24-000038	2	25	BS	0	H	ContractWithCustomerLiabilityCurrent	us-gaap/2023	Contract liabilities	0
+0001410578-24-000038	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001410578-24-000038	2	30	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001410578-24-000038	2	36	BS	0	H	StockholdersEquity	us-gaap/2023	Total shareholders' equity	0
+0001410578-24-000038	2	37	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and shareholders' equity	0
+0001410578-24-000038	3	1	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value (in dollars per share)	0
+0001410578-24-000038	4	2	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of revenues	0
+0001410578-24-000038	4	3	IS	0	H	GrossProfit	us-gaap/2023	Gross profit	0
+0001410578-24-000038	4	5	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Income from operations	0
+0001410578-24-000038	4	9	IS	0	H	InterestExpense	us-gaap/2023	Interest expense	1
+0001410578-24-000038	4	19	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Earnings per share-diluted (in dollars per share)	0
+0001410578-24-000038	5	4	CF	0	H	Depreciation	us-gaap/2023	Depreciation expense	0
+0001410578-24-000038	5	5	CF	0	H	AccretedInterestOnPppLoans	0001410578-24-000038	Accreted interest on PPP loans	0
+0001410578-24-000038	5	12	CF	0	H	IncreaseDecreaseInOtherReceivables	us-gaap/2023	Increase in other receivables	1
+0001410578-24-000038	5	18	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001410578-24-000038	5	20	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Investment in property and equipment	1
+0001410578-24-000038	5	22	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	Net cash used in investing activities	0
+0001410578-24-000038	6	10	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance at the beginning	0
+0001410578-24-000038	6	14	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance at the end	0
+0001410578-24-000038	7	2	EQ	1	H	CommonStockDividendsShares	us-gaap/2023	Number of common shares	0
+0001437749-24-009861	2	11	BS	0	H	CashHeldInForeignCurrency	us-gaap/2023	Foreign currency at value (cost $2,629 and $3,235)	0
+0001437749-24-009861	2	14	BS	0	H	Assets	us-gaap/2023	Total Assets	0
+0001437749-24-009861	2	19	BS	0	H	OtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	Accrued expenses and other payables	0
+0001437749-24-009861	2	20	BS	0	H	Liabilities	us-gaap/2023	Total Liabilities	0
+0001437749-24-009861	3	8	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value (in dollars per share)	0
+0001437749-24-009861	4	16	IS	0	H	AdministrativeFeesExpense	us-gaap/2023	Administration fees	0
+0001437749-24-009861	4	23	IS	0	H	InvestmentCompanyComplianceExpense	0001437749-24-009861	Compliance fees	0
+0001437749-24-009861	4	26	IS	0	H	InvestmentCompanyFeeWaivedOrReimbursed	0001437749-24-009861	Less waiver and/or reimbursement (Note 4)	1
+0001437749-24-009861	4	32	IS	0	H	RealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2023	Net realized gains (losses), net of deferred taxes	0
+0001437749-24-009861	4	38	IS	0	H	RealizedAndUnrealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2023	Net Realized and Unrealized (Loss) on Investments, Net of Deferred Taxes	0
+0001437749-24-009861	4	39	IS	0	H	NetIncomeLoss	us-gaap/2023	Net Decrease In Net Assets Resulting From Operations, Net of Deferred Taxes	0
+0001437749-24-009861	5	4	CF	0	H	NetIncomeLoss	us-gaap/2023	Net increase (decrease) in Net Assets resulting from operations	0
+0001437749-24-009861	5	12	CF	0	H	IncreaseDecreaseInOtherOperatingAssets	us-gaap/2023	Increase (decrease) in other assets	1
+0001437749-24-009861	5	13	CF	0	H	IncreaseDecreaseInOtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	Increase (decrease) in accrued expenses and other payables	0
+0001437749-24-009861	5	16	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by (used in) operating activities	0
+0001437749-24-009861	6	5	UN	0	H	RealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2023	Net realized gain (loss) from security transactions, foreign currency and warrants transactions, net of deferred taxes	0
+0001437749-24-009861	6	7	UN	0	H	NetIncomeLoss	us-gaap/2023	Net Decrease In Net Assets Resulting From Operations, Net of Deferred Taxes	0
+0001437749-24-009861	6	10	UN	0	H	NetIncomeLoss	us-gaap/2023	TOTAL DECREASE IN NET ASSETS	0
+0001493152-24-001932	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-001932	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-001932	2	14	BS	0	H	InternalUseSoftwareNet	0001493152-24-001932	Internal use software, net	0
+0001493152-24-001932	2	16	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-001932	2	24	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-001932	2	27	BS	0	H	PreferredStockValue	us-gaap/2023	Preferred stock, $0.001 par value; 10,000,000 shares authorized; none issued and outstanding	0
+0001493152-24-001932	2	30	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-001932	2	31	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-001932	4	8	IS	0	H	OperatingExpenses	us-gaap/2023	Total expenses	0
+0001493152-24-001932	4	11	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-001932	4	13	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-001932	4	15	IS	0	H	WeightedAverageNumberOfDilutedSharesOutstanding	us-gaap/2023	Weighted average common shares outstanding - diluted	0
+0001493152-24-001932	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-001932	5	13	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-001932	5	14	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-001932	6	7	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-001932	6	8	CF	0	H	AdjustmentForAmortization	us-gaap/2023	Amortization	0
+0001493152-24-001932	6	11	CF	0	H	IncreaseDecreaseInDeferredLiabilities	us-gaap/2023	Change in deferred offering costs	0
+0001493152-24-001932	6	15	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-001932	6	18	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-001932	6	19	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	Net Cash (Used in) Investing Activities	0
+0001493152-24-001932	6	22	CF	0	H	PaymentsOfStockIssuanceCosts	us-gaap/2023	Deferred offering costs netted against proceeds from sale of common stock	1
+0001493152-24-001932	6	32	CF	0	H	InterestPaid	us-gaap/2023	Interest	0
+0001493152-24-002352	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-002352	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-002352	2	14	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-002352	2	23	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-002352	2	26	BS	0	H	PreferredStockValue	us-gaap/2023	Preferred stock, $0.001 par value; 10,000,000 shares authorized; none issued and outstanding	0
+0001493152-24-002352	2	27	BS	0	H	AdditionalPaidInCapital	us-gaap/2023	Additional paid in capital	0
+0001493152-24-002352	2	29	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-002352	2	30	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-002352	3	2	BS	1	H	CommonStockSharesAuthorized	us-gaap/2023	Common stock, shares authorized	0
+0001493152-24-002352	3	4	BS	1	H	CommonStockSharesOutstanding	us-gaap/2023	Common stock, shares outstanding	0
+0001493152-24-002352	4	6	IS	0	H	DepreciationAndAmortization	us-gaap/2023	Amortization and depreciation expense	0
+0001493152-24-002352	4	10	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-002352	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-002352	4	13	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Weighted average common shares outstanding - basic	0
+0001493152-24-002352	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-002352	5	10	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-002352	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-002352	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-002352	6	6	CF	0	H	IncreaseDecreaseInPrepaidExpense	us-gaap/2023	Change in prepaid expense	1
+0001493152-24-002352	6	8	CF	0	H	IncreaseDecreaseInAccountsPayableRelatedParties	us-gaap/2023	Change in accounts payable  related party	0
+0001493152-24-002352	6	11	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-002352	6	14	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-002352	6	15	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	Net Cash (Used in) Investing Activities	0
+0001493152-24-002355	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-002355	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-002355	2	13	BS	0	H	FiniteLivedIntangibleAssetsNet	us-gaap/2023	Intangible asset, net	0
+0001493152-24-002355	2	14	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-002355	2	21	BS	0	H	NotesPayableCurrent	us-gaap/2023	Notes payable	0
+0001493152-24-002355	2	23	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-002355	2	26	BS	0	H	PreferredStockValue	us-gaap/2023	Preferred stock, $0.001 par value; 10,000,000 shares authorized; none issued and outstanding	0
+0001493152-24-002355	2	29	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-002355	2	30	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-002355	3	4	BS	1	H	CommonStockSharesOutstanding	us-gaap/2023	Common stock, shares outstanding	0
+0001493152-24-002355	4	2	IS	0	H	LaborAndRelatedExpense	us-gaap/2023	Officer compensation and wage expense  related party	0
+0001493152-24-002355	4	4	IS	0	H	ConsultingExpense	0001493152-24-002355	Prototype costs and consulting expense  related party	0
+0001493152-24-002355	4	10	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-002355	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-002355	4	14	IS	0	H	WeightedAverageNumberOfDilutedSharesOutstanding	us-gaap/2023	Weighted average common shares outstanding - diluted	0
+0001493152-24-002355	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-002355	5	10	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-002355	5	11	EQ	0	H	StockRepurchasedAndRetiredDuringPeriodValue	us-gaap/2023	Repurchase of common stock	0
+0001493152-24-002355	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-002355	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-002355	6	9	CF	0	H	IncreaseDecreaseInOtherAccruedLiabilities	us-gaap/2023	Change in accrued expense  related party	0
+0001493152-24-002355	6	11	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-002355	6	14	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-002355	6	20	CF	0	H	NetCashProvidedByUsedInFinancingActivities	us-gaap/2023	Net Cash Provided by Financing Activities	0
+0001493152-24-002521	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-002521	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-002521	2	14	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-002521	2	23	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-002521	2	26	BS	0	H	PreferredStockValue	us-gaap/2023	Preferred stock, $0.001 par value; 10,000,000 shares authorized; none issued and outstanding	0
+0001493152-24-002521	2	27	BS	0	H	AdditionalPaidInCapital	us-gaap/2023	Additional paid in capital	0
+0001493152-24-002521	2	29	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-002521	2	30	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-002521	3	4	BS	1	H	CommonStockSharesOutstanding	us-gaap/2023	Common stock, shares outstanding	0
+0001493152-24-002521	3	8	BS	1	H	PreferredStockSharesOutstanding	us-gaap/2023	Preferred stock, shares outstanding	0
+0001493152-24-002521	4	2	IS	0	H	LaborAndRelatedExpense	us-gaap/2023	Officer compensation and wage expense  related party	0
+0001493152-24-002521	4	9	IS	0	H	IncomeTaxExpenseBenefit	us-gaap/2023	Provision for income tax	0
+0001493152-24-002521	4	10	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-002521	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-002521	4	14	IS	0	H	WeightedAverageNumberOfDilutedSharesOutstanding	us-gaap/2023	Weighted average common shares outstanding - diluted	0
+0001493152-24-002521	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-002521	5	10	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-002521	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-002521	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-002521	6	11	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-002521	6	14	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-002521	6	29	CF	0	H	CapitalizedServicesProtopodCost	0001493152-24-002521	Capitalized services - Proto-pod costs  non-related party	0
+0001493152-24-003433	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-003433	2	9	BS	0	H	PrepaidExpenseCurrent	us-gaap/2023	Prepaid expense	0
+0001493152-24-003433	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-003433	2	16	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-003433	2	25	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-003433	2	28	BS	0	H	PreferredStockValue	us-gaap/2023	Preferred stock, $0.001 par value; 10,000,000 shares authorized; none issued and outstanding	0
+0001493152-24-003433	2	29	BS	0	H	AdditionalPaidInCapital	us-gaap/2023	Additional paid in capital	0
+0001493152-24-003433	2	31	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-003433	2	32	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-003433	4	8	IS	0	H	OperatingExpenses	us-gaap/2023	Total expenses	0
+0001493152-24-003433	4	11	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003433	4	13	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-003433	4	15	IS	0	H	WeightedAverageNumberOfDilutedSharesOutstanding	us-gaap/2023	Weighted average common shares outstanding - diluted	0
+0001493152-24-003433	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-003433	5	10	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003433	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-003433	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003433	6	3	CF	0	H	AdjustmentForAmortization	us-gaap/2023	Amortization	0
+0001493152-24-003433	6	7	CF	0	H	IncreaseDecreaseInOtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	Change in accounts payable and accrued expense - other	0
+0001493152-24-003433	6	9	CF	0	H	IncreaseDecreaseInOtherAccruedLiabilities	us-gaap/2023	Change in accrued expense  related party	0
+0001493152-24-003433	6	11	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-003433	6	14	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-003433	6	15	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	Net Cash (Used in) Investing Activities	0
+0001493152-24-003433	6	26	CF	0	H	InterestPaidNet	us-gaap/2023	Interest	0
+0001493152-24-003529	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-003529	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-003529	2	14	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-003529	2	23	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-003529	2	27	BS	0	H	AdditionalPaidInCapital	us-gaap/2023	Additional paid in capital	0
+0001493152-24-003529	2	29	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-003529	2	30	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-003529	3	6	BS	1	H	PreferredStockSharesAuthorized	us-gaap/2023	Preferred stock, shares authorized	0
+0001493152-24-003529	4	4	IS	0	H	OtherCostAndExpenseOperating	us-gaap/2023	Prototype costs and consulting expense  related party	0
+0001493152-24-003529	4	5	IS	0	H	DevelopmentCosts	us-gaap/2023	Software development expense  related party	0
+0001493152-24-003529	4	6	IS	0	H	DepreciationAndAmortization	us-gaap/2023	Amortization and depreciation expense	0
+0001493152-24-003529	4	10	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003529	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-003529	4	13	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Weighted average common shares outstanding - basic	0
+0001493152-24-003529	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-003529	5	12	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003529	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-003529	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003529	6	3	CF	0	H	AdjustmentForAmortization	us-gaap/2023	Amortization	0
+0001493152-24-003529	6	11	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-003529	6	13	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-003529	6	14	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	Net Cash (Used in) Investing Activities	0
+0001493152-24-003529	6	19	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT BEGINNING OF PERIOD	0
+0001493152-24-003529	6	20	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT END OF PERIOD	0
+0001493152-24-003532	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-003532	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-003532	2	14	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-003532	2	23	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-003532	2	25	BS	0	H	CommonStockValue	us-gaap/2023	Common stock, $0.001 par value; 90,000,000 shares authorized; 16,200,000 and 16,200,000 issued and outstanding at September 30, 2021 and March 31, 2021, respectively	0
+0001493152-24-003532	2	27	BS	0	H	AdditionalPaidInCapital	us-gaap/2023	Additional paid in capital	0
+0001493152-24-003532	2	28	BS	0	H	RetainedEarningsAccumulatedDeficit	us-gaap/2023	Accumulated deficit	0
+0001493152-24-003532	2	29	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-003532	2	30	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-003532	3	1	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value	0
+0001493152-24-003532	4	2	IS	0	H	LaborAndRelatedExpense	us-gaap/2023	Officer compensation and wage expense  related party	0
+0001493152-24-003532	4	8	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Loss before income tax	1
+0001493152-24-003532	4	10	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003532	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-003532	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-003532	5	10	EQ	0	H	StockRepurchasedAndRetiredDuringPeriodValue	us-gaap/2023	Repurchase of common stock	0
+0001493152-24-003532	5	12	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003532	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-003532	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003532	6	3	CF	0	H	AdjustmentForAmortization	us-gaap/2023	Amortization	0
+0001493152-24-003532	6	10	CF	0	H	IncreaseDecreaseInInvestorPayable	0001493152-24-003532	Change in investor payable	0
+0001493152-24-003532	6	11	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-003532	6	13	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-003532	6	23	CF	0	H	IncomeTaxesPaidNet	us-gaap/2023	Income taxes	0
+0001493152-24-003535	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-003535	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-003535	2	14	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-003535	2	23	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-003535	2	27	BS	0	H	AdditionalPaidInCapital	us-gaap/2023	Additional paid in capital	0
+0001493152-24-003535	2	29	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-003535	2	30	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-003535	4	2	IS	0	H	LaborAndRelatedExpense	us-gaap/2023	Officer compensation and wage expense  related party	0
+0001493152-24-003535	4	4	IS	0	H	OtherCostAndExpenseOperating	us-gaap/2023	Prototype costs and consulting expense  related party	0
+0001493152-24-003535	4	9	IS	0	H	IncomeTaxExpenseBenefit	us-gaap/2023	Provision for income tax	0
+0001493152-24-003535	4	10	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003535	4	11	IS	0	H	EarningsPerShareBasic	us-gaap/2023	Basic loss per share	0
+0001493152-24-003535	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-003535	4	14	IS	0	H	WeightedAverageNumberOfDilutedSharesOutstanding	us-gaap/2023	Weighted average common shares outstanding - diluted	0
+0001493152-24-003535	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-003535	5	12	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003535	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-003535	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-003535	6	3	CF	0	H	AdjustmentForAmortization	us-gaap/2023	Amortization	0
+0001493152-24-003535	6	11	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-003535	6	13	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-003535	6	16	CF	0	H	ProceedsFromRelatedPartyDebt	us-gaap/2023	Loan proceeds - related party	0
+0001493152-24-003535	6	17	CF	0	H	NetCashProvidedByUsedInFinancingActivities	us-gaap/2023	Net Cash Provided by Financing Activities	0
+0001493152-24-004215	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-004215	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-004215	2	16	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-004215	2	25	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-004215	2	29	BS	0	H	AdditionalPaidInCapital	us-gaap/2023	Additional paid in capital	0
+0001493152-24-004215	2	31	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-004215	2	32	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-004215	3	1	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value	0
+0001493152-24-004215	3	2	BS	1	H	CommonStockSharesAuthorized	us-gaap/2023	Common stock, shares authorized	0
+0001493152-24-004215	4	6	IS	0	H	DepreciationAndAmortization	us-gaap/2023	Amortization and depreciation expense	0
+0001493152-24-004215	4	11	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-004215	4	13	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-004215	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-004215	5	12	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-004215	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-004215	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-004215	6	6	CF	0	H	IncreaseDecreaseInPrepaidExpense	us-gaap/2023	Change in prepaid expense	1
+0001493152-24-004215	6	7	CF	0	H	IncreaseDecreaseInOtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	Change in accounts payable and accrued expense - other	0
+0001493152-24-004215	6	9	CF	0	H	IncreaseDecreaseInOtherAccruedLiabilities	us-gaap/2023	Change in accrued expense  related party	0
+0001493152-24-004215	6	11	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-004215	6	13	CF	0	H	PaymentsToDevelopSoftware	us-gaap/2023	Capitalized internal use software  related party	1
+0001493152-24-004215	6	14	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-004215	6	26	CF	0	H	InterestPaidNet	us-gaap/2023	Interest	0
+0001493152-24-004215	6	30	CF	0	H	CapitalizedServicesProtopodCost	0001493152-24-004215	Capitalized services - Proto-pod costs  non-related party	0
+0001493152-24-004578	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-004578	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-004578	2	12	BS	0	H	OtherAssetsNoncurrent	us-gaap/2023	Internal use software	0
+0001493152-24-004578	2	14	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-004578	2	22	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-004578	2	28	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-004578	2	29	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-004578	3	1	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value	0
+0001493152-24-004578	3	2	BS	1	H	CommonStockSharesAuthorized	us-gaap/2023	Common stock, shares authorized	0
+0001493152-24-004578	4	4	IS	0	H	OtherCostAndExpenseOperating	us-gaap/2023	Prototype costs and consulting expense  related party	0
+0001493152-24-004578	4	5	IS	0	H	DevelopmentCosts	us-gaap/2023	Software development expense  related party	0
+0001493152-24-004578	4	8	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Loss before income tax	1
+0001493152-24-004578	4	10	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-004578	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-004578	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-004578	5	10	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-004578	5	11	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-004578	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-004578	6	5	CF	0	H	IncreaseDecreaseInOtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	Change in accounts payable and accrued expense	0
+0001493152-24-004578	6	8	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-004578	6	10	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-004578	6	13	CF	0	H	ProceedsFromRelatedPartyDebt	us-gaap/2023	Loan proceeds - related party	0
+0001493152-24-004578	6	16	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT BEGINNING OF PERIOD	0
+0001493152-24-004578	6	17	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT END OF PERIOD	0
+0001493152-24-004582	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2022	Cash and cash equivalents	0
+0001493152-24-004582	2	10	BS	0	H	AssetsCurrent	us-gaap/2022	Total Current Assets	0
+0001493152-24-004582	2	14	BS	0	H	Assets	us-gaap/2022	TOTAL ASSETS	0
+0001493152-24-004582	2	17	BS	0	H	AccountsPayableAndOtherAccruedLiabilitiesCurrent	us-gaap/2022	Accounts payable and other accrued expense	0
+0001493152-24-004582	2	23	BS	0	H	Liabilities	us-gaap/2022	TOTAL LIABILITIES	0
+0001493152-24-004582	2	29	BS	0	H	StockholdersEquity	us-gaap/2022	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-004582	2	30	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2022	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-004582	3	1	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2022	Common stock, par value	0
+0001493152-24-004582	3	3	BS	1	H	CommonStockSharesIssued	us-gaap/2022	Common stock, shares issued	0
+0001493152-24-004582	4	2	IS	0	H	LaborAndRelatedExpense	us-gaap/2022	Officer compensation and wage expense  related party	0
+0001493152-24-004582	4	3	IS	0	H	ProfessionalFees	us-gaap/2022	Consulting expense	0
+0001493152-24-004582	4	9	IS	0	H	IncomeTaxExpenseBenefit	us-gaap/2022	Provision for income tax	0
+0001493152-24-004582	4	10	IS	0	H	NetIncomeLoss	us-gaap/2022	Net loss	0
+0001493152-24-004582	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2022	Diluted loss per share	0
+0001493152-24-004582	5	8	EQ	0	H	StockholdersEquity	us-gaap/2022	Balance	0
+0001493152-24-004582	5	10	EQ	0	H	NetIncomeLoss	us-gaap/2022	Net loss	0
+0001493152-24-004582	5	13	EQ	0	H	StockholdersEquity	us-gaap/2022	Balance	0
+0001493152-24-004582	7	2	CF	0	H	NetIncomeLoss	us-gaap/2022	Net loss	0
+0001493152-24-004582	7	6	CF	0	H	IncreaseDecreaseInOtherAccountsPayableAndAccruedLiabilities	us-gaap/2022	Change in accounts payable and accrued expense	0
+0001493152-24-004582	7	9	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2022	Net Cash (Used in) Operating Activities	0
+0001493152-24-004582	7	11	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2022	Capitalized proto-pod costs  related party	1
+0001493152-24-004582	7	18	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect	us-gaap/2022	CHANGE IN CASH	0
+0001493152-24-004582	7	22	CF	0	H	InterestPaidNet	us-gaap/2022	Interest	0
+0001493152-24-004588	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-004588	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-004588	2	11	BS	0	H	OtherInventoryCapitalizedCosts	us-gaap/2023	Proto-Pod capitalized costs, net of reserve for impairment	0
+0001493152-24-004588	2	14	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-004588	2	23	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-004588	2	29	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-004588	2	30	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-004588	3	2	BS	1	H	CommonStockSharesAuthorized	us-gaap/2023	Common stock, shares authorized	0
+0001493152-24-004588	3	7	BS	1	H	PreferredStockSharesIssued	us-gaap/2023	Preferred stock, shares issued	0
+0001493152-24-004588	4	3	IS	0	H	ProfessionalFees	us-gaap/2023	Consulting expense	0
+0001493152-24-004588	4	10	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-004588	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-004588	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-004588	5	10	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-004588	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-004588	7	8	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-004588	7	9	CF	0	H	AssetImpairmentCharges	us-gaap/2023	Impairment of long-lived assets	0
+0001493152-24-004588	7	11	CF	0	H	IncreaseDecreaseInPrepaidExpense	us-gaap/2023	Change in prepaid expense	1
+0001493152-24-004588	7	15	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-004588	7	17	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-004588	7	18	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	Net Cash (Used in) Investing Activities	0
+0001493152-24-004588	7	22	CF	0	H	NetCashProvidedByUsedInFinancingActivities	us-gaap/2023	Net Cash Provided by Financing Activities	0
+0001493152-24-004588	7	30	CF	0	H	NoncashCapitalizedServicesProtopodCostsNonrelatedParty	0001493152-24-004588	Capitalized services - Proto-pod costs  non-related party	0
+0001493152-24-005726	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-005726	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	TOTAL CURRENT ASSETS	0
+0001493152-24-005726	2	11	BS	0	H	PropertyPlantAndEquipmentNet	us-gaap/2023	Building machinery and equipment, net	0
+0001493152-24-005726	2	19	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-005726	2	27	BS	0	H	OperatingLeaseLiabilityCurrent	us-gaap/2023	Lease liability  current portion	0
+0001493152-24-005726	2	28	BS	0	H	LiabilitiesCurrent	us-gaap/2023	TOTAL CURRENT LIABILITIES	0
+0001493152-24-005726	2	31	BS	0	H	LongTermNotesPayable	us-gaap/2023	Note payable  long term	0
+0001493152-24-005726	2	33	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-005726	2	41	BS	0	H	StockholdersEquity	us-gaap/2023	Total Coffee Holding Co., Inc. stockholders equity	0
+0001493152-24-005726	2	43	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	TOTAL EQUITY	0
+0001493152-24-005726	2	44	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY	0
+0001493152-24-005726	3	9	BS	1	H	CommonStockSharesOutstanding	us-gaap/2023	Common stock, shares outstanding	0
+0001493152-24-005726	4	1	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	NET SALES	0
+0001493152-24-005726	4	2	IS	0	H	CostOfRevenue	us-gaap/2023	COST OF SALES	0
+0001493152-24-005726	4	3	IS	0	H	GrossProfit	us-gaap/2023	GROSS PROFIT	0
+0001493152-24-005726	4	9	IS	0	H	OperatingIncomeLoss	us-gaap/2023	(LOSS) FROM OPERATIONS	0
+0001493152-24-005726	4	16	IS	0	H	NonoperatingIncomeExpense	us-gaap/2023	TOTAL	0
+0001493152-24-005726	4	19	IS	0	H	ProfitLoss	us-gaap/2023	NET (LOSS) BEFORE ADJUSTMENT FOR NON-CONTROLLING INTEREST IN SUBSIDIARY	0
+0001493152-24-005726	4	21	IS	0	H	NetIncomeLoss	us-gaap/2023	NET (LOSS) ATTRIBUTABLE TO COFFEE HOLDING CO., INC.	0
+0001493152-24-005726	4	23	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted (loss) per share	0
+0001493152-24-005726	5	10	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0001493152-24-005726	5	17	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005726	5	18	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0001493152-24-005726	6	2	CF	0	H	ProfitLoss	us-gaap/2023	Net (loss)	0
+0001493152-24-005726	6	7	CF	0	H	ShareBasedCompensation	us-gaap/2023	Stock-based compensation	0
+0001493152-24-005726	6	13	CF	0	H	OperatingLeaseRightOfUseAssetAmortizationExpense	us-gaap/2023	Amortization of right of use asset	0
+0001493152-24-005726	6	14	CF	0	H	DeferredIncomeTaxExpenseBenefit	us-gaap/2023	Deferred income taxes	0
+0001493152-24-005726	6	20	CF	0	H	IncreaseDecreaseInDepositsAndOtherAssets	0001493152-24-005726	Deposits and other assets	1
+0001493152-24-005726	6	24	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by (used in) operating activities	0
+0001493152-24-005726	6	26	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of building, machinery and equipment	1
+0001493152-24-005726	6	44	CF	0	H	NoncashOrPartNoncashAcquisitionOtherLiabilitiesAssumed1	us-gaap/2023	Initial recognition of operating lease liabilities	0
+0001493152-24-005797	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-005797	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-005797	2	16	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-005797	2	23	BS	0	H	NotesPayableCurrent	us-gaap/2023	Notes payable	0
+0001493152-24-005797	2	25	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-005797	2	31	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-005797	2	32	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-005797	3	2	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value	0
+0001493152-24-005797	3	3	BS	1	H	CommonStockSharesAuthorized	us-gaap/2023	Common stock, shares authorized	0
+0001493152-24-005797	3	6	BS	1	H	PreferredStockParOrStatedValuePerShare	us-gaap/2023	Preferred stock, par value	0
+0001493152-24-005797	4	11	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005797	4	13	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-005797	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance, value	0
+0001493152-24-005797	5	10	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005797	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance, value	0
+0001493152-24-005797	6	2	EQ	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock for cash, par value	0
+0001493152-24-005797	7	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005797	7	5	CF	0	H	IncreaseDecreaseInPrepaidExpense	us-gaap/2023	Change in prepaid expense	1
+0001493152-24-005797	7	8	CF	0	H	IncreaseDecreaseInInvestorPayable	0001493152-24-005797	Change in accrued expense  related party	0
+0001493152-24-005797	7	9	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-005797	7	11	CF	0	H	PaymentsToDevelopSoftware	us-gaap/2023	Capitalized internal use software  related party	1
+0001493152-24-005797	7	12	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-005797	7	17	CF	0	H	RepaymentsOfRelatedPartyDebt	us-gaap/2023	Loan payments  related party	1
+0001493152-24-005797	7	21	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT BEGINNING OF PERIOD	0
+0001493152-24-005797	7	22	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT END OF PERIOD	0
+0001493152-24-005951	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-005951	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-005951	2	13	BS	0	H	FiniteLivedIntangibleAssetsNet	us-gaap/2023	Intangible asset	0
+0001493152-24-005951	2	14	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-005951	2	21	BS	0	H	NotesPayableCurrent	us-gaap/2023	Notes payable	0
+0001493152-24-005951	2	22	BS	0	H	InvestorStockPayableCurrent	0001493152-24-005951	Investor stock payable	0
+0001493152-24-005951	2	23	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-005951	2	28	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-005951	2	29	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-005951	3	1	BS	1	H	ImpairmentReserve	0001493152-24-005951	Impairment reserve	0
+0001493152-24-005951	4	5	IS	0	H	DevelopmentCosts	us-gaap/2023	Software development expense  related party	0
+0001493152-24-005951	4	7	IS	0	H	ImpairmentOfIntangibleAssetsFinitelived	us-gaap/2023	Impairment of long-lived assets	0
+0001493152-24-005951	4	8	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Loss before income tax	1
+0001493152-24-005951	4	10	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005951	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-005951	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-005951	5	10	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005951	5	11	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-005951	6	7	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005951	6	11	CF	0	H	IncreaseDecreaseInAccountsPayableRelatedParties	us-gaap/2023	Change in accounts payable  related party	0
+0001493152-24-005951	6	13	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-005951	6	15	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-005951	6	23	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT BEGINNING OF PERIOD	0
+0001493152-24-005951	6	24	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT END OF PERIOD	0
+0001493152-24-005958	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-005958	2	9	BS	0	H	PrepaidExpenseCurrent	us-gaap/2023	Prepaid expense	0
+0001493152-24-005958	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-005958	2	14	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-005958	2	23	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-005958	2	26	BS	0	H	PreferredStockValue	us-gaap/2023	Preferred stock, $0.001 par value; 10,000,000 shares authorized; none issued and outstanding	0
+0001493152-24-005958	2	29	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-005958	2	30	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-005958	3	1	BS	1	H	ImpairmentReserve	0001493152-24-005958	Impairment reserve	0
+0001493152-24-005958	4	4	IS	0	H	LegalFees	us-gaap/2023	Legal and accounting expense	0
+0001493152-24-005958	4	6	IS	0	H	OtherGeneralAndAdministrativeExpense	us-gaap/2023	Administration expense and other	0
+0001493152-24-005958	4	9	IS	0	H	IncomeTaxExpenseBenefit	us-gaap/2023	Provision for income tax	0
+0001493152-24-005958	4	10	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005958	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-005958	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-005958	5	12	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005958	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-005958	7	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005958	7	5	CF	0	H	IncreaseDecreaseInPrepaidExpense	us-gaap/2023	Change in prepaid expense	1
+0001493152-24-005958	7	9	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-005958	7	11	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-005958	7	20	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT BEGINNING OF PERIOD	0
+0001493152-24-005958	7	21	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT END OF PERIOD	0
+0001493152-24-005958	7	27	CF	0	H	OtherSignificantNoncashTransactionValueOfConsiderationGiven1	us-gaap/2023	Capitalized services - Internal use software  related party	0
+0001493152-24-005960	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-005960	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001493152-24-005960	2	12	BS	0	H	OtherAssetsNoncurrent	us-gaap/2023	Internal use software	0
+0001493152-24-005960	2	14	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-005960	2	22	BS	0	H	InvestorStockPayableCurrent	0001493152-24-005960	Investor stock payable	0
+0001493152-24-005960	2	23	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-005960	2	29	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-005960	2	30	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY (DEFICIT)	0
+0001493152-24-005960	3	2	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value	0
+0001493152-24-005960	4	3	IS	0	H	ProfessionalFees	us-gaap/2023	Consulting expense	0
+0001493152-24-005960	4	9	IS	0	H	IncomeTaxExpenseBenefit	us-gaap/2023	Provision for income tax	0
+0001493152-24-005960	4	10	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005960	4	12	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted loss per share	0
+0001493152-24-005960	5	8	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-005960	5	12	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005960	5	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-005960	6	2	EQ	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value	0
+0001493152-24-005960	7	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001493152-24-005960	7	5	CF	0	H	IncreaseDecreaseInPrepaidExpense	us-gaap/2023	Change in prepaid expense	1
+0001493152-24-005960	7	6	CF	0	H	IncreaseDecreaseInOtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	Change in accounts payable and accrued expense	0
+0001493152-24-005960	7	9	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net Cash (Used in) Operating Activities	0
+0001493152-24-005960	7	11	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capitalized proto-pod costs  related party	1
+0001493152-24-005960	7	19	CF	0	H	NetCashProvidedByUsedInFinancingActivities	us-gaap/2023	Net Cash Provided by Financing Activities	0
+0001493152-24-005960	7	20	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect	us-gaap/2023	CHANGE IN CASH	0
+0001493152-24-005960	7	21	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT BEGINNING OF PERIOD	0
+0001493152-24-005960	7	22	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	CASH AT END OF PERIOD	0
+0001493152-24-007973	2	6	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001493152-24-007973	2	11	BS	0	H	OperatingLeaseRightOfUseAsset	us-gaap/2023	Operating lease right of use asset	0
+0001493152-24-007973	2	14	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001493152-24-007973	2	24	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001493152-24-007973	2	30	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001493152-24-007973	2	38	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders deficit	0
+0001493152-24-007973	2	39	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders deficit	0
+0001493152-24-007973	4	8	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Total revenue	0
+0001493152-24-007973	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of service	1
+0001493152-24-007973	4	16	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Net operating income (loss)	0
+0001493152-24-007973	4	24	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Income (loss) before income taxes	0
+0001493152-24-007973	4	26	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income (loss)	0
+0001493152-24-007973	4	35	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Net income (loss) per common share  diluted	0
+0001493152-24-007973	4	36	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Weighted average number of shares outstanding during the year  basic	0
+0001493152-24-007973	5	9	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-007973	5	12	EQ	0	H	OtherComprehensiveIncomeDefinedBenefitPlansNetUnamortizedGainLossArisingDuringPeriodNetOfTax	us-gaap/2023	Actuarial losses on pension plan	0
+0001493152-24-007973	5	20	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net income(loss)	0
+0001493152-24-007973	5	25	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-007973	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net income (loss)	0
+0001493152-24-007973	6	23	CF	0	H	IncreaseDecreaseInOtherCurrentLiabilities	us-gaap/2023	Operating lease liabilities	0
+0001493152-24-007973	6	25	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001493152-24-007973	6	27	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property and equipment	1
+0001493152-24-007973	6	33	CF	0	H	ProceedsFromIssuanceOfLongTermDebt	us-gaap/2023	Proceeds from issuance of long-term debt	0
+0001493152-24-007973	6	35	CF	0	H	ProceedsFromWarrantExercises	us-gaap/2023	Proceeds from exercise of warrants	0
+0001493152-24-007973	6	36	CF	0	H	RepaymentsOfLongTermDebt	us-gaap/2023	Repayments of revolver and long-term debt, including exit premium	1
+0001493152-24-007973	6	50	CF	0	H	AdditionalPaidInCapitalFromNetSettlement	0001493152-24-007973	Additional paid in capital from net settlement of RSUs	1
+0001493152-24-007973	6	51	CF	0	H	RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability	us-gaap/2023	Lease liabilities arising from obtaining right of use assets	1
+0001493152-24-007974	2	6	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001493152-24-007974	2	10	BS	0	H	Goodwill	us-gaap/2023	Goodwill	0
+0001493152-24-007974	2	14	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001493152-24-007974	2	23	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001493152-24-007974	2	29	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001493152-24-007974	2	37	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders deficit	0
+0001493152-24-007974	2	38	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders deficit	0
+0001493152-24-007974	4	8	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Total revenue	0
+0001493152-24-007974	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of service	1
+0001493152-24-007974	4	13	IS	0	H	BusinessCombinationIntegrationRelatedCosts	us-gaap/2023	Acquisition and integration related transaction expenses	1
+0001493152-24-007974	4	14	IS	0	H	DepreciationAndAmortization	us-gaap/2023	Depreciation and amortization	1
+0001493152-24-007974	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Net operating income	0
+0001493152-24-007974	4	19	IS	0	H	OtherNonoperatingIncomeExpense	us-gaap/2023	Other finance income	0
+0001493152-24-007974	4	23	IS	0	H	NetIncomeLoss	us-gaap/2023	Net (loss) income	0
+0001493152-24-007974	4	31	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Net income (loss) per common share - diluted	0
+0001493152-24-007974	5	9	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-007974	5	16	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	Stock-based compensation expense	0
+0001493152-24-007974	5	17	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net income (loss)	0
+0001493152-24-007974	5	18	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-007974	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net (loss) income	0
+0001493152-24-007974	6	4	CF	0	H	DepreciationAndAmortization	us-gaap/2023	Depreciation and amortization	0
+0001493152-24-007974	6	16	CF	0	H	IncreaseDecreaseInAccountsPayable	us-gaap/2023	Accounts payable	0
+0001493152-24-007974	6	21	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001493152-24-007974	6	23	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property and equipment	1
+0001493152-24-007974	6	27	CF	0	H	PaymentsToAcquireSoftware	us-gaap/2023	Purchases of capital software	1
+0001493152-24-007974	6	28	CF	0	H	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	Net cash used in investing activities	0
+0001493152-24-007974	6	34	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	Cash, beginning of period	0
+0001493152-24-007974	6	35	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	Cash, end of period	0
+0001493152-24-007974	6	42	CF	0	H	PropertyAndEquipmentTransferredToInventory	0001493152-24-007974	Property and equipment transferred to inventory	0
+0001493152-24-007976	2	6	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001493152-24-007976	2	14	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001493152-24-007976	2	17	BS	0	H	AccountsPayableAndAccruedLiabilitiesCurrent	us-gaap/2023	Accounts payable and accrued expenses	0
+0001493152-24-007976	2	22	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001493152-24-007976	2	28	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001493152-24-007976	2	36	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders deficit	0
+0001493152-24-007976	2	37	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders deficit	0
+0001493152-24-007976	4	8	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Total revenue	0
+0001493152-24-007976	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of service	1
+0001493152-24-007976	4	12	IS	0	H	GeneralAndAdministrativeExpense	us-gaap/2023	Selling, general and administrative expenses	1
+0001493152-24-007976	4	13	IS	0	H	BusinessCombinationIntegrationRelatedCosts	us-gaap/2023	Acquisition and integration related transaction expenses	1
+0001493152-24-007976	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Net operating income	0
+0001493152-24-007976	4	18	IS	0	H	GainLossOnSaleOfBusiness	us-gaap/2023	Gain on disposal of business	0
+0001493152-24-007976	4	19	IS	0	H	OtherNonoperatingIncomeExpense	us-gaap/2023	Other finance income	0
+0001493152-24-007976	4	23	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001493152-24-007976	4	26	IS	0	H	OtherComprehensiveIncomeLossCashFlowHedgeGainLossReclassificationTax	us-gaap/2023	Reclassification of loss on hedging instrument to comprehensive income	0
+0001493152-24-007976	4	31	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Net income per common share - diluted	0
+0001493152-24-007976	5	9	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-007976	5	16	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	Stock-based compensation expense	0
+0001493152-24-007976	5	17	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net income (loss)	0
+0001493152-24-007976	5	20	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-007976	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001493152-24-007976	6	13	CF	0	H	IncreaseDecreaseInInventories	us-gaap/2023	Inventory	1
+0001493152-24-007976	6	20	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001493152-24-007976	6	22	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property and equipment	1
+0001493152-24-007976	6	34	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	Cash, beginning of period	0
+0001493152-24-007976	6	35	CF	0	H	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	Cash, end of period	0
+0001493152-24-007976	6	38	CF	0	H	IncomeTaxesPaidNet	us-gaap/2023	Cash paid during the period for income taxes	0
+0001493152-24-007977	2	6	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001493152-24-007977	2	9	BS	0	H	OtherIntangibleAssetsNet	us-gaap/2023	Other acquired intangible assets subject to amortization, net	0
+0001493152-24-007977	2	14	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001493152-24-007977	2	19	BS	0	H	ContractWithCustomerLiabilityCurrent	us-gaap/2023	Deferred revenue, current	0
+0001493152-24-007977	2	22	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001493152-24-007977	2	28	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001493152-24-007977	2	31	BS	0	H	PreferredStockValue	us-gaap/2023	Preferred stock; $0.0001 par value; 1,000,000 shares authorized	0
+0001493152-24-007977	2	36	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders deficit	0
+0001493152-24-007977	2	37	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders deficit	0
+0001493152-24-007977	4	8	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Total revenue	0
+0001493152-24-007977	4	10	IS	0	H	CostOfGoodsAndServicesSold	us-gaap/2023	Cost of service	1
+0001493152-24-007977	4	11	IS	0	H	CostOfProductSales	0001493152-24-007977	Cost of product sales	1
+0001493152-24-007977	4	15	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Net operating income	0
+0001493152-24-007977	4	22	IS	0	H	IncomeTaxExpenseBenefit	us-gaap/2023	Income tax expense	1
+0001493152-24-007977	4	23	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001493152-24-007977	4	25	IS	0	H	OtherComprehensiveIncomeForeignCurrencyTransactionAndTranslationAdjustmentNetOfTaxPortionAttributableToParent	us-gaap/2023	Foreign currency translation gain (loss)	0
+0001493152-24-007977	4	31	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Net income per common share  diluted	0
+0001493152-24-007977	5	9	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-007977	5	11	EQ	0	H	OtherComprehensiveIncomeForeignCurrencyTransactionAndTranslationAdjustmentNetOfTaxPortionAttributableToParent	us-gaap/2023	Foreign currency translation adjustments	0
+0001493152-24-007977	5	16	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	Stock-based compensation expense	0
+0001493152-24-007977	5	17	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net income (loss)	0
+0001493152-24-007977	5	20	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001493152-24-007977	6	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001493152-24-007977	6	5	CF	0	H	OperatingLeaseRightOfUseAssetAmortizationExpense	us-gaap/2023	Amortization of right of use asset	0
+0001493152-24-007977	6	14	CF	0	H	IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets	us-gaap/2023	Prepaid expenses and other assets	1
+0001493152-24-007977	6	20	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001493152-24-007977	6	22	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property and equipment	1
+0001493152-24-007977	6	44	CF	0	H	AdditionalPaidInCapitalFromNetSettlement	0001493152-24-007977	Additional paid in capital from net settlement of RSUs	0
+0001493152-24-010340	2	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-010340	2	10	BS	0	H	AssetsCurrent	us-gaap/2023	TOTAL CURRENT ASSETS	0
+0001493152-24-010340	2	12	BS	0	H	FiniteLivedIntangibleAssetsNet	us-gaap/2023	Customer list and relationships, net of accumulated amortization of $318,008 and $310,383 for 2024 and 2023, respectively	0
+0001493152-24-010340	2	15	BS	0	H	OperatingLeaseRightOfUseAsset	us-gaap/2023	Right of use asset	0
+0001493152-24-010340	2	18	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001493152-24-010340	2	24	BS	0	H	NotesPayableCurrent	us-gaap/2023	Note payable  current portion	0
+0001493152-24-010340	2	25	BS	0	H	OperatingLeaseLiabilityCurrent	us-gaap/2023	Lease liability  current portion	0
+0001493152-24-010340	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2023	TOTAL CURRENT LIABILITIES	0
+0001493152-24-010340	2	30	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001493152-24-010340	2	39	BS	0	H	StockholdersEquity	us-gaap/2023	Total Coffee Holding Co., Inc. Stockholders Equity	0
+0001493152-24-010340	2	41	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	TOTAL EQUITY	0
+0001493152-24-010340	2	42	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND STOCKHOLDERS EQUITY	0
+0001493152-24-010340	3	9	BS	1	H	CommonStockSharesOutstanding	us-gaap/2023	Common stock, shares outstanding	0
+0001493152-24-010340	4	1	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	NET SALES	0
+0001493152-24-010340	4	2	IS	0	H	CostOfRevenue	us-gaap/2023	COST OF SALES	0
+0001493152-24-010340	4	3	IS	0	H	GrossProfit	us-gaap/2023	GROSS PROFIT	0
+0001493152-24-010340	4	8	IS	0	H	OperatingIncomeLoss	us-gaap/2023	INCOME (LOSS) FROM OPERATIONS	0
+0001493152-24-010340	4	12	IS	0	H	OtherNonoperatingIncome	us-gaap/2023	Other income	0
+0001493152-24-010340	4	13	IS	0	H	InterestExpense	us-gaap/2023	Interest expense	1
+0001493152-24-010340	4	17	IS	0	H	ProfitLoss	us-gaap/2023	NET INCOME (LOSS) BEFORE ADJUSTMENT FOR NON-CONTROLLING INTEREST IN SUBSIDIARY	0
+0001493152-24-010340	4	19	IS	0	H	NetIncomeLoss	us-gaap/2023	NET INCOME (LOSS) ATTRIBUTABLE TO COFFEE HOLDING CO., INC.	0
+0001493152-24-010340	4	21	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted (loss) income earnings per share	0
+0001493152-24-010340	5	10	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0001493152-24-010340	5	12	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net income (loss)	0
+0001493152-24-010340	5	13	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0001493152-24-010340	6	2	CF	0	H	ProfitLoss	us-gaap/2023	Net income (loss)	0
+0001493152-24-010340	6	8	CF	0	H	DeferredIncomeTaxExpenseBenefit	us-gaap/2023	Deferred income taxes	0
+0001493152-24-010340	6	12	CF	0	H	IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets	us-gaap/2023	Prepaid expenses and other current assets	1
+0001493152-24-010340	6	16	CF	0	H	IncreaseDecreaseInAccountsPayableAndAccruedLiabilities	us-gaap/2023	Accounts payable and accrued expenses	0
+0001493152-24-010340	6	17	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001493152-24-010340	6	19	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of machinery and equipment	1
+0001493152-24-011539	2	12	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001493152-24-011539	2	16	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001493152-24-011539	2	19	BS	0	H	OperatingLeaseRightOfUseAsset	us-gaap/2023	Right of use assets - operating leases, net	0
+0001493152-24-011539	2	21	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001493152-24-011539	2	24	BS	0	H	AccountsPayableAndAccruedLiabilitiesCurrent	us-gaap/2023	Accounts payable and accrued expenses	0
+0001493152-24-011539	2	29	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001493152-24-011539	2	30	BS	0	H	ConvertibleDebtNoncurrent	us-gaap/2023	Convertible Debt	0
+0001493152-24-011539	2	34	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001493152-24-011539	2	41	BS	0	H	StockholdersEquity	us-gaap/2023	Total Atlas Lithium Co. stockholders equity	0
+0001493152-24-011539	2	43	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Total stockholders equity	0
+0001493152-24-011539	2	44	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders equity	0
+0001493152-24-011539	3	11	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value	0
+0001493152-24-011539	4	1	IS	0	H	Revenues	us-gaap/2023	Revenue	0
+0001493152-24-011539	4	2	IS	0	H	CostOfRevenue	us-gaap/2023	Cost of revenue	0
+0001493152-24-011539	4	3	IS	0	H	GrossProfit	us-gaap/2023	Gross loss	0
+0001493152-24-011539	4	10	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Loss from operations	0
+0001493152-24-011539	4	14	IS	0	H	FinanceCostsRevenue	0001493152-24-011539	Finance costs (revenue)	0
+0001493152-24-011539	4	16	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Loss before provision for income taxes	0
+0001493152-24-011539	4	17	IS	0	H	ProfitLoss	us-gaap/2023	Net loss	0
+0001493152-24-011539	4	19	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss attributable to Atlas Lithium Corporation stockholders	0
+0001493152-24-011539	4	22	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Net loss per share attributable to Atlas Lithium Corporation common stockholders diluted	0
+0001493152-24-011539	4	24	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Basic	0
+0001493152-24-011539	5	15	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0001493152-24-011539	5	28	EQ	0	H	ProfitLoss	us-gaap/2023	Net loss	0
+0001493152-24-011539	5	35	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Balance	0
+0001493152-24-011539	6	2	CF	0	H	ProfitLoss	us-gaap/2023	Net loss	0
+0001493152-24-011539	6	4	CF	0	H	AllocatedShareBasedCompensationExpense	us-gaap/2023	Stock based compensation and services	0
+0001493152-24-011539	6	14	CF	0	H	IncreaseDecreaseInIncomeTaxesReceivable	us-gaap/2023	Taxes recoverable	1
+0001493152-24-011539	6	19	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided (used) by operating activities	0
+0001493152-24-011539	6	21	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Acquisition of capital assets	1
+0001493152-24-011539	6	22	CF	0	H	PaymentsToAcquireIntangibleAssets	us-gaap/2023	Increase in intangible assets	1
+0001558370-24-003234	2	8	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001558370-24-003234	2	14	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001558370-24-003234	2	18	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001558370-24-003234	2	26	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total current liabilities	0
+0001558370-24-003234	2	31	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001558370-24-003234	2	32	BS	0	H	CommitmentsAndContingencies	us-gaap/2023	Commitments and contingencies (Note 21)	0
+0001558370-24-003234	2	36	BS	0	H	AdditionalPaidInCapitalCommonStock	us-gaap/2023	Additional paid-in capital	0
+0001558370-24-003234	2	39	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders' equity	0
+0001558370-24-003234	2	40	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and stockholders' equity	0
+0001558370-24-003234	3	4	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value per share (in dollars per share)	0
+0001558370-24-003234	3	5	BS	1	H	CommonStockSharesAuthorized	us-gaap/2023	Common stock, shares authorized	0
+0001558370-24-003234	4	2	IS	0	H	CostOfRevenue	us-gaap/2023	Cost of revenue	0
+0001558370-24-003234	4	3	IS	0	H	GrossProfit	us-gaap/2023	Total gross profit	0
+0001558370-24-003234	4	10	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Loss from operations	0
+0001558370-24-003234	4	13	IS	0	H	InvestmentIncomeInterest	us-gaap/2023	Interest income	0
+0001558370-24-003234	4	18	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Net loss before provision for income taxes	0
+0001558370-24-003234	4	20	IS	0	H	NetIncomeLoss	us-gaap/2023	Net loss	0
+0001558370-24-003234	4	22	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Net loss per share attributable to common stockholders-diluted (in $ per share)	0
+0001558370-24-003234	4	23	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Weighted average shares used in computing net loss per share attributable to common stockholders - basic (in shares)	0
+0001558370-24-003234	5	1	CI	0	H	NetIncomeLoss	us-gaap/2023	Net Income (Loss)	0
+0001558370-24-003234	6	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Beginning balance	0
+0001558370-24-003234	6	26	EQ	0	H	AdjustmentsToAdditionalPaidInCapitalSettlementOfTheFirstTrancheOfForwardContract	0001558370-24-003234	Settlement of the first tranche of forward contract	1
+0001558370-24-003234	6	34	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net Income (Loss)	0
+0001558370-24-003234	6	35	EQ	0	H	StockholdersEquity	us-gaap/2023	Ending balance	0
+0001558370-24-003234	7	2	CF	0	H	ProfitLoss	us-gaap/2023	Net loss	0
+0001558370-24-003234	7	19	CF	0	H	IncreaseDecreaseInAccruedExpensesAndOtherCurrentLiabilities	0001558370-24-003234	Accrued expenses and operating lease liabilities	0
+0001558370-24-003234	7	20	CF	0	H	IncreaseDecreaseInOtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	Other liabilities	0
+0001558370-24-003234	7	21	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash used in operating activities	0
+0001558370-24-003234	7	23	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchases of property and equipment	1
+0001628280-24-005761	3	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001628280-24-005761	3	5	BS	0	H	OtherAssetsCurrent	us-gaap/2023	Other current assets	0
+0001628280-24-005761	3	6	BS	0	H	AssetsCurrent	us-gaap/2023	Total current assets	0
+0001628280-24-005761	3	8	BS	0	H	EquityMethodInvestments	us-gaap/2023	Investment in affiliates	0
+0001628280-24-005761	3	10	BS	0	H	OtherAssetsNoncurrent	us-gaap/2023	Other non-current assets	0
+0001628280-24-005761	3	11	BS	0	H	Assets	us-gaap/2023	Total Assets	0
+0001628280-24-005761	3	21	BS	0	H	StockholdersEquity	us-gaap/2023	Total stockholders equity	0
+0001628280-24-005761	3	22	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total Liabilities and Stockholders Equity	0
+0001628280-24-005761	4	1	BS	1	H	CommonStockParOrStatedValuePerShare	us-gaap/2023	Common stock, par value (in dollars per share)	0
+0001628280-24-005761	5	10	IS	0	H	InvestmentIncomeInterest	us-gaap/2023	Interest income	0
+0001628280-24-005761	5	12	IS	0	H	NonoperatingIncomeExpense	us-gaap/2023	Total net other income	0
+0001628280-24-005761	5	13	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Income before taxes	0
+0001628280-24-005761	5	15	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001628280-24-005761	5	19	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted (in dollars per share)	0
+0001628280-24-005761	5	21	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Basic (in shares)	0
+0001628280-24-005761	6	14	EQ	0	H	StockholdersEquity	us-gaap/2023	Equity, attributable to parent, beginning balance	0
+0001628280-24-005761	6	17	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001628280-24-005761	6	19	EQ	0	H	StockholdersEquity	us-gaap/2023	Equity, attributable to parent, ending balance	0
+0001628280-24-005761	7	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001628280-24-005761	7	5	CF	0	H	ShareBasedCompensation	us-gaap/2023	Stock-based compensation expense	0
+0001628280-24-005761	7	11	CF	0	H	IncreaseDecreaseInDueFromRelatedPartiesCurrent	us-gaap/2023	Receivables from related-parties	1
+0001628280-24-005761	7	14	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash (used) provided by operating activities	0
+0001628280-24-005761	7	16	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchase of property, plant and equipment	1
+0001632127-24-000027	3	3	BS	0	H	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	Cash and cash equivalents	0
+0001632127-24-000027	3	6	BS	0	H	AssetsCurrent	us-gaap/2023	Total Current Assets	0
+0001632127-24-000027	3	12	BS	0	H	Assets	us-gaap/2023	Total Assets	0
+0001632127-24-000027	3	17	BS	0	H	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2023	Current portion of long-term debt	0
+0001632127-24-000027	3	18	BS	0	H	LiabilitiesCurrent	us-gaap/2023	Total Current Liabilities	0
+0001632127-24-000027	3	22	BS	0	H	Liabilities	us-gaap/2023	Total Liabilities	0
+0001632127-24-000027	3	30	BS	0	H	TreasuryStockCommonValue	us-gaap/2023	Treasury stock, at cost (558,412 and 409,388 shares held as of December 31, 2023 and 2022, respectively)	1
+0001632127-24-000027	3	31	BS	0	H	StockholdersEquity	us-gaap/2023	Total Stockholders' Equity	0
+0001632127-24-000027	3	32	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total Liabilities and Stockholders' Equity	0
+0001632127-24-000027	5	4	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2023	Selling, general and administrative	0
+0001632127-24-000027	5	9	IS	0	H	OperatingIncomeLoss	us-gaap/2023	Income from operations	0
+0001632127-24-000027	5	16	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001632127-24-000027	5	19	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted (in dollars per share)	0
+0001632127-24-000027	5	21	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Basic (in shares)	0
+0001632127-24-000027	5	23	IS	0	H	OtherComprehensiveIncomeLossDeferredGainLossOnCashFlowHedgesAndOtherNetOfTax	0001632127-24-000027	Unrealized gain (loss) on cash flow hedges and other, net of tax	0
+0001632127-24-000027	6	12	EQ	0	H	StockholdersEquity	us-gaap/2023	Beginning balance	0
+0001632127-24-000027	6	13	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001632127-24-000027	6	14	EQ	0	H	OtherComprehensiveIncomeLossDeferredGainLossOnCashFlowHedgesAndOtherNetOfTax	0001632127-24-000027	Unrealized gain (loss) on cash flow hedges and other, net of tax	0
+0001632127-24-000027	6	20	EQ	0	H	AdjustmentsRelatedToTaxWithholdingForShareBasedCompensation	us-gaap/2023	Withholding tax for equity awards	1
+0001632127-24-000027	6	23	EQ	0	H	StockholdersEquity	us-gaap/2023	Ending balance	0
+0001632127-24-000027	8	2	CF	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001632127-24-000027	8	5	CF	0	H	AmortizationOfFinancingCostsAndDiscounts	us-gaap/2023	Non-cash interest expense, net	0
+0001632127-24-000027	8	8	CF	0	H	IncreaseDecreaseInDeferredIncomeTaxes	us-gaap/2023	Change in deferred income taxes	1
+0001632127-24-000027	8	20	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001632127-24-000027	8	26	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Capital expenditures	1
+0001632127-24-000027	8	33	CF	0	H	ProceedsFromIssuanceOfLongTermDebt	us-gaap/2023	Proceeds from long-term debt borrowings	0
+0001632127-24-000027	8	35	CF	0	H	RepaymentsOfLongTermDebt	us-gaap/2023	Payments on long-term debt	1
+0001680873-24-000010	3	16	BS	0	H	AssetsCurrent	us-gaap/2023	TOTAL CURRENT ASSETS	0
+0001680873-24-000010	3	19	BS	0	H	EquityMethodInvestments	us-gaap/2023	Long-term investments	0
+0001680873-24-000010	3	24	BS	0	H	Assets	us-gaap/2023	TOTAL ASSETS	0
+0001680873-24-000010	3	28	BS	0	H	LinesOfCreditCurrent	us-gaap/2023	Line of credit	0
+0001680873-24-000010	3	34	BS	0	H	LiabilitiesCurrent	us-gaap/2023	TOTAL CURRENT LIABILITIES	0
+0001680873-24-000010	3	40	BS	0	H	Liabilities	us-gaap/2023	TOTAL LIABILITIES	0
+0001680873-24-000010	3	48	BS	0	H	StockholdersEquity	us-gaap/2023	TOTAL SHAREHOLDERS EQUITY ATTRIBUTABLE TO HF FOODS GROUP INC.	0
+0001680873-24-000010	3	50	BS	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	TOTAL SHAREHOLDERS EQUITY	0
+0001680873-24-000010	3	51	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	TOTAL LIABILITIES AND SHAREHOLDERS EQUITY	0
+0001680873-24-000010	5	7	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	TOTAL NET REVENUE	0
+0001680873-24-000010	5	8	IS	0	H	CostOfRevenue	us-gaap/2023	TOTAL COST OF REVENUE	0
+0001680873-24-000010	5	9	IS	0	H	GrossProfit	us-gaap/2023	GROSS PROFIT	0
+0001680873-24-000010	5	10	IS	0	H	SellingGeneralAndAdministrativeExpense	us-gaap/2023	Distribution, selling and administrative expenses	0
+0001680873-24-000010	5	11	IS	0	H	OperatingIncomeLoss	us-gaap/2023	INCOME FROM OPERATIONS	0
+0001680873-24-000010	5	17	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	(LOSS) INCOME BEFORE INCOME TAXES	0
+0001680873-24-000010	5	19	IS	0	H	ProfitLoss	us-gaap/2023	NET (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME	0
+0001680873-24-000010	5	21	IS	0	H	NetIncomeLoss	us-gaap/2023	NET (LOSS) INCOME AND COMPREHENSIVE (LOSS) INCOME ATTRIBUTABLE TO HF FOODS GROUP INC.	0
+0001680873-24-000010	5	23	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	(LOSS) EARNINGS PER COMMON SHARE - DILUTED (in USD per share)	0
+0001680873-24-000010	5	24	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	WEIGHTED AVERAGE SHARES - BASIC (in shares)	0
+0001680873-24-000010	6	9	CF	0	H	ProfitLoss	us-gaap/2023	Net (loss) income	0
+0001680873-24-000010	6	16	CF	0	H	ProvisionForDoubtfulAccounts	us-gaap/2023	Provision for credit losses	0
+0001680873-24-000010	6	34	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001680873-24-000010	6	36	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchase of property and equipment	1
+0001680873-24-000010	6	41	CF	0	H	GainLossFromSettlementOfDerivativeInstrument	0001680873-24-000010	Settlement of interest rate swap contracts	1
+0001680873-24-000010	6	46	CF	0	H	ProceedsFromLinesOfCredit	us-gaap/2023	Proceeds from line of credit	0
+0001680873-24-000010	6	48	CF	0	H	ProceedsFromIssuanceOfLongTermDebt	us-gaap/2023	Proceeds from long-term debt	0
+0001680873-24-000010	6	54	CF	0	H	PaymentsOfCapitalDistribution	us-gaap/2023	Cash distribution to shareholders	1
+0001680873-24-000010	7	17	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Beginning balance	0
+0001680873-24-000010	7	19	EQ	0	H	ProfitLoss	us-gaap/2023	Net income	0
+0001680873-24-000010	7	33	EQ	0	H	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	Ending balance	0
+0001730984-24-000028	2	16	BS	0	H	CashSurrenderValueOfLifeInsurance	us-gaap/2023	"Cash surrender value of bank owned life insurance (""BOLI"") policies, net"	0
+0001730984-24-000028	2	20	BS	0	H	Assets	us-gaap/2023	Total assets	0
+0001730984-24-000028	2	28	BS	0	H	Liabilities	us-gaap/2023	Total liabilities	0
+0001730984-24-000028	2	33	BS	0	H	AdditionalPaidInCapitalCommonStock	us-gaap/2023	Additional paid in capital	0
+0001730984-24-000028	2	36	BS	0	H	StockholdersEquity	us-gaap/2023	Total shareholders' equity	0
+0001730984-24-000028	2	37	BS	0	H	LiabilitiesAndStockholdersEquity	us-gaap/2023	Total liabilities and shareholders' equity	0
+0001730984-24-000028	4	20	IS	0	H	InterestIncomeExpenseNet	us-gaap/2023	Net interest income	0
+0001730984-24-000028	4	26	IS	0	H	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	Service charges and other fees	0
+0001730984-24-000028	4	38	IS	0	H	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	Income before provision for income taxes	0
+0001730984-24-000028	4	40	IS	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001730984-24-000028	4	43	IS	0	H	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	Weighted average common shares outstanding (in shares)	0
+0001730984-24-000028	4	44	IS	0	H	EarningsPerShareDiluted	us-gaap/2023	Diluted earnings per common share (in dollars per share)	0
+0001730984-24-000028	5	2	CI	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001730984-24-000028	6	13	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001730984-24-000028	6	15	EQ	0	H	NetIncomeLoss	us-gaap/2023	Net income	0
+0001730984-24-000028	6	27	EQ	0	H	StockholdersEquity	us-gaap/2023	Balance	0
+0001730984-24-000028	7	2	EQ	1	H	CommonStockDividendsPerShareDeclared	us-gaap/2023	Cash dividends (in dollars per share)	0
+0001730984-24-000028	8	2	CF	0	H	ProfitLoss	us-gaap/2023	Net income	0
+0001730984-24-000028	8	14	CF	0	H	InterestExpenseJuniorSubordinatedDebentures	us-gaap/2023	Accretion on junior subordinated debentures	0
+0001730984-24-000028	8	19	CF	0	H	AmortizationOfIntangibleAssets	us-gaap/2023	Core deposit intangible amortization	0
+0001730984-24-000028	8	25	CF	0	H	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	Net cash provided by operating activities	0
+0001730984-24-000028	8	31	CF	0	H	PaymentsForProceedsFromFederalHomeLoanBankStock	us-gaap/2023	Purchase of FHLB stock	1
+0001730984-24-000028	8	32	CF	0	H	PaymentsToAcquireFederalReserveStock	us-gaap/2023	Purchase of FRB stock	1
+0001730984-24-000028	8	36	CF	0	H	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	Purchase of equipment and leasehold improvements, net	1
