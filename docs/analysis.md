@@ -57,6 +57,14 @@ Medians over company-quarters ending in calendar Q1 to Q3 of each year, SPACs ex
 | Services | 2,798 / 2,453 | 55.9% → 60.7% | −6.1% → −1.4% | −6.5% → −2.3% | +4.1 pts |
 | Agriculture, forestry, fishing | 100 / 96 | 21.0% → 21.4% | −25.6% → −18.6% | −24.3% → −22.9% | +1.4 pts |
 
+```mermaid
+xychart-beta
+    title "Change in median net margin, 2023 to 2024 (Q1 to Q3)"
+    x-axis ["Services", "Manufacturing", "Finance", "Agriculture", "Retail", "Construction", "Wholesale", "Transport, utilities", "Mining"]
+    y-axis "Percentage points" -4 --> 5
+    bar [4.1, 2.7, 1.6, 1.4, 0.3, 0.0, -0.3, -0.3, -3.7]
+```
+
 Finance's gross margin covers few company-quarters, because banks and insurers don't report gross profit. Filers without an industry code report no revenue, so they have no margins.
 
 **Query:** `analysis.rq1_margins`, which calls `reporting.financials_for(NULL, year)` for 2023 and 2024 with `CROSS JOIN LATERAL`, keeps quarters ending in calendar Q1 to Q3, and takes `percentile_cont(0.5)` per industry and year. Q4 is left out because most 2024 fourth quarters are reported in 10-Ks filed in 2025, after the data ends: 287 company-quarters end in 2024 Q4, against 5,987 in 2023 Q4.
@@ -115,6 +123,14 @@ The difference in 60-day means is 1.4 points. With standard deviations of 26.1% 
 | All, weighted | 253 | 26,971 | | | −3.5 pts |
 
 The custom-tag result is the strongest in the project, but it isn't evidence that custom tags cause weaker returns. Heavy custom-tag users are concentrated in finance, which makes up 43% of the highest quarter against 7% of the lowest, so the industry mix may explain part of the gap. Company size doesn't: median total assets are about the same, $1.5–1.7 billion, in every quarter.
+
+```mermaid
+xychart-beta
+    title "60-day excess return by custom-tag quarter"
+    x-axis "Custom-tag share of the filing's facts" ["Lowest quarter", "Second", "Third", "Highest quarter"]
+    y-axis "Mean excess return over SPY (%)" -6 --> 0
+    bar [-2.83, -2.69, -3.90, -5.62]
+```
 
 **Queries:** `analysis.rq3_quality_returns`, which groups `reporting.returns_for()` by each flag, with `NTILE(4)` over `custom_tag_share` for the quarters, and `analysis.rq3_amended_by_quarter`.
 
@@ -175,6 +191,23 @@ Mean excess return from the start day (day 0, the first trading day after filing
 | +20 | −1.1% | −0.1% | 0.9 pts |
 | +40 | −2.7% | −1.4% | 1.3 pts |
 | +60 | −3.7% | −2.3% | 1.4 pts |
+
+```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#c0392b, #2e86c1"
+---
+xychart-beta
+    title "Price around the filing, relative to day 0 and SPY"
+    x-axis "Trading days from the first trading day after filing" -20 --> 60
+    y-axis "Excess return relative to day 0 (%)" -4 --> 6
+    line [5.58, 5.46, 5.29, 5.20, 5.00, 4.69, 4.47, 4.39, 4.22, 4.10, 3.88, 3.74, 3.56, 3.41, 3.17, 3.06, 2.83, 2.67, 2.36, 1.25, 0.00, -0.19, -0.22, -0.28, -0.32, -0.34, -0.32, -0.38, -0.43, -0.50, -0.56, -0.59, -0.66, -0.69, -0.74, -0.67, -0.75, -0.83, -0.92, -0.92, -1.09, -1.27, -1.41, -1.60, -1.74, -1.88, -1.95, -2.02, -2.06, -2.14, -2.23, -2.21, -2.24, -2.22, -2.23, -2.33, -2.42, -2.61, -2.64, -2.60, -2.70, -2.75, -2.80, -2.86, -2.91, -2.92, -2.79, -2.78, -2.80, -2.80, -2.82, -2.85, -2.85, -2.94, -2.99, -3.02, -3.22, -3.38, -3.46, -3.56, -3.70]
+    line [1.46, 1.38, 1.28, 1.20, 1.00, 0.93, 0.92, 0.87, 0.70, 0.67, 0.66, 0.48, 0.44, 0.36, 0.26, 0.23, 0.18, 0.12, 0.18, 0.31, 0.00, -0.05, -0.02, -0.04, -0.02, -0.10, -0.05, -0.02, -0.06, -0.13, -0.07, -0.09, -0.09, -0.10, -0.04, -0.01, -0.01, -0.12, -0.22, -0.15, -0.15, -0.29, -0.35, -0.40, -0.54, -0.63, -0.72, -0.77, -0.79, -0.82, -0.92, -0.92, -0.90, -0.90, -0.88, -0.98, -1.12, -1.27, -1.30, -1.38, -1.43, -1.53, -1.62, -1.70, -1.66, -1.70, -1.66, -1.72, -1.65, -1.67, -1.63, -1.63, -1.64, -1.76, -1.79, -1.85, -2.01, -2.15, -2.22, -2.29, -2.31]
+```
+
+Red: net margin declined or flat (8,621 filings). Blue: net margin improved (9,101 filings). Each point is the stock's price on that day relative to day 0, minus SPY's; both lines pass through 0 at day 0.
 
 Companies whose margins fell were already falling well before the 10-K or 10-Q was filed, and fell further around the filing day itself. Companies announce earnings in a press release days or weeks before the full report, so most of the information reaches prices before the filing. After the filing, the gap keeps widening slowly, by 1.4 points over 60 days.
 
