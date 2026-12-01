@@ -396,4 +396,5 @@ Additions beyond the proposal's deliverables that strengthen the results and the
 - [x] Charts: the main results and the pipeline as Mermaid diagrams in the README and `analysis.md`, with the numbers produced by SQL: a pipeline flowchart, the event-study curve, returns by custom-tag quarter and the change in net margin by industry.
 - [x] Continuous integration: a GitHub Actions workflow that runs `00` to `08` on a small committed fixture and fails on any unexplained row in the reconciliation. The fixture (`fixtures/raw/`, 6 MB) holds real SEC filings for 25 companies chosen to cover every path and synthetic prices, and is built by `sql/fixture/build_fixture.sql`; on it the pipeline runs in about 4 seconds and all 71 reconciliation checks pass.
 
+- [x] Out of sample: the custom-tag comparison with quarter cut-offs set on 2023 filings and tested on 2024 filings. Within similar companies the gap halves, from 5.2 to 2.8 points, but stays significant (t = −3.4, clustered); the raw 2024 gap isn't significant. See [analysis.md](analysis.md#out-of-sample).
 **Done when:** each addition is measured or tested, and the docs report what held up and what didn't.
