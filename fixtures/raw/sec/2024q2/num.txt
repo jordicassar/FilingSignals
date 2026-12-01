@@ -1,0 +1,1570 @@
+adsh	tag	version	ddate	qtrs	uom	segments	coreg	value	footnote
+0000015615-24-000045	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20230331	1	USD			8515000.0000	
+0000015615-24-000045	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20240331	1	USD			9673000.0000	
+0000015615-24-000045	Assets	us-gaap/2023	20221231	0	USD	ConsolidatedEntities=VariableInterestEntityPrimaryBeneficiary;		1700000.0000	
+0000015615-24-000045	Assets	us-gaap/2023	20231231	0	USD			9373511000.0000	
+0000015615-24-000045	Assets	us-gaap/2023	20240331	0	USD	ConsolidationItems=CorporateNonSegment;		165400000.0000	
+0000015615-24-000045	Assets	us-gaap/2023	20240331	0	USD			8745353000.0000	
+0000015615-24-000045	AssetsCurrent	us-gaap/2023	20231231	0	USD			3974253000.0000	
+0000015615-24-000045	AssetsCurrent	us-gaap/2023	20240331	0	USD			3445470000.0000	
+0000015615-24-000045	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD	RelatedPartyTransactionsByRelatedParty=CaptiveInsuranceCompany;		1200000.0000	
+0000015615-24-000045	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			529561000.0000	
+0000015615-24-000045	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			249326000.0000	
+0000015615-24-000045	CommitmentsAndContingencies	us-gaap/2023	20231231	0	USD				
+0000015615-24-000045	CostOfGoodsAndServicesSoldDepreciation	us-gaap/2023	20240331	1	USD			107435000.0000	
+0000015615-24-000045	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			-1.0500	
+0000015615-24-000045	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			-0.5300	
+0000015615-24-000045	IncreaseDecreaseInAccountsPayableAndAccruedLiabilities	us-gaap/2023	20240331	1	USD			-315792000.0000	
+0000015615-24-000045	IncreaseDecreaseInOtherOperatingLiabilities	us-gaap/2023	20240331	1	USD			-5462000.0000	
+0000015615-24-000045	Liabilities	us-gaap/2023	20231231	0	USD			6652250000.0000	
+0000015615-24-000045	Liabilities	us-gaap/2023	20240331	0	USD			6055329000.0000	
+0000015615-24-000045	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			9373511000.0000	
+0000015615-24-000045	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			8745353000.0000	
+0000015615-24-000045	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			2837219000.0000	
+0000015615-24-000045	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			2633371000.0000	
+0000015615-24-000045	LongTermDebtAndCapitalLeaseObligations	us-gaap/2023	20231231	0	USD			2888058000.0000	
+0000015615-24-000045	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2023	20231231	0	USD			177246000.0000	
+0000015615-24-000045	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	1	USD			-86371000.0000	
+0000015615-24-000045	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	1	USD			107750000.0000	
+0000015615-24-000045	NetIncomeLoss	us-gaap/2023	20230331	1	USD			-80540000.0000	
+0000015615-24-000045	NetIncomeLoss	us-gaap/2023	20240331	1	USD			-41180000.0000	
+0000015615-24-000045	PaymentsForProceedsFromOtherInvestingActivities	us-gaap/2023	20230331	1	USD			-200000.0000	
+0000015615-24-000045	ProceedsFromSaleAndMaturityOfOtherInvestments	us-gaap/2023	20240331	1	USD			0.0000	
+0000015615-24-000045	ProfitLoss	us-gaap/2023	20230331	1	USD			-80546000.0000	
+0000015615-24-000045	ProfitLoss	us-gaap/2023	20240331	1	USD	EquityComponents=Parent;		-41180000.0000	
+0000015615-24-000045	ProfitLoss	us-gaap/2023	20240331	1	USD			-34459000.0000	
+0000015615-24-000045	Revenues	us-gaap/2023	20230331	1	USD			2584659000.0000	
+0000015615-24-000045	Revenues	us-gaap/2023	20240331	1	USD			2686849000.0000	
+0000015615-24-000045	StockholdersEquity	us-gaap/2023	20231231	0	USD			2706152000.0000	
+0000015615-24-000045	StockholdersEquity	us-gaap/2023	20240331	0	USD			2674264000.0000	
+0000015615-24-000045	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20221231	0	USD			2741187000.0000	
+0000015615-24-000045	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20230331	0	USD			2647632000.0000	
+0000015615-24-000045	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		-52997000.0000	
+0000015615-24-000045	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD			2721261000.0000	
+0000015615-24-000045	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD			2690024000.0000	
+0000352825-24-000108	AccruedLegalSettlementCurrent	0000352825-24-000108	20231231	0	USD			8000000.0000	
+0000352825-24-000108	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20230331	1	USD			884000.0000	
+0000352825-24-000108	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20240331	1	USD			1033000.0000	
+0000352825-24-000108	Assets	us-gaap/2023	20231231	0	USD			313206000.0000	
+0000352825-24-000108	Assets	us-gaap/2023	20240331	0	USD	ConsolidationItems=CorporateNonSegment;		28984000.0000	
+0000352825-24-000108	Assets	us-gaap/2023	20240331	0	USD			326401000.0000	
+0000352825-24-000108	AssetsCurrent	us-gaap/2023	20231231	0	USD			167990000.0000	
+0000352825-24-000108	AssetsCurrent	us-gaap/2023	20240331	0	USD			182984000.0000	
+0000352825-24-000108	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			2560000.0000	
+0000352825-24-000108	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			3148000.0000	
+0000352825-24-000108	CommonStockParOrStatedValuePerShare	us-gaap/2023	20231231	0	USD			0.0100	
+0000352825-24-000108	CostOfRevenue	us-gaap/2023	20230331	1	USD			92197000.0000	
+0000352825-24-000108	CostOfRevenue	us-gaap/2023	20240331	1	USD			98071000.0000	
+0000352825-24-000108	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			-0.2000	
+0000352825-24-000108	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			0.4000	
+0000352825-24-000108	GrossProfit	us-gaap/2023	20230331	1	USD			23291000.0000	
+0000352825-24-000108	GrossProfit	us-gaap/2023	20240331	1	USD			26249000.0000	
+0000352825-24-000108	IncomeLossFromContinuingOperationsAttributableToNoncontrollingEntity	us-gaap/2023	20230331	1	USD			-19000.0000	
+0000352825-24-000108	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			313206000.0000	
+0000352825-24-000108	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			326401000.0000	
+0000352825-24-000108	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			95306000.0000	
+0000352825-24-000108	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			84181000.0000	
+0000352825-24-000108	LongTermDebtAndCapitalLeaseObligations	us-gaap/2023	20231231	0	USD			55171000.0000	
+0000352825-24-000108	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2023	20231231	0	USD			102000.0000	
+0000352825-24-000108	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	1	USD			6932000.0000	
+0000352825-24-000108	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	1	USD			-21864000.0000	
+0000352825-24-000108	NetIncomeLoss	us-gaap/2023	20230331	1	USD			-2152000.0000	
+0000352825-24-000108	NetIncomeLoss	us-gaap/2023	20240331	1	USD			4436000.0000	
+0000352825-24-000108	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD	ConsolidationItems=OperatingSegments;		2032000.0000	
+0000352825-24-000108	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD			503000.0000	
+0000352825-24-000108	OperatingIncomeLoss	us-gaap/2023	20240331	1	USD			2283000.0000	
+0000352825-24-000108	OtherComprehensiveIncomeLossReclassificationAdjustmentFromAOCIPensionAndOtherPostretirementBenefitPlansTax	us-gaap/2023	20240331	1	USD			4000.0000	
+0000352825-24-000108	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	1	USD			699000.0000	
+0000352825-24-000108	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	1	USD			2292000.0000	
+0000352825-24-000108	ProceedsFromDivestitureOfBusinesses	us-gaap/2023	20230331	1	USD			5344000.0000	
+0000352825-24-000108	ProceedsFromMinorityShareholders	us-gaap/2023	20230331	1	USD			334000.0000	
+0000352825-24-000108	ProfitLoss	us-gaap/2023	20230331	1	USD			-2171000.0000	
+0000352825-24-000108	ProfitLoss	us-gaap/2023	20240331	1	USD			4405000.0000	
+0000352825-24-000108	StockholdersEquity	us-gaap/2023	20231231	0	USD			142111000.0000	
+0000352825-24-000108	StockholdersEquity	us-gaap/2023	20240331	0	USD			144601000.0000	
+0000352825-24-000108	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20221231	0	USD			137598000.0000	
+0000352825-24-000108	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20230331	0	USD			137014000.0000	
+0000352825-24-000108	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		-19250000.0000	
+0000352825-24-000108	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD			142835000.0000	
+0000352825-24-000108	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		-20616000.0000	
+0000352825-24-000108	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD	EquityComponents=RetainedEarnings;		129069000.0000	
+0000352825-24-000108	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD			145277000.0000	
+0000950170-24-051310	AccumulatedOtherComprehensiveIncomeLossForeignCurrencyTranslationAdjustmentNetOfTax	us-gaap/2023	20240331	0	USD			-5281000.0000	
+0000950170-24-051310	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20230331	1	USD			7254000.0000	
+0000950170-24-051310	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20240331	1	USD			8776000.0000	
+0000950170-24-051310	Assets	us-gaap/2023	20231231	0	USD			2824411000.0000	
+0000950170-24-051310	Assets	us-gaap/2023	20240331	0	USD			2849269000.0000	
+0000950170-24-051310	AssetsCurrent	us-gaap/2023	20231231	0	USD			1111043000.0000	
+0000950170-24-051310	AssetsCurrent	us-gaap/2023	20240331	0	USD			1133018000.0000	
+0000950170-24-051310	BusinessCombinationContingentConsiderationArrangementsChangeInAmountOfContingentConsiderationLiability1	us-gaap/2023	20230331	1	USD			1235000.0000	
+0000950170-24-051310	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			751323000.0000	
+0000950170-24-051310	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			780617000.0000	
+0000950170-24-051310	CommitmentsAndContingencies	us-gaap/2023	20231231	0	USD				
+0000950170-24-051310	ConvertibleDebtNoncurrent	us-gaap/2023	20231231	0	USD			510143000.0000	
+0000950170-24-051310	CostOfGoodsAndServicesSold	us-gaap/2023	20230331	1	USD			81845000.0000	
+0000950170-24-051310	CostOfGoodsAndServicesSold	us-gaap/2023	20240331	1	USD			76391000.0000	
+0000950170-24-051310	DepreciationAndAmortization	us-gaap/2023	20230331	1	USD			15252000.0000	
+0000950170-24-051310	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			0.5100	
+0000950170-24-051310	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			0.0400	
+0000950170-24-051310	IncreaseDecreaseInOperatingLeaseLiability	us-gaap/2023	20240331	1	USD			22484000.0000	
+0000950170-24-051310	Liabilities	us-gaap/2023	20231231	0	USD			853208000.0000	
+0000950170-24-051310	Liabilities	us-gaap/2023	20240331	0	USD			878668000.0000	
+0000950170-24-051310	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			2824411000.0000	
+0000950170-24-051310	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			2849269000.0000	
+0000950170-24-051310	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			158162000.0000	
+0000950170-24-051310	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			178315000.0000	
+0000950170-24-051310	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	1	USD			11154000.0000	
+0000950170-24-051310	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	1	USD			44708000.0000	
+0000950170-24-051310	NetIncomeLoss	us-gaap/2023	20230331	1	USD			28829000.0000	
+0000950170-24-051310	NetIncomeLoss	us-gaap/2023	20240331	1	USD			2094000.0000	
+0000950170-24-051310	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD			31256000.0000	
+0000950170-24-051310	OperatingIncomeLoss	us-gaap/2023	20240331	1	USD			2031000.0000	
+0000950170-24-051310	PaymentsForProceedsFromOtherInvestingActivities	us-gaap/2023	20230331	1	USD			0.0000	
+0000950170-24-051310	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	1	USD			8509000.0000	
+0000950170-24-051310	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	1	USD			8346000.0000	
+0000950170-24-051310	StockIssuedDuringPeriodValueConversionOfUnits	us-gaap/2023	20240331	1	USD			-55000.0000	
+0000950170-24-051310	StockholdersEquity	us-gaap/2023	20221231	0	USD	EquityComponents=RetainedEarnings;		397272000.0000	
+0000950170-24-051310	StockholdersEquity	us-gaap/2023	20221231	0	USD			1910700000.0000	
+0000950170-24-051310	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=CommonStock;		556000.0000	
+0000950170-24-051310	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=RetainedEarnings;		426101000.0000	
+0000950170-24-051310	StockholdersEquity	us-gaap/2023	20230331	0	USD			1940492000.0000	
+0000950170-24-051310	StockholdersEquity	us-gaap/2023	20231231	0	USD	EquityComponents=CommonStock;		558000.0000	
+0000950170-24-051310	StockholdersEquity	us-gaap/2023	20231231	0	USD			1971203000.0000	
+0000950170-24-051310	StockholdersEquity	us-gaap/2023	20240331	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		-42712000.0000	
+0000950170-24-051310	StockholdersEquity	us-gaap/2023	20240331	0	USD			1970601000.0000	
+0000950170-24-055056	AccruedLoyaltyProgramCurrent	0000950170-24-055056	20240331	0	USD			1668000.0000	
+0000950170-24-055056	Assets	us-gaap/2023	20231231	0	USD			466989000.0000	
+0000950170-24-055056	Assets	us-gaap/2023	20240331	0	USD			458439000.0000	
+0000950170-24-055056	AssetsCurrent	us-gaap/2023	20231231	0	USD			151768000.0000	
+0000950170-24-055056	AssetsCurrent	us-gaap/2023	20240331	0	USD			150852000.0000	
+0000950170-24-055056	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			30291000.0000	
+0000950170-24-055056	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			26685000.0000	
+0000950170-24-055056	CommitmentsAndContingencies	us-gaap/2023	20231231	0	USD				
+0000950170-24-055056	CommonStockNoParValue	us-gaap/2023	20231231	0	USD			0.0000	
+0000950170-24-055056	CommonStockValue	us-gaap/2023	20240331	0	USD			386719000.0000	
+0000950170-24-055056	CostOfGoodsAndServicesSold	us-gaap/2023	20230331	1	USD			52356000.0000	
+0000950170-24-055056	CostOfGoodsAndServicesSold	us-gaap/2023	20240331	1	USD			62564000.0000	
+0000950170-24-055056	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			-0.0600	
+0000950170-24-055056	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			-0.0300	
+0000950170-24-055056	GrossProfit	us-gaap/2023	20230331	1	USD			12300000.0000	
+0000950170-24-055056	GrossProfit	us-gaap/2023	20240331	1	USD	BusinessSegments=CannabisUnitedStatesSegment;		2695000.0000	
+0000950170-24-055056	GrossProfit	us-gaap/2023	20240331	1	USD			15513000.0000	
+0000950170-24-055056	Liabilities	us-gaap/2023	20231231	0	USD			148048000.0000	
+0000950170-24-055056	Liabilities	us-gaap/2023	20240331	0	USD			146023000.0000	
+0000950170-24-055056	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			466989000.0000	
+0000950170-24-055056	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			458439000.0000	
+0000950170-24-055056	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			72156000.0000	
+0000950170-24-055056	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			72675000.0000	
+0000950170-24-055056	LinesOfCreditCurrent	us-gaap/2023	20231231	0	USD			4000000.0000	
+0000950170-24-055056	LongTermDebtNoncurrent	us-gaap/2023	20240331	0	USD			37217000.0000	
+0000950170-24-055056	MinorityInterest	us-gaap/2023	20231231	0	USD			649000.0000	
+0000950170-24-055056	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	1	USD			-3668000.0000	
+0000950170-24-055056	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	1	USD			-50000.0000	
+0000950170-24-055056	NetIncomeLoss	us-gaap/2023	20230331	1	USD			-6636000.0000	
+0000950170-24-055056	NetIncomeLoss	us-gaap/2023	20240331	1	USD			-2852000.0000	
+0000950170-24-055056	OtherAssetsNoncurrent	us-gaap/2023	20231231	0	USD			1962000.0000	
+0000950170-24-055056	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	1	USD			1076000.0000	
+0000950170-24-055056	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	1	USD			1876000.0000	
+0000950170-24-055056	ProceedsFromIssuanceOfCommonStockAndWarrants	0000950170-24-055056	20230331	1	USD			24772000.0000	
+0000950170-24-055056	ProfitLoss	us-gaap/2023	20230331	1	USD			-6715000.0000	
+0000950170-24-055056	ProfitLoss	us-gaap/2023	20240331	1	USD			-2679000.0000	
+0000950170-24-055056	RestrictedCashCurrent	us-gaap/2023	20231231	0	USD			5000000.0000	
+0000950170-24-055056	Revenues	us-gaap/2023	20230331	1	USD			64656000.0000	
+0000950170-24-055056	Revenues	us-gaap/2023	20240331	1	USD			78077000.0000	
+0000950170-24-055056	StockholdersEquity	us-gaap/2023	20231231	0	USD			302625000.0000	
+0000950170-24-055056	StockholdersEquity	us-gaap/2023	20240331	0	USD			296215000.0000	
+0000950170-24-055056	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20221231	0	USD			303830000.0000	
+0000950170-24-055056	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20230331	0	USD			323157000.0000	
+0000950170-24-055056	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		-3540000.0000	
+0000950170-24-055056	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD	EquityComponents=RetainedEarnings;		-106165000.0000	
+0000950170-24-055056	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD			303274000.0000	
+0000950170-24-055056	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		-7503000.0000	
+0000950170-24-055056	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD	EquityComponents=RetainedEarnings;		-109017000.0000	
+0000950170-24-055056	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD			296789000.0000	
+0000950170-24-057224	AccruedSalesCommissionCurrent	us-gaap/2023	20240331	0	USD			12998000.0000	
+0000950170-24-057224	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20230331	1	USD			544000.0000	
+0000950170-24-057224	Assets	us-gaap/2023	20230331	0	USD			433930000.0000	
+0000950170-24-057224	Assets	us-gaap/2023	20230630	0	USD			393741000.0000	
+0000950170-24-057224	Assets	us-gaap/2023	20240331	0	USD			363966000.0000	
+0000950170-24-057224	AssetsCurrent	us-gaap/2023	20230630	0	USD			180572000.0000	
+0000950170-24-057224	AssetsCurrent	us-gaap/2023	20240331	0	USD			159753000.0000	
+0000950170-24-057224	BusinessCombinationContingentConsiderationArrangementsChangeInAmountOfContingentConsiderationLiability1	us-gaap/2023	20230331	1	USD			-697000.0000	
+0000950170-24-057224	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230331	0	USD			51008000.0000	
+0000950170-24-057224	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230630	0	USD			32456000.0000	
+0000950170-24-057224	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			31233000.0000	
+0000950170-24-057224	ComprehensiveIncomeAvailableToCommonStockholdersBasicNetOfTax	0000950170-24-057224	20240331	3	USD			2469000.0000	
+0000950170-24-057224	DepreciationAndAmortization	us-gaap/2023	20230331	1	USD			4549000.0000	
+0000950170-24-057224	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			0.0800	
+0000950170-24-057224	EarningsPerShareDiluted	us-gaap/2023	20230331	3	USD			0.3500	
+0000950170-24-057224	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			-0.0200	
+0000950170-24-057224	EarningsPerShareDiluted	us-gaap/2023	20240331	3	USD			0.0600	
+0000950170-24-057224	Goodwill	us-gaap/2023	20230331	0	USD			88969000.0000	
+0000950170-24-057224	Liabilities	us-gaap/2023	20230630	0	USD			188645000.0000	
+0000950170-24-057224	Liabilities	us-gaap/2023	20240331	0	USD			157817000.0000	
+0000950170-24-057224	LiabilitiesAndStockholdersEquity	us-gaap/2023	20230630	0	USD			393741000.0000	
+0000950170-24-057224	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			363966000.0000	
+0000950170-24-057224	LiabilitiesCurrent	us-gaap/2023	20230630	0	USD			132173000.0000	
+0000950170-24-057224	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			105530000.0000	
+0000950170-24-057224	MinorityInterestDecreaseFromDistributionsToNoncontrollingInterestHolders	us-gaap/2023	20221231	1	USD			75000.0000	
+0000950170-24-057224	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	3	USD			79636000.0000	
+0000950170-24-057224	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	3	USD			15996000.0000	
+0000950170-24-057224	NetIncomeLoss	us-gaap/2023	20230331	1	USD			4183000.0000	
+0000950170-24-057224	NetIncomeLoss	us-gaap/2023	20230331	3	USD			17452000.0000	
+0000950170-24-057224	NetIncomeLoss	us-gaap/2023	20240331	1	USD			-703000.0000	
+0000950170-24-057224	NetIncomeLoss	us-gaap/2023	20240331	3	USD			2904000.0000	
+0000950170-24-057224	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD			6258000.0000	
+0000950170-24-057224	OperatingIncomeLoss	us-gaap/2023	20230331	3	USD			24296000.0000	
+0000950170-24-057224	OperatingIncomeLoss	us-gaap/2023	20240331	1	USD	ConsolidationItems=OperatingSegments;Geographical=CA;		879000.0000	
+0000950170-24-057224	OperatingIncomeLoss	us-gaap/2023	20240331	1	USD			-906000.0000	
+0000950170-24-057224	OperatingIncomeLoss	us-gaap/2023	20240331	3	USD			4419000.0000	
+0000950170-24-057224	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	3	USD			6169000.0000	
+0000950170-24-057224	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	3	USD			7151000.0000	
+0000950170-24-057224	ProfitLoss	us-gaap/2023	20220930	1	USD			8512000.0000	
+0000950170-24-057224	ProfitLoss	us-gaap/2023	20221231	1	USD			4925000.0000	
+0000950170-24-057224	ProfitLoss	us-gaap/2023	20230331	1	USD			4544000.0000	
+0000950170-24-057224	ProfitLoss	us-gaap/2023	20230331	3	USD			17981000.0000	
+0000950170-24-057224	ProfitLoss	us-gaap/2023	20230930	1	USD			2851000.0000	
+0000950170-24-057224	ProfitLoss	us-gaap/2023	20231231	1	USD			1115000.0000	
+0000950170-24-057224	ProfitLoss	us-gaap/2023	20240331	1	USD	EquityComponents=Parent;		-703000.0000	
+0000950170-24-057224	ProfitLoss	us-gaap/2023	20240331	1	USD			-615000.0000	
+0000950170-24-057224	ProfitLoss	us-gaap/2023	20240331	3	USD			3351000.0000	
+0000950170-24-057224	RevenueFromContractWithCustomerIncludingAssessedTax	us-gaap/2023	20230331	3	USD			853261000.0000	
+0000950170-24-057224	StockRepurchasedDuringPeriodValue	us-gaap/2023	20220930	1	USD			1340000.0000	
+0000950170-24-057224	StockholdersEquity	us-gaap/2023	20230630	0	USD			204870000.0000	
+0000950170-24-057224	StockholdersEquity	us-gaap/2023	20240331	0	USD			205971000.0000	
+0000950170-24-057224	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20220630	0	USD	EquityComponents=TreasuryStockCommon;		-16004000.0000	
+0000950170-24-057224	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20220630	0	USD			194557000.0000	
+0000950170-24-057224	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20220930	0	USD			198344000.0000	
+0000950170-24-057224	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20221231	0	USD			201291000.0000	
+0000950170-24-057224	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20230331	0	USD			206408000.0000	
+0000950170-24-057224	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20230630	0	USD	EquityComponents=AdditionalPaidInCapital;		108516000.0000	
+0000950170-24-057224	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20230630	0	USD			205096000.0000	
+0000950170-24-057224	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20230930	0	USD			207139000.0000	
+0000950170-24-057224	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		-1936000.0000	
+0000950170-24-057224	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD			207117000.0000	
+0000950170-24-057224	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD			206149000.0000	
+0000950170-24-057224	WeightedAverageNumberOfDilutedSharesOutstanding	us-gaap/2023	20240331	3	shares			48899138.0000	
+0000950170-24-057628	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20230331	1	USD			3812000.0000	
+0000950170-24-057628	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20240331	1	USD			3957000.0000	
+0000950170-24-057628	Assets	us-gaap/2023	20231231	0	USD			1682512000.0000	
+0000950170-24-057628	Assets	us-gaap/2023	20240331	0	USD			1327906000.0000	
+0000950170-24-057628	AssetsCurrent	us-gaap/2023	20231231	0	USD			736856000.0000	
+0000950170-24-057628	AssetsCurrent	us-gaap/2023	20240331	0	USD			696958000.0000	
+0000950170-24-057628	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			87167000.0000	
+0000950170-24-057628	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			106757000.0000	
+0000950170-24-057628	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	20230331	0	USD			136457000.0000	
+0000950170-24-057628	CommitmentsAndContingencies	us-gaap/2023	20231231	0	USD				
+0000950170-24-057628	CommonStockParOrStatedValuePerShare	us-gaap/2023	20231231	0	USD			0.0100	
+0000950170-24-057628	CostOfGoodsAndServicesSold	us-gaap/2023	20230331	1	USD			236104000.0000	
+0000950170-24-057628	CostOfGoodsAndServicesSold	us-gaap/2023	20240331	1	USD			153918000.0000	
+0000950170-24-057628	DeferredCompensationAdjustmentsNetOfTax	0000950170-24-057628	20240331	1	USD			262000.0000	
+0000950170-24-057628	DeferredCompensationLiabilityClassifiedNoncurrent	us-gaap/2023	20240331	0	USD			29709000.0000	
+0000950170-24-057628	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			-0.5100	
+0000950170-24-057628	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			-4.1200	
+0000950170-24-057628	GoodwillImpairmentLoss	us-gaap/2023	20230331	1	USD			0.0000	
+0000950170-24-057628	GrossProfit	us-gaap/2023	20230331	1	USD			87808000.0000	
+0000950170-24-057628	GrossProfit	us-gaap/2023	20240331	1	USD			72255000.0000	
+0000950170-24-057628	Liabilities	us-gaap/2023	20231231	0	USD			636934000.0000	
+0000950170-24-057628	Liabilities	us-gaap/2023	20240331	0	USD			620488000.0000	
+0000950170-24-057628	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			1682512000.0000	
+0000950170-24-057628	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			1327906000.0000	
+0000950170-24-057628	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			279511000.0000	
+0000950170-24-057628	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			282746000.0000	
+0000950170-24-057628	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	1	USD			-19926000.0000	
+0000950170-24-057628	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	1	USD			36598000.0000	
+0000950170-24-057628	NetIncomeLoss	us-gaap/2023	20230331	1	USD			-40083000.0000	
+0000950170-24-057628	NetIncomeLoss	us-gaap/2023	20240331	1	USD			-324550000.0000	
+0000950170-24-057628	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD			-49732000.0000	
+0000950170-24-057628	OperatingIncomeLoss	us-gaap/2023	20240331	1	USD			-339679000.0000	
+0000950170-24-057628	PaymentsForRepurchaseOfRedeemableNoncontrollingInterest	us-gaap/2023	20230331	1	USD			1176000.0000	
+0000950170-24-057628	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	1	USD			8439000.0000	
+0000950170-24-057628	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	1	USD			13374000.0000	
+0000950170-24-057628	ProceedsFromLinesOfCredit	us-gaap/2023	20230331	1	USD			138236000.0000	
+0000950170-24-057628	ProfitLoss	us-gaap/2023	20230331	1	USD			-40453000.0000	
+0000950170-24-057628	ProfitLoss	us-gaap/2023	20240331	1	USD			-321670000.0000	
+0000950170-24-057628	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20230331	1	USD			323912000.0000	
+0000950170-24-057628	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20240331	1	USD	BusinessSegments=NetworkSolutions;ProductOrService=SubscriberSolutions;		60369000.0000	
+0000950170-24-057628	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20240331	1	USD	ProductOrService=SubscriberSolutions;		69767000.0000	
+0000950170-24-057628	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20240331	1	USD			226173000.0000	
+0000950170-24-057628	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20221231	0	USD			1303613000.0000	
+0000950170-24-057628	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20230331	0	USD	EquityComponents=AccumulatedNetUnrealizedInvestmentGainLoss;		-767000.0000	
+0000950170-24-057628	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20230331	0	USD			820162000.0000	
+0000950170-24-057628	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		47461000.0000	
+0000950170-24-057628	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD	EquityComponents=AccumulatedTranslationAdjustment;		49964000.0000	
+0000950170-24-057628	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD			593822000.0000	
+0000950170-24-057628	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD			265783000.0000	
+0000950170-24-076842	AccruedSalesTaxesCurrent	0000950170-24-076842	20231231	0	USD			15941000.0000	
+0000950170-24-076842	Assets	us-gaap/2024	20221231	0	USD			465285000.0000	
+0000950170-24-076842	Assets	us-gaap/2024	20231231	0	USD			466989000.0000	
+0000950170-24-076842	AssetsCurrent	us-gaap/2024	20221231	0	USD			132984000.0000	
+0000950170-24-076842	AssetsCurrent	us-gaap/2024	20231231	0	USD			151768000.0000	
+0000950170-24-076842	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20221231	0	USD			16676000.0000	
+0000950170-24-076842	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20231231	0	USD			30291000.0000	
+0000950170-24-076842	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect	us-gaap/2024	20231231	4	USD			13615000.0000	
+0000950170-24-076842	CostOfGoodsAndServicesSold	us-gaap/2024	20211231	4	USD			222841000.0000	
+0000950170-24-076842	CostOfGoodsAndServicesSold	us-gaap/2024	20221231	4	USD			266075000.0000	
+0000950170-24-076842	CostOfGoodsAndServicesSold	us-gaap/2024	20231231	4	USD			236177000.0000	
+0000950170-24-076842	EarningsPerShareDiluted	us-gaap/2024	20211231	4	USD			-0.1100	
+0000950170-24-076842	EarningsPerShareDiluted	us-gaap/2024	20221231	4	USD			-1.1300	
+0000950170-24-076842	EarningsPerShareDiluted	us-gaap/2024	20231231	4	USD			-0.2900	
+0000950170-24-076842	GrossProfit	us-gaap/2024	20211231	4	USD			45179000.0000	
+0000950170-24-076842	GrossProfit	us-gaap/2024	20221231	4	USD	BusinessSegments=CannabisUnitedStatesSegment;		15659000.0000	
+0000950170-24-076842	GrossProfit	us-gaap/2024	20221231	4	USD			27497000.0000	
+0000950170-24-076842	GrossProfit	us-gaap/2024	20231231	4	USD			49426000.0000	
+0000950170-24-076842	Liabilities	us-gaap/2024	20221231	0	USD			145291000.0000	
+0000950170-24-076842	Liabilities	us-gaap/2024	20231231	0	USD			148048000.0000	
+0000950170-24-076842	LiabilitiesAndStockholdersEquity	us-gaap/2024	20221231	0	USD			465285000.0000	
+0000950170-24-076842	LiabilitiesAndStockholdersEquity	us-gaap/2024	20231231	0	USD			466989000.0000	
+0000950170-24-076842	LiabilitiesCurrent	us-gaap/2024	20221231	0	USD			72215000.0000	
+0000950170-24-076842	LiabilitiesCurrent	us-gaap/2024	20231231	0	USD			72156000.0000	
+0000950170-24-076842	NetCashProvidedByUsedInInvestingActivities	us-gaap/2024	20221231	4	USD			-20899000.0000	
+0000950170-24-076842	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20211231	4	USD			-39567000.0000	
+0000950170-24-076842	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20221231	4	USD			-19889000.0000	
+0000950170-24-076842	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20231231	4	USD			5315000.0000	
+0000950170-24-076842	NetIncomeLoss	us-gaap/2024	20211231	4	USD			-9079000.0000	
+0000950170-24-076842	NetIncomeLoss	us-gaap/2024	20221231	4	USD			-101146000.0000	
+0000950170-24-076842	NetIncomeLoss	us-gaap/2024	20231231	4	USD			-31798000.0000	
+0000950170-24-076842	NetIncomeLossIncludingPortionAttributableToNonredeemableNoncontrollingInterest	us-gaap/2024	20221231	4	USD			-101146000.0000	
+0000950170-24-076842	OtherNonoperatingIncomeExpense	us-gaap/2024	20221231	4	USD			-115000.0000	
+0000950170-24-076842	PaymentOfInterestOnLongTermDebt	0000950170-24-076842	20211231	4	USD			3306000.0000	
+0000950170-24-076842	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20211231	4	USD			21656000.0000	
+0000950170-24-076842	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20221231	4	USD			14292000.0000	
+0000950170-24-076842	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20231231	4	USD			6518000.0000	
+0000950170-24-076842	ProfitLoss	us-gaap/2024	20211231	4	USD			-9125000.0000	
+0000950170-24-076842	ProfitLoss	us-gaap/2024	20221231	4	USD			-101415000.0000	
+0000950170-24-076842	ProfitLoss	us-gaap/2024	20231231	4	USD			-31819000.0000	
+0000950170-24-076842	PropertyPlantAndEquipmentNet	us-gaap/2024	20221231	0	USD			207701000.0000	
+0000950170-24-076842	Revenues	us-gaap/2024	20211231	4	USD	BusinessSegments=EnergyBusiness;		463000.0000	
+0000950170-24-076842	Revenues	us-gaap/2024	20211231	4	USD			268020000.0000	
+0000950170-24-076842	Revenues	us-gaap/2024	20221231	4	USD			293572000.0000	
+0000950170-24-076842	Revenues	us-gaap/2024	20231231	4	USD			285603000.0000	
+0000950170-24-076842	SellingGeneralAndAdministrativeExpense	us-gaap/2024	20211231	4	USD			53917000.0000	
+0000950170-24-076842	StockholdersEquity	us-gaap/2024	20221231	0	USD			303063000.0000	
+0000950170-24-076842	StockholdersEquity	us-gaap/2024	20231231	0	USD			302625000.0000	
+0000950170-24-076842	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20201231	0	USD	EquityComponents=RetainedEarnings;		35858000.0000	
+0000950170-24-076842	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20201231	0	USD			205283000.0000	
+0000950170-24-076842	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20211231	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		6696000.0000	
+0000950170-24-076842	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20211231	0	USD	EquityComponents=RetainedEarnings;		26779000.0000	
+0000950170-24-076842	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20211231	0	USD			408405000.0000	
+0000950170-24-076842	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20221231	0	USD			303830000.0000	
+0000950170-24-076842	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20231231	0	USD			303274000.0000	
+0000950170-24-076842	TemporaryEquityCumulativeTranslationAdjustment	0000950170-24-076842	20231231	4	USD			-666000.0000	
+0000950170-24-076842	WeightedAverageNumberOfDilutedSharesOutstanding	us-gaap/2024	20211231	4	shares			82161000.0000	
+0001040130-24-000016	AccountsPayableCurrent	us-gaap/2022	20220331	0	USD			27500000.0000	
+0001040130-24-000016	AdvertisingExpense	us-gaap/2022	20210331	4	USD			21641000.0000	
+0001040130-24-000016	Assets	us-gaap/2022	20220331	0	USD			179698000.0000	
+0001040130-24-000016	Assets	us-gaap/2022	20230331	0	USD			167478000.0000	
+0001040130-24-000016	AssetsCurrent	us-gaap/2022	20220331	0	USD			150995000.0000	
+0001040130-24-000016	AssetsCurrent	us-gaap/2022	20230331	0	USD			130431000.0000	
+0001040130-24-000016	CashAndCashEquivalentsAtCarryingValue	us-gaap/2022	20220331	0	USD			111080000.0000	
+0001040130-24-000016	CashAndCashEquivalentsAtCarryingValue	us-gaap/2022	20230331	0	USD			104086000.0000	
+0001040130-24-000016	CommonStockDividendsPerShareDeclared	us-gaap/2022	20210331	4	USD			1.1200	
+0001040130-24-000016	CostOfGoodsAndServicesSold	us-gaap/2022	20210331	4	USD			219267000.0000	
+0001040130-24-000016	CostOfGoodsAndServicesSold	us-gaap/2022	20220331	4	USD			195341000.0000	
+0001040130-24-000016	CostOfGoodsAndServicesSold	us-gaap/2022	20230331	4	USD			185844000.0000	
+0001040130-24-000016	EarningsPerShareBasic	us-gaap/2022	20230331	4	USD			0.2500	
+0001040130-24-000016	EarningsPerShareDiluted	us-gaap/2022	20210331	4	USD			1.1900	
+0001040130-24-000016	EarningsPerShareDiluted	us-gaap/2022	20220331	4	USD			0.9200	
+0001040130-24-000016	EarningsPerShareDiluted	us-gaap/2022	20230331	4	USD			0.2500	
+0001040130-24-000016	GrossProfit	us-gaap/2022	20210331	4	USD			84316000.0000	
+0001040130-24-000016	GrossProfit	us-gaap/2022	20220331	4	USD			76941000.0000	
+0001040130-24-000016	GrossProfit	us-gaap/2022	20230331	4	USD			70735000.0000	
+0001040130-24-000016	IncreaseDecreaseInAccruedLiabilitiesAndOtherOperatingLiabilities	us-gaap/2022	20220331	4	USD			-93000.0000	
+0001040130-24-000016	IncreaseDecreaseInPrepaidTaxes	us-gaap/2022	20220331	4	USD			-278000.0000	
+0001040130-24-000016	IntangibleAssetsNetExcludingGoodwill	us-gaap/2022	20220331	0	USD			860000.0000	
+0001040130-24-000016	LiabilitiesAndStockholdersEquity	us-gaap/2022	20220331	0	USD			179698000.0000	
+0001040130-24-000016	LiabilitiesAndStockholdersEquity	us-gaap/2022	20230331	0	USD			167478000.0000	
+0001040130-24-000016	LiabilitiesCurrent	us-gaap/2022	20220331	0	USD			56248000.0000	
+0001040130-24-000016	LiabilitiesCurrent	us-gaap/2022	20230331	0	USD			57512000.0000	
+0001040130-24-000016	NetCashProvidedByUsedInOperatingActivities	us-gaap/2022	20210331	4	USD			40075000.0000	
+0001040130-24-000016	NetCashProvidedByUsedInOperatingActivities	us-gaap/2022	20220331	4	USD			18498000.0000	
+0001040130-24-000016	NetCashProvidedByUsedInOperatingActivities	us-gaap/2022	20230331	4	USD			27803000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20210331	4	USD			23919000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20210630	1	USD			3579000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20210930	1	USD			5774000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20210930	2	USD			9353000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20211231	1	USD			3823000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20211231	3	USD			13176000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20220331	1	USD	Restatement=RevisionOfPriorPeriodErrorCorrectionAdjustment;		-526000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20220331	1	USD			5540000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20220331	4	USD	Restatement=RevisionOfPriorPeriodErrorCorrectionAdjustment;		-2384000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20220331	4	USD	Restatement=ScenarioPreviouslyReported;		21100000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20220331	4	USD			18716000.0000	
+0001040130-24-000016	NetIncomeLoss	us-gaap/2022	20230331	4	USD			5140000.0000	
+0001040130-24-000016	OperatingIncomeLoss	us-gaap/2022	20210331	4	USD			30531000.0000	
+0001040130-24-000016	OperatingIncomeLoss	us-gaap/2022	20220331	4	USD	Restatement=ScenarioPreviouslyReported;		25710000.0000	
+0001040130-24-000016	OperatingIncomeLoss	us-gaap/2022	20220331	4	USD			24290000.0000	
+0001040130-24-000016	OperatingIncomeLoss	us-gaap/2022	20230331	4	USD			6051000.0000	
+0001040130-24-000016	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2022	20210331	4	USD			2432000.0000	
+0001040130-24-000016	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2022	20220331	4	USD			1752000.0000	
+0001040130-24-000016	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2022	20230331	4	USD			5260000.0000	
+0001040130-24-000016	PropertyPlantAndEquipmentNet	us-gaap/2022	20230331	0	USD			26178000.0000	
+0001040130-24-000016	SalesAndExciseTaxPayableCurrent	us-gaap/2022	20211231	0	USD			22477000.0000	
+0001040130-24-000016	SalesAndExciseTaxPayableCurrent	us-gaap/2022	20220331	0	USD			24157000.0000	
+0001040130-24-000016	StockholdersEquity	us-gaap/2022	20200331	0	USD			120342000.0000	
+0001040130-24-000016	StockholdersEquity	us-gaap/2022	20210331	0	USD			124929000.0000	
+0001040130-24-000016	StockholdersEquity	us-gaap/2022	20220331	0	USD			123450000.0000	
+0001040130-24-000016	StockholdersEquity	us-gaap/2022	20230331	0	USD	EquityComponents=RetainedEarnings;Restatement=RevisionOfPriorPeriodErrorCorrectionAdjustment;		-13829000.0000	
+0001040130-24-000016	StockholdersEquity	us-gaap/2022	20230331	0	USD			109966000.0000	
+0001040130-24-000017	Assets	us-gaap/2023	20230331	0	USD			167478000.0000	
+0001040130-24-000017	Assets	us-gaap/2023	20230630	0	USD	Restatement=ScenarioPreviouslyReported;		180737000.0000	
+0001040130-24-000017	Assets	us-gaap/2023	20230630	0	USD			184275000.0000	
+0001040130-24-000017	AssetsCurrent	us-gaap/2023	20230331	0	USD			130431000.0000	
+0001040130-24-000017	AssetsCurrent	us-gaap/2023	20230630	0	USD			104810000.0000	
+0001040130-24-000017	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230331	0	USD			104086000.0000	
+0001040130-24-000017	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230630	0	USD			61534000.0000	
+0001040130-24-000017	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents	us-gaap/2023	20220630	0	USD			105414000.0000	
+0001040130-24-000017	CostOfGoodsAndServicesSold	us-gaap/2023	20220630	1	USD			50244000.0000	
+0001040130-24-000017	CostOfGoodsAndServicesSold	us-gaap/2023	20230630	1	USD	Restatement=ScenarioPreviouslyReported;		55718000.0000	
+0001040130-24-000017	CostOfGoodsAndServicesSold	us-gaap/2023	20230630	1	USD			55718000.0000	
+0001040130-24-000017	DepreciationDepletionAndAmortization	us-gaap/2023	20220630	1	USD			753000.0000	
+0001040130-24-000017	EarningsPerShareDiluted	us-gaap/2023	20220630	1	USD			0.1300	
+0001040130-24-000017	EarningsPerShareDiluted	us-gaap/2023	20230630	1	USD			-0.0600	
+0001040130-24-000017	GeneralAndAdministrativeExpense	us-gaap/2023	20230630	1	USD			15711000.0000	
+0001040130-24-000017	Goodwill	us-gaap/2023	20230331	0	USD			0.0000	
+0001040130-24-000017	GrossProfit	us-gaap/2023	20220630	1	USD			19798000.0000	
+0001040130-24-000017	GrossProfit	us-gaap/2023	20230630	1	USD			22526000.0000	
+0001040130-24-000017	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	20220630	1	USD			3235000.0000	
+0001040130-24-000017	IncreaseDecreaseInPropertyAndOtherTaxesPayable	us-gaap/2023	20220630	1	USD			498000.0000	
+0001040130-24-000017	InventoryFinishedGoods	us-gaap/2023	20230630	0	USD			32324000.0000	
+0001040130-24-000017	Liabilities	us-gaap/2023	20230331	0	USD			57512000.0000	
+0001040130-24-000017	Liabilities	us-gaap/2023	20230630	0	USD			80031000.0000	
+0001040130-24-000017	LiabilitiesAndStockholdersEquity	us-gaap/2023	20230331	0	USD			167478000.0000	
+0001040130-24-000017	LiabilitiesAndStockholdersEquity	us-gaap/2023	20230630	0	USD			184275000.0000	
+0001040130-24-000017	LiabilitiesCurrent	us-gaap/2023	20230331	0	USD			57512000.0000	
+0001040130-24-000017	LiabilitiesCurrent	us-gaap/2023	20230630	0	USD			78763000.0000	
+0001040130-24-000017	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20220630	1	USD			6380000.0000	
+0001040130-24-000017	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230630	1	USD			562000.0000	
+0001040130-24-000017	NetIncomeLoss	us-gaap/2023	20220630	1	USD	Restatement=ScenarioPreviouslyReported;		2775000.0000	
+0001040130-24-000017	NetIncomeLoss	us-gaap/2023	20220630	1	USD			2687000.0000	
+0001040130-24-000017	NetIncomeLoss	us-gaap/2023	20230630	1	USD			-1136000.0000	
+0001040130-24-000017	OperatingIncomeLoss	us-gaap/2023	20220630	1	USD			3311000.0000	
+0001040130-24-000017	OperatingIncomeLoss	us-gaap/2023	20230630	1	USD			-2128000.0000	
+0001040130-24-000017	OtherNonoperatingIncomeExpense	us-gaap/2023	20220630	1	USD			198000.0000	
+0001040130-24-000017	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20220630	1	USD	Restatement=ScenarioPreviouslyReported;		982000.0000	
+0001040130-24-000017	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20220630	1	USD			982000.0000	
+0001040130-24-000017	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230630	1	USD			1153000.0000	
+0001040130-24-000017	PreferredStockParOrStatedValuePerShare	us-gaap/2023	20230331	0	USD			0.0010	
+0001040130-24-000017	PrepaidExpenseAndOtherAssetsCurrent	us-gaap/2023	20230630	0	USD			8530000.0000	
+0001040130-24-000017	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=RetainedEarnings;		91659000.0000	
+0001040130-24-000017	StockholdersEquity	us-gaap/2023	20230331	0	USD			109966000.0000	
+0001040130-24-000017	StockholdersEquity	us-gaap/2023	20230630	0	USD			104244000.0000	
+0001040130-24-000018	AccruedExpensesAndOtherCurrentLiabilities	0001040130-24-000018	20230930	0	USD			6695000.0000	
+0001040130-24-000018	Assets	us-gaap/2023	20230331	0	USD			167478000.0000	
+0001040130-24-000018	Assets	us-gaap/2023	20230930	0	USD	Restatement=RevisionOfPriorPeriodErrorCorrectionAdjustment;		3427000.0000	
+0001040130-24-000018	Assets	us-gaap/2023	20230930	0	USD			162698000.0000	
+0001040130-24-000018	AssetsCurrent	us-gaap/2023	20230331	0	USD			130431000.0000	
+0001040130-24-000018	AssetsCurrent	us-gaap/2023	20230930	0	USD			84640000.0000	
+0001040130-24-000018	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230331	0	USD			104086000.0000	
+0001040130-24-000018	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230930	0	USD			53471000.0000	
+0001040130-24-000018	ContractWithCustomerLiabilityCurrent	us-gaap/2023	20230930	0	USD			3573000.0000	
+0001040130-24-000018	CostOfGoodsAndServicesSold	us-gaap/2023	20220930	1	USD			46943000.0000	
+0001040130-24-000018	CostOfGoodsAndServicesSold	us-gaap/2023	20220930	2	USD			97187000.0000	
+0001040130-24-000018	CostOfGoodsAndServicesSold	us-gaap/2023	20230930	1	USD			50937000.0000	
+0001040130-24-000018	CostOfGoodsAndServicesSold	us-gaap/2023	20230930	2	USD			106655000.0000	
+0001040130-24-000018	EarningsPerShareDiluted	us-gaap/2023	20220930	1	USD			0.1400	
+0001040130-24-000018	EarningsPerShareDiluted	us-gaap/2023	20220930	2	USD			0.2700	
+0001040130-24-000018	EarningsPerShareDiluted	us-gaap/2023	20230930	1	USD			0.0300	
+0001040130-24-000018	EarningsPerShareDiluted	us-gaap/2023	20230930	2	USD			-0.0200	
+0001040130-24-000018	Goodwill	us-gaap/2023	20230331	0	USD			0.0000	
+0001040130-24-000018	GrossProfit	us-gaap/2023	20220930	1	USD			18317000.0000	
+0001040130-24-000018	GrossProfit	us-gaap/2023	20220930	2	USD			38115000.0000	
+0001040130-24-000018	GrossProfit	us-gaap/2023	20230930	1	USD			20062000.0000	
+0001040130-24-000018	GrossProfit	us-gaap/2023	20230930	2	USD			42588000.0000	
+0001040130-24-000018	IncomeTaxExpenseBenefit	us-gaap/2023	20220930	1	USD			1087000.0000	
+0001040130-24-000018	IncomeTaxExpenseBenefit	us-gaap/2023	20220930	2	USD			1635000.0000	
+0001040130-24-000018	IncreaseDecreaseInAccountsReceivable	us-gaap/2023	20220930	2	USD			-257000.0000	
+0001040130-24-000018	IncreaseDecreaseInOperatingLeaseRightOfUseAsset	0001040130-24-000018	20220930	2	USD			0.0000	
+0001040130-24-000018	Liabilities	us-gaap/2023	20230331	0	USD			57512000.0000	
+0001040130-24-000018	Liabilities	us-gaap/2023	20230930	0	USD	Restatement=ScenarioPreviouslyReported;		45600000.0000	
+0001040130-24-000018	Liabilities	us-gaap/2023	20230930	0	USD			62319000.0000	
+0001040130-24-000018	LiabilitiesAndStockholdersEquity	us-gaap/2023	20230331	0	USD			167478000.0000	
+0001040130-24-000018	LiabilitiesAndStockholdersEquity	us-gaap/2023	20230930	0	USD			162698000.0000	
+0001040130-24-000018	LiabilitiesCurrent	us-gaap/2023	20230331	0	USD			57512000.0000	
+0001040130-24-000018	LiabilitiesCurrent	us-gaap/2023	20230930	0	USD			61239000.0000	
+0001040130-24-000018	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20220930	2	USD	Restatement=ScenarioPreviouslyReported;		5108000.0000	
+0001040130-24-000018	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20220930	2	USD			5108000.0000	
+0001040130-24-000018	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230930	2	USD			-215000.0000	
+0001040130-24-000018	NetIncomeLoss	us-gaap/2023	20220930	1	USD	EquityComponents=RetainedEarnings;		2881000.0000	
+0001040130-24-000018	NetIncomeLoss	us-gaap/2023	20220930	1	USD			2881000.0000	
+0001040130-24-000018	NetIncomeLoss	us-gaap/2023	20220930	2	USD			5568000.0000	
+0001040130-24-000018	NetIncomeLoss	us-gaap/2023	20230930	1	USD			715000.0000	
+0001040130-24-000018	NetIncomeLoss	us-gaap/2023	20230930	2	USD			-421000.0000	
+0001040130-24-000018	NonoperatingIncomeExpense	us-gaap/2023	20230930	1	USD			405000.0000	
+0001040130-24-000018	OperatingIncomeLoss	us-gaap/2023	20220930	1	USD			3721000.0000	
+0001040130-24-000018	OperatingIncomeLoss	us-gaap/2023	20220930	2	USD			7032000.0000	
+0001040130-24-000018	OperatingIncomeLoss	us-gaap/2023	20230930	1	USD			875000.0000	
+0001040130-24-000018	OperatingIncomeLoss	us-gaap/2023	20230930	2	USD			-1253000.0000	
+0001040130-24-000018	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20220930	2	USD			2336000.0000	
+0001040130-24-000018	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230930	2	USD			2137000.0000	
+0001040130-24-000018	PreferredStockValue	us-gaap/2023	20230930	0	USD			9000.0000	
+0001040130-24-000018	RevenueFromContractWithCustomerIncludingAssessedTax	us-gaap/2023	20220930	2	USD			135302000.0000	
+0001040130-24-000018	StockholdersEquity	us-gaap/2023	20220930	0	USD	EquityComponents=AdditionalPaidInCapital;		14877000.0000	
+0001040130-24-000018	StockholdersEquity	us-gaap/2023	20230331	0	USD			109966000.0000	
+0001040130-24-000018	StockholdersEquity	us-gaap/2023	20230930	0	USD			100379000.0000	
+0001040130-24-000019	Assets	us-gaap/2023	20221231	0	USD			169614000.0000	
+0001040130-24-000019	Assets	us-gaap/2023	20230331	0	USD			167478000.0000	
+0001040130-24-000019	Assets	us-gaap/2023	20231231	0	USD			173350000.0000	
+0001040130-24-000019	AssetsCurrent	us-gaap/2023	20221231	0	USD	Restatement=ScenarioPreviouslyReported;		134019000.0000	
+0001040130-24-000019	AssetsCurrent	us-gaap/2023	20221231	0	USD			134019000.0000	
+0001040130-24-000019	AssetsCurrent	us-gaap/2023	20230331	0	USD			130431000.0000	
+0001040130-24-000019	AssetsCurrent	us-gaap/2023	20231231	0	USD			95549000.0000	
+0001040130-24-000019	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20221231	0	USD			102428000.0000	
+0001040130-24-000019	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230331	0	USD			104086000.0000	
+0001040130-24-000019	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			49440000.0000	
+0001040130-24-000019	CommitmentsAndContingencies	us-gaap/2023	20231231	0	USD				
+0001040130-24-000019	CommonStockParOrStatedValuePerShare	us-gaap/2023	20231231	0	USD			0.0010	
+0001040130-24-000019	ContractWithCustomerLiabilityCurrent	us-gaap/2023	20230930	0	USD			3600000.0000	
+0001040130-24-000019	CostOfGoodsAndServicesSold	us-gaap/2023	20221231	1	USD			43632000.0000	
+0001040130-24-000019	CostOfGoodsAndServicesSold	us-gaap/2023	20221231	3	USD			140819000.0000	
+0001040130-24-000019	CostOfGoodsAndServicesSold	us-gaap/2023	20231231	1	USD			47434000.0000	
+0001040130-24-000019	CostOfGoodsAndServicesSold	us-gaap/2023	20231231	3	USD			154089000.0000	
+0001040130-24-000019	EarningsPerShareDiluted	us-gaap/2023	20221231	1	USD			-0.0100	
+0001040130-24-000019	EarningsPerShareDiluted	us-gaap/2023	20221231	3	USD			0.2600	
+0001040130-24-000019	EarningsPerShareDiluted	us-gaap/2023	20231231	1	USD			-0.1000	
+0001040130-24-000019	EarningsPerShareDiluted	us-gaap/2023	20231231	3	USD			-0.1200	
+0001040130-24-000019	Goodwill	us-gaap/2023	20230331	0	USD			0.0000	
+0001040130-24-000019	GrossProfit	us-gaap/2023	20221231	1	USD			15238000.0000	
+0001040130-24-000019	GrossProfit	us-gaap/2023	20221231	3	USD			53353000.0000	
+0001040130-24-000019	GrossProfit	us-gaap/2023	20231231	1	USD			17883000.0000	
+0001040130-24-000019	GrossProfit	us-gaap/2023	20231231	3	USD			60471000.0000	
+0001040130-24-000019	IntangibleAndOtherAssets	0001040130-24-000019	20230331	0	USD			5860000.0000	
+0001040130-24-000019	IntangibleAndOtherAssets	0001040130-24-000019	20231231	0	USD			16992000.0000	
+0001040130-24-000019	Liabilities	us-gaap/2023	20221231	0	USD			54744000.0000	
+0001040130-24-000019	Liabilities	us-gaap/2023	20230331	0	USD			57512000.0000	
+0001040130-24-000019	Liabilities	us-gaap/2023	20231231	0	USD			73290000.0000	
+0001040130-24-000019	LiabilitiesAndStockholdersEquity	us-gaap/2023	20221231	0	USD			169614000.0000	
+0001040130-24-000019	LiabilitiesAndStockholdersEquity	us-gaap/2023	20230331	0	USD			167478000.0000	
+0001040130-24-000019	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			173350000.0000	
+0001040130-24-000019	LiabilitiesCurrent	us-gaap/2023	20221231	0	USD			54744000.0000	
+0001040130-24-000019	LiabilitiesCurrent	us-gaap/2023	20230331	0	USD			57512000.0000	
+0001040130-24-000019	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			72400000.0000	
+0001040130-24-000019	NetCashProvidedByUsedInFinancingActivities	us-gaap/2023	20221231	3	USD			-18402000.0000	
+0001040130-24-000019	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20221231	3	USD			18079000.0000	
+0001040130-24-000019	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20231231	3	USD			-2808000.0000	
+0001040130-24-000019	NetIncomeLoss	us-gaap/2023	20221231	1	USD			-212000.0000	
+0001040130-24-000019	NetIncomeLoss	us-gaap/2023	20221231	3	USD			5356000.0000	
+0001040130-24-000019	NetIncomeLoss	us-gaap/2023	20231231	1	USD	EquityComponents=RetainedEarnings;		-2027000.0000	
+0001040130-24-000019	NetIncomeLoss	us-gaap/2023	20231231	1	USD			-2027000.0000	
+0001040130-24-000019	NetIncomeLoss	us-gaap/2023	20231231	3	USD			-2448000.0000	
+0001040130-24-000019	OperatingIncomeLoss	us-gaap/2023	20221231	1	USD	Restatement=ScenarioPreviouslyReported;		-769000.0000	
+0001040130-24-000019	OperatingIncomeLoss	us-gaap/2023	20221231	1	USD			-769000.0000	
+0001040130-24-000019	OperatingIncomeLoss	us-gaap/2023	20221231	3	USD			6263000.0000	
+0001040130-24-000019	OperatingIncomeLoss	us-gaap/2023	20231231	1	USD			-3074000.0000	
+0001040130-24-000019	OperatingIncomeLoss	us-gaap/2023	20231231	3	USD			-4327000.0000	
+0001040130-24-000019	OtherNonoperatingIncomeExpense	us-gaap/2023	20231231	3	USD			1053000.0000	
+0001040130-24-000019	PaymentsOfDividendsCommonStock	us-gaap/2023	20221231	3	USD			18402000.0000	
+0001040130-24-000019	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20221231	3	USD	Restatement=ScenarioPreviouslyReported;		3329000.0000	
+0001040130-24-000019	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20221231	3	USD			3329000.0000	
+0001040130-24-000019	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20231231	3	USD			3260000.0000	
+0001040130-24-000019	PreferredStockSharesIssued	us-gaap/2023	20221231	0	shares			2500.0000	
+0001040130-24-000019	StockholdersEquity	us-gaap/2023	20220930	0	USD	EquityComponents=AdditionalPaidInCapital;		14877000.0000	
+0001040130-24-000019	StockholdersEquity	us-gaap/2023	20221231	0	USD			114870000.0000	
+0001040130-24-000019	StockholdersEquity	us-gaap/2023	20230331	0	USD			109966000.0000	
+0001040130-24-000019	StockholdersEquity	us-gaap/2023	20231231	0	USD			100060000.0000	
+0001040130-24-000046	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20240331	4	USD			6869000.0000	
+0001040130-24-000046	Assets	us-gaap/2023	20230331	0	USD			167478000.0000	
+0001040130-24-000046	Assets	us-gaap/2023	20240331	0	USD			169884000.0000	
+0001040130-24-000046	AssetsCurrent	us-gaap/2023	20230331	0	USD			130431000.0000	
+0001040130-24-000046	AssetsCurrent	us-gaap/2023	20240331	0	USD			93648000.0000	
+0001040130-24-000046	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230331	0	USD			104086000.0000	
+0001040130-24-000046	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			55296000.0000	
+0001040130-24-000046	CostOfGoodsAndServicesSold	us-gaap/2023	20220331	4	USD			195341000.0000	
+0001040130-24-000046	CostOfGoodsAndServicesSold	us-gaap/2023	20230331	4	USD			185844000.0000	
+0001040130-24-000046	CostOfGoodsAndServicesSold	us-gaap/2023	20240331	4	USD			202416000.0000	
+0001040130-24-000046	EarningsPerShareDiluted	us-gaap/2023	20220331	4	USD			0.9200	
+0001040130-24-000046	EarningsPerShareDiluted	us-gaap/2023	20230331	4	USD			0.2500	
+0001040130-24-000046	EarningsPerShareDiluted	us-gaap/2023	20240331	4	USD			-0.3700	
+0001040130-24-000046	Goodwill	us-gaap/2023	20230331	0	USD			0.0000	
+0001040130-24-000046	GrossProfit	us-gaap/2023	20220331	4	USD			76941000.0000	
+0001040130-24-000046	GrossProfit	us-gaap/2023	20230331	4	USD			70735000.0000	
+0001040130-24-000046	GrossProfit	us-gaap/2023	20240331	4	USD			78648000.0000	
+0001040130-24-000046	IncreaseDecreaseInAccruedLiabilitiesAndOtherOperatingLiabilities	us-gaap/2023	20240331	4	USD			276000.0000	
+0001040130-24-000046	IncreaseDecreaseInFinishedGoodsAndWorkInProcessInventories	us-gaap/2023	20240331	4	USD			6417000.0000	
+0001040130-24-000046	IncreaseDecreaseInOperatingLeaseRightOfUseAsset	0001040130-24-000046	20230331	4	USD			0.0000	
+0001040130-24-000046	IncreaseDecreaseInPropertyAndOtherTaxesPayable	us-gaap/2023	20220331	4	USD			2928000.0000	
+0001040130-24-000046	InventoryFinishedGoods	us-gaap/2023	20240331	0	USD			28556000.0000	
+0001040130-24-000046	Liabilities	us-gaap/2023	20230331	0	USD			57512000.0000	
+0001040130-24-000046	Liabilities	us-gaap/2023	20240331	0	USD			73153000.0000	
+0001040130-24-000046	LiabilitiesAndStockholdersEquity	us-gaap/2023	20230331	0	USD			167478000.0000	
+0001040130-24-000046	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			169884000.0000	
+0001040130-24-000046	LiabilitiesCurrent	us-gaap/2023	20230331	0	USD			57512000.0000	
+0001040130-24-000046	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			72158000.0000	
+0001040130-24-000046	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20220331	4	USD			18498000.0000	
+0001040130-24-000046	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	4	USD			27803000.0000	
+0001040130-24-000046	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	4	USD			4317000.0000	
+0001040130-24-000046	NetIncomeLoss	us-gaap/2023	20220331	4	USD			18716000.0000	
+0001040130-24-000046	NetIncomeLoss	us-gaap/2023	20230331	4	USD	EquityComponents=RetainedEarnings;		5140000.0000	
+0001040130-24-000046	NetIncomeLoss	us-gaap/2023	20230331	4	USD			5140000.0000	
+0001040130-24-000046	NetIncomeLoss	us-gaap/2023	20240331	4	USD			-7464000.0000	
+0001040130-24-000046	OperatingIncomeLoss	us-gaap/2023	20220331	4	USD			24290000.0000	
+0001040130-24-000046	OperatingIncomeLoss	us-gaap/2023	20230331	4	USD			6051000.0000	
+0001040130-24-000046	OperatingIncomeLoss	us-gaap/2023	20240331	4	USD			-8162000.0000	
+0001040130-24-000046	OtherNonoperatingIncomeExpense	us-gaap/2023	20240331	4	USD			1378000.0000	
+0001040130-24-000046	PaymentsToAcquireInterestInSubsidiariesAndAffiliates	us-gaap/2023	20230331	4	USD			5000000.0000	
+0001040130-24-000046	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20220331	4	USD			1752000.0000	
+0001040130-24-000046	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	4	USD			5260000.0000	
+0001040130-24-000046	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	4	USD			4511000.0000	
+0001040130-24-000046	PreferredStockParOrStatedValuePerShare	us-gaap/2023	19980430	0	USD			0.0010	
+0001040130-24-000046	StockholdersEquity	us-gaap/2023	20210331	0	USD	EquityComponents=CommonStock;		20000.0000	
+0001040130-24-000046	StockholdersEquity	us-gaap/2023	20210331	0	USD			124929000.0000	
+0001040130-24-000046	StockholdersEquity	us-gaap/2023	20220331	0	USD			123450000.0000	
+0001040130-24-000046	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=CommonStock;		21000.0000	
+0001040130-24-000046	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=RetainedEarnings;		91659000.0000	
+0001040130-24-000046	StockholdersEquity	us-gaap/2023	20230331	0	USD			109966000.0000	
+0001040130-24-000046	StockholdersEquity	us-gaap/2023	20240331	0	USD	EquityComponents=CommonStock;		21000.0000	
+0001040130-24-000046	StockholdersEquity	us-gaap/2023	20240331	0	USD			96731000.0000	
+0001133311-24-000021	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20230331	1	USD			396000.0000	
+0001133311-24-000021	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20240331	1	USD			95000.0000	
+0001133311-24-000021	Assets	us-gaap/2023	20231231	0	USD			55382000.0000	
+0001133311-24-000021	Assets	us-gaap/2023	20240331	0	USD			54736000.0000	
+0001133311-24-000021	AssetsCurrent	us-gaap/2023	20231231	0	USD			30768000.0000	
+0001133311-24-000021	AssetsCurrent	us-gaap/2023	20240331	0	USD			31588000.0000	
+0001133311-24-000021	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			15713000.0000	
+0001133311-24-000021	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			16190000.0000	
+0001133311-24-000021	CommitmentsAndContingencies	us-gaap/2023	20231231	0	USD			0.0000	
+0001133311-24-000021	CommonStockParOrStatedValuePerShare	us-gaap/2023	20231231	0	USD			0.0100	
+0001133311-24-000021	CostOfGoodsAndServicesSold	us-gaap/2023	20230331	1	USD			2691000.0000	
+0001133311-24-000021	CostOfGoodsAndServicesSold	us-gaap/2023	20240331	1	USD			2640000.0000	
+0001133311-24-000021	DepreciationAndAmortization	us-gaap/2023	20230331	1	USD			478000.0000	
+0001133311-24-000021	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			0.2300	
+0001133311-24-000021	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			0.3100	
+0001133311-24-000021	GrossProfit	us-gaap/2023	20230331	1	USD			18910000.0000	
+0001133311-24-000021	GrossProfit	us-gaap/2023	20240331	1	USD			19345000.0000	
+0001133311-24-000021	IncomeLossFromContinuingOperationsPerBasicShare	us-gaap/2023	20240331	1	USD			0.3100	
+0001133311-24-000021	IncreaseDecreaseInOtherOperatingLiabilities	us-gaap/2023	20240331	1	USD			197000.0000	
+0001133311-24-000021	Liabilities	us-gaap/2023	20231231	0	USD			46499000.0000	
+0001133311-24-000021	Liabilities	us-gaap/2023	20240331	0	USD			45944000.0000	
+0001133311-24-000021	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			55382000.0000	
+0001133311-24-000021	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			54736000.0000	
+0001133311-24-000021	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			34190000.0000	
+0001133311-24-000021	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			33514000.0000	
+0001133311-24-000021	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	1	USD			535000.0000	
+0001133311-24-000021	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	1	USD			4621000.0000	
+0001133311-24-000021	NetIncomeLoss	us-gaap/2023	20230331	1	USD			3673000.0000	
+0001133311-24-000021	NetIncomeLoss	us-gaap/2023	20240331	1	USD			4236000.0000	
+0001133311-24-000021	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD	BusinessSegments=NewInitiativesSegment;		-217000.0000	
+0001133311-24-000021	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD			4711000.0000	
+0001133311-24-000021	OperatingIncomeLoss	us-gaap/2023	20240331	1	USD			5591000.0000	
+0001133311-24-000021	OperatingLeasePayments	us-gaap/2023	20230331	1	USD			860000.0000	
+0001133311-24-000021	OperatingLeaseRightOfUseAsset	us-gaap/2023	20231231	0	USD			6015000.0000	
+0001133311-24-000021	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	1	USD			111000.0000	
+0001133311-24-000021	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	1	USD			35000.0000	
+0001133311-24-000021	ProfitLoss	us-gaap/2023	20230331	1	USD			3681000.0000	
+0001133311-24-000021	ProfitLoss	us-gaap/2023	20240331	1	USD	EquityComponents=Parent;		4236000.0000	
+0001133311-24-000021	ProfitLoss	us-gaap/2023	20240331	1	USD			4225000.0000	
+0001133311-24-000021	ProvisionForOtherLosses	us-gaap/2023	20230331	1	USD			-712000.0000	
+0001133311-24-000021	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20230331	1	USD	BusinessSegments=JFCTravelGroupCo.;ConsolidationItems=OperatingSegments;		948000.0000	
+0001133311-24-000021	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20230331	1	USD	ConsolidationItems=IntersegmentElimination;		0.0000	
+0001133311-24-000021	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20230331	1	USD			21601000.0000	
+0001133311-24-000021	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20240331	1	USD			21985000.0000	
+0001133311-24-000021	StockholdersEquity	us-gaap/2023	20231231	0	USD			4186000.0000	
+0001133311-24-000021	StockholdersEquity	us-gaap/2023	20240331	0	USD			4106000.0000	
+0001133311-24-000021	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20221231	0	USD			8851000.0000	
+0001133311-24-000021	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20230331	0	USD			12822000.0000	
+0001133311-24-000021	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		-4607000.0000	
+0001133311-24-000021	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD			8883000.0000	
+0001133311-24-000021	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD			8792000.0000	
+0001213900-24-033048	Assets	us-gaap/2023	20221231	0	USD			69687000.0000	
+0001213900-24-033048	Assets	us-gaap/2023	20231231	0	USD			45270000.0000	
+0001213900-24-033048	AssetsCurrent	us-gaap/2023	20221231	0	USD			44893000.0000	
+0001213900-24-033048	AssetsCurrent	us-gaap/2023	20231231	0	USD			24009000.0000	
+0001213900-24-033048	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20221231	0	USD			10457000.0000	
+0001213900-24-033048	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			430000.0000	
+0001213900-24-033048	CostOfGoodsAndServicesSold	us-gaap/2023	20221231	4	USD			90054000.0000	
+0001213900-24-033048	CostOfGoodsAndServicesSold	us-gaap/2023	20231231	4	USD			11590000.0000	
+0001213900-24-033048	EarningsPerShareDiluted	us-gaap/2023	20221231	4	USD			-902.1900	
+0001213900-24-033048	EarningsPerShareDiluted	us-gaap/2023	20231231	4	USD			-12.5100	
+0001213900-24-033048	GainsLossesOnExtinguishmentOfDebt	us-gaap/2023	20221231	4	USD			-38985000.0000	
+0001213900-24-033048	GrossProfit	us-gaap/2023	20221231	4	USD			-31795000.0000	
+0001213900-24-033048	GrossProfit	us-gaap/2023	20231231	4	USD			5278000.0000	
+0001213900-24-033048	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	20221231	4	USD			-188284000.0000	
+0001213900-24-033048	IncreaseDecreaseInOperatingLeaseRightOfUseAssetNet	0001213900-24-033048	20221231	4	USD			731000.0000	
+0001213900-24-033048	InterestIncomeExpenseNet	us-gaap/2023	20231231	4	USD			-1853000.0000	
+0001213900-24-033048	Liabilities	us-gaap/2023	20221231	0	USD			78728000.0000	
+0001213900-24-033048	Liabilities	us-gaap/2023	20231231	0	USD			59980000.0000	
+0001213900-24-033048	LiabilitiesAndStockholdersEquity	us-gaap/2023	20221231	0	USD			69687000.0000	
+0001213900-24-033048	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			45270000.0000	
+0001213900-24-033048	LiabilitiesCurrent	us-gaap/2023	20221231	0	USD			70602000.0000	
+0001213900-24-033048	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			41249000.0000	
+0001213900-24-033048	MarketableSecuritiesCurrent	us-gaap/2023	20231231	0	USD			4000.0000	
+0001213900-24-033048	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20221231	4	USD			-72021000.0000	
+0001213900-24-033048	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20231231	4	USD			-30974000.0000	
+0001213900-24-033048	NetIncomeLoss	us-gaap/2023	20221231	4	USD			-188173000.0000	
+0001213900-24-033048	NetIncomeLoss	us-gaap/2023	20231231	4	USD			-18649000.0000	
+0001213900-24-033048	OperatingIncomeLoss	us-gaap/2023	20221231	4	USD			-193326000.0000	
+0001213900-24-033048	OperatingIncomeLoss	us-gaap/2023	20231231	4	USD			-18978000.0000	
+0001213900-24-033048	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20221231	4	USD			8134000.0000	
+0001213900-24-033048	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20231231	4	USD			59000.0000	
+0001213900-24-033048	ProceedsFromSaleAndMaturityOfMarketableSecurities	us-gaap/2023	20221231	4	USD			329009000.0000	
+0001213900-24-033048	ProfitLoss	us-gaap/2023	20221231	4	USD	EquityComponents=RetainedEarnings;		-188173000.0000	
+0001213900-24-033048	ProfitLoss	us-gaap/2023	20221231	4	USD			-188307000.0000	
+0001213900-24-033048	ProfitLoss	us-gaap/2023	20231231	4	USD	EquityComponents=PreferredStock;			
+0001213900-24-033048	ProfitLoss	us-gaap/2023	20231231	4	USD			-18650000.0000	
+0001213900-24-033048	ProvisionForOtherCreditLosses	us-gaap/2023	20231231	4	USD			-15261000.0000	
+0001213900-24-033048	Revenues	us-gaap/2023	20221231	4	USD	TimingOfTransferOfGoodOrService=TransferredAtPointInTime;		34813000.0000	
+0001213900-24-033048	Revenues	us-gaap/2023	20221231	4	USD			58259000.0000	
+0001213900-24-033048	Revenues	us-gaap/2023	20231231	4	USD	ConcentrationRiskByBenchmark=SalesRevenueNet;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=CompanyCustomersNumberOneThreeNine;			
+0001213900-24-033048	Revenues	us-gaap/2023	20231231	4	USD			16868000.0000	
+0001213900-24-033048	StockIssuedDuringPeriodSharesStockOptionsExercised	us-gaap/2023	20221231	8	shares			43.0000	
+0001213900-24-033048	StockholdersEquity	us-gaap/2023	20221231	0	USD			-9272000.0000	
+0001213900-24-033048	StockholdersEquity	us-gaap/2023	20231231	0	USD			-14940000.0000	
+0001213900-24-033048	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20211231	0	USD			137424000.0000	
+0001213900-24-033048	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20221231	0	USD			-9041000.0000	
+0001213900-24-033048	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD	EquityComponents=RetainedEarnings;		-265797000.0000	
+0001213900-24-033048	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD			-14710000.0000	
+0001213900-24-033048	WarrantsAndRightsOutstanding	us-gaap/2023	20221231	0	USD			5985000.0000	
+0001213900-24-033048	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	20221231	4	shares			208573.0000	
+0001213900-24-045393	AccountsReceivableNetCurrent	us-gaap/2024	20240331	0	USD			211000.0000	
+0001213900-24-045393	Assets	us-gaap/2024	20231231	0	USD			45270000.0000	
+0001213900-24-045393	Assets	us-gaap/2024	20240331	0	USD			40861000.0000	
+0001213900-24-045393	AssetsCurrent	us-gaap/2024	20231231	0	USD			24009000.0000	
+0001213900-24-045393	AssetsCurrent	us-gaap/2024	20240331	0	USD			20892000.0000	
+0001213900-24-045393	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20231231	0	USD			430000.0000	
+0001213900-24-045393	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20240331	0	USD			95000.0000	
+0001213900-24-045393	CostOfGoodsAndServicesSold	us-gaap/2024	20230331	1	USD			4816000.0000	
+0001213900-24-045393	CostOfGoodsAndServicesSold	us-gaap/2024	20240331	1	USD			1869000.0000	
+0001213900-24-045393	EarningsPerShareDiluted	us-gaap/2024	20230331	1	USD			-9.6300	
+0001213900-24-045393	EarningsPerShareDiluted	us-gaap/2024	20240331	1	USD				
+0001213900-24-045393	GainOnSupplyAgreement	0001213900-24-045393	20230331	1	USD				
+0001213900-24-045393	GeneralAndAdministrativeExpense	us-gaap/2024	20230331	1	USD			6931000.0000	
+0001213900-24-045393	GrossProfit	us-gaap/2024	20230331	1	USD			988000.0000	
+0001213900-24-045393	GrossProfit	us-gaap/2024	20240331	1	USD			729000.0000	
+0001213900-24-045393	Liabilities	us-gaap/2024	20231231	0	USD			59980000.0000	
+0001213900-24-045393	Liabilities	us-gaap/2024	20240331	0	USD			50586000.0000	
+0001213900-24-045393	LiabilitiesAndStockholdersEquity	us-gaap/2024	20231231	0	USD			45270000.0000	
+0001213900-24-045393	LiabilitiesAndStockholdersEquity	us-gaap/2024	20240331	0	USD			40861000.0000	
+0001213900-24-045393	LiabilitiesCurrent	us-gaap/2024	20231231	0	USD			41249000.0000	
+0001213900-24-045393	LiabilitiesCurrent	us-gaap/2024	20240331	0	USD			27740000.0000	
+0001213900-24-045393	LongTermAccountsNotesAndLoansReceivableNetNoncurrent	us-gaap/2024	20240331	0	USD			10891000.0000	
+0001213900-24-045393	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20230331	1	USD			-9469000.0000	
+0001213900-24-045393	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20240331	1	USD			-2987000.0000	
+0001213900-24-045393	NetIncomeLoss	us-gaap/2024	20230331	1	USD			-10327000.0000	
+0001213900-24-045393	NetIncomeLoss	us-gaap/2024	20240331	1	USD			-38000.0000	
+0001213900-24-045393	OperatingIncomeLoss	us-gaap/2024	20230331	1	USD			-7584000.0000	
+0001213900-24-045393	OperatingIncomeLoss	us-gaap/2024	20240331	1	USD			-780000.0000	
+0001213900-24-045393	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20230331	1	USD			59000.0000	
+0001213900-24-045393	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20240331	1	USD			2000.0000	
+0001213900-24-045393	ProfitLoss	us-gaap/2024	20230331	1	USD	EquityComponents=CommonStock;			
+0001213900-24-045393	ProfitLoss	us-gaap/2024	20230331	1	USD			-10327000.0000	
+0001213900-24-045393	ProfitLoss	us-gaap/2024	20240331	1	USD	EquityComponents=CommonStock;			
+0001213900-24-045393	ProfitLoss	us-gaap/2024	20240331	1	USD	EquityComponents=Parent;		-38000.0000	
+0001213900-24-045393	ProfitLoss	us-gaap/2024	20240331	1	USD			-38000.0000	
+0001213900-24-045393	Revenues	us-gaap/2024	20230331	1	USD			5804000.0000	
+0001213900-24-045393	Revenues	us-gaap/2024	20240331	1	USD			2598000.0000	
+0001213900-24-045393	ShareBasedCompensation	us-gaap/2024	20230331	1	USD			859000.0000	
+0001213900-24-045393	StockIssuedDuringPeriodValueConversionOfConvertibleSecurities	us-gaap/2024	20240331	1	USD			1731000.0000	
+0001213900-24-045393	StockIssuedDuringPeriodValueIssuanceStockToPurePressure	0001213900-24-045393	20230331	1	USD				
+0001213900-24-045393	StockIssuedDuringPeriodValueOfIssuanceOfCommonStockThroughAnatTheMarketOfferingNetOfFees	0001213900-24-045393	20230331	1	USD			1545000.0000	
+0001213900-24-045393	StockholdersEquity	us-gaap/2024	20231231	0	USD			-14940000.0000	
+0001213900-24-045393	StockholdersEquity	us-gaap/2024	20240331	0	USD			-9955000.0000	
+0001213900-24-045393	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20221231	0	USD			-9041000.0000	
+0001213900-24-045393	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20230331	0	USD	EquityComponents=CommonStock;		1000.0000	
+0001213900-24-045393	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20230331	0	USD			-16939000.0000	
+0001213900-24-045393	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20231231	0	USD	EquityComponents=Parent;		-14940000.0000	
+0001213900-24-045393	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20231231	0	USD			-14710000.0000	
+0001213900-24-045393	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20240331	0	USD			-9725000.0000	
+0001213900-24-045393	TradePayablesRefinancedIntoConsolidatedNotesPayables	0001213900-24-045393	20230331	1	USD				
+0001213900-24-045393	WarrantsAndRightsOutstanding	us-gaap/2024	20240331	0	USD			417000.0000	
+0001227654-24-000110	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20230331	1	USD			3100000.0000	
+0001227654-24-000110	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20240331	1	USD			-4900000.0000	
+0001227654-24-000110	Assets	us-gaap/2023	20230930	0	USD			1818000000.0000	
+0001227654-24-000110	Assets	us-gaap/2023	20240331	0	USD			1652100000.0000	
+0001227654-24-000110	AssetsCurrent	us-gaap/2023	20230930	0	USD			593800000.0000	
+0001227654-24-000110	AssetsCurrent	us-gaap/2023	20240331	0	USD			598100000.0000	
+0001227654-24-000110	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230930	0	USD			38700000.0000	
+0001227654-24-000110	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			40000000.0000	
+0001227654-24-000110	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect	us-gaap/2023	20230331	2	USD			203600000.0000	
+0001227654-24-000110	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			-0.5300	
+0001227654-24-000110	EarningsPerShareDiluted	us-gaap/2023	20230331	2	USD			-0.5500	
+0001227654-24-000110	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			-1.1600	
+0001227654-24-000110	EarningsPerShareDiluted	us-gaap/2023	20240331	2	USD			-2.9900	
+0001227654-24-000110	EmployeeRelatedLiabilitiesCurrent	us-gaap/2023	20230930	0	USD			25700000.0000	
+0001227654-24-000110	ForeignCurrencyTransactionGainLossBeforeTax	us-gaap/2023	20230331	2	USD			-2300000.0000	
+0001227654-24-000110	GoodwillAndIntangibleAssetImpairment	us-gaap/2023	20230331	2	USD			0.0000	
+0001227654-24-000110	GrossProfit	us-gaap/2023	20230331	1	USD			85200000.0000	
+0001227654-24-000110	GrossProfit	us-gaap/2023	20230331	2	USD			155200000.0000	
+0001227654-24-000110	GrossProfit	us-gaap/2023	20240331	1	USD			72900000.0000	
+0001227654-24-000110	GrossProfit	us-gaap/2023	20240331	2	USD			143500000.0000	
+0001227654-24-000110	IncomeLossFromContinuingOperations	us-gaap/2023	20240331	2	USD			-123100000.0000	
+0001227654-24-000110	IncreaseDecreaseInOtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	20230331	2	USD			41200000.0000	
+0001227654-24-000110	LiabilitiesAndStockholdersEquity	us-gaap/2023	20230930	0	USD			1818000000.0000	
+0001227654-24-000110	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			1652100000.0000	
+0001227654-24-000110	LiabilitiesCurrent	us-gaap/2023	20230930	0	USD			275800000.0000	
+0001227654-24-000110	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			200900000.0000	
+0001227654-24-000110	NetCashProvidedByUsedInInvestingActivities	us-gaap/2023	20231231	1	USD			-49600000.0000	
+0001227654-24-000110	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	2	USD			149500000.0000	
+0001227654-24-000110	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20231231	1	USD			-52000000.0000	
+0001227654-24-000110	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	2	USD			22300000.0000	
+0001227654-24-000110	NetIncomeLoss	us-gaap/2023	20230331	1	USD			-21600000.0000	
+0001227654-24-000110	NetIncomeLoss	us-gaap/2023	20230331	2	USD	ReclassificationOutOfAccumulatedOtherComprehensiveIncome=ReclassificationOutOfAccumulatedOtherComprehensiveIncome;		400000.0000	
+0001227654-24-000110	NetIncomeLoss	us-gaap/2023	20230331	2	USD			-21900000.0000	
+0001227654-24-000110	NetIncomeLoss	us-gaap/2023	20240331	1	USD			-48000000.0000	
+0001227654-24-000110	NetIncomeLoss	us-gaap/2023	20240331	2	USD			-123100000.0000	
+0001227654-24-000110	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD			47900000.0000	
+0001227654-24-000110	OperatingIncomeLoss	us-gaap/2023	20230331	2	USD			75800000.0000	
+0001227654-24-000110	OperatingIncomeLoss	us-gaap/2023	20240331	1	USD			-45800000.0000	
+0001227654-24-000110	OperatingIncomeLoss	us-gaap/2023	20240331	2	USD			-101100000.0000	
+0001227654-24-000110	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20230331	1	USD	ConsolidationItems=IntersegmentElimination;		-1400000.0000	
+0001227654-24-000110	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20230331	1	USD	ProductOrService=SOP;		49100000.0000	
+0001227654-24-000110	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20230331	1	USD			411100000.0000	
+0001227654-24-000110	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20230331	2	USD	ConsolidationItems=CorporateNonSegment;ProductOrService=SOP;		0.0000	
+0001227654-24-000110	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20230331	2	USD			763500000.0000	
+0001227654-24-000110	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20240331	1	USD			364000000.0000	
+0001227654-24-000110	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20240331	2	USD			705700000.0000	
+0001227654-24-000110	StockholdersEquity	us-gaap/2023	20220930	0	USD	EquityComponents=AdditionalPaidInCapital;		152100000.0000	
+0001227654-24-000110	StockholdersEquity	us-gaap/2023	20220930	0	USD			256400000.0000	
+0001227654-24-000110	StockholdersEquity	us-gaap/2023	20221231	0	USD			509800000.0000	
+0001227654-24-000110	StockholdersEquity	us-gaap/2023	20230331	0	USD			485400000.0000	
+0001227654-24-000110	StockholdersEquity	us-gaap/2023	20230930	0	USD			517200000.0000	
+0001227654-24-000110	StockholdersEquity	us-gaap/2023	20231231	0	USD			459800000.0000	
+0001227654-24-000110	StockholdersEquity	us-gaap/2023	20240331	0	USD			387700000.0000	
+0001227654-24-000110	UnrealizedGainLossOnDerivativesAndCommodityContracts	us-gaap/2023	20230331	2	USD			-2300000.0000	
+0001410578-24-000633	Assets	us-gaap/2023	20230930	0	USD			142509149.0000	
+0001410578-24-000633	Assets	us-gaap/2023	20240331	0	USD			136116416.0000	
+0001410578-24-000633	AssetsCurrent	us-gaap/2023	20230930	0	USD			95182582.0000	
+0001410578-24-000633	AssetsCurrent	us-gaap/2023	20240331	0	USD			89117444.0000	
+0001410578-24-000633	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230930	0	USD			16431572.0000	
+0001410578-24-000633	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			12091466.0000	
+0001410578-24-000633	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect	us-gaap/2023	20230331	2	USD			4168084.0000	
+0001410578-24-000633	CommonStockDividendsShares	us-gaap/2023	20231231	1	shares			16567185.0000	
+0001410578-24-000633	CommonStockValue	us-gaap/2023	20240331	0	USD			1790.0000	
+0001410578-24-000633	ContractWithCustomerLiabilityCurrent	us-gaap/2023	20230930	0	USD			17743001.0000	
+0001410578-24-000633	CostOfGoodsAndServicesSold	us-gaap/2023	20230331	1	USD			49772790.0000	
+0001410578-24-000633	CostOfGoodsAndServicesSold	us-gaap/2023	20230331	2	USD			103829113.0000	
+0001410578-24-000633	CostOfGoodsAndServicesSold	us-gaap/2023	20240331	1	USD			64888101.0000	
+0001410578-24-000633	CostOfGoodsAndServicesSold	us-gaap/2023	20240331	2	USD			144212327.0000	
+0001410578-24-000633	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			-0.1100	
+0001410578-24-000633	EarningsPerShareDiluted	us-gaap/2023	20230331	2	USD			-0.1000	
+0001410578-24-000633	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			-0.0700	
+0001410578-24-000633	EarningsPerShareDiluted	us-gaap/2023	20240331	2	USD			0.0600	
+0001410578-24-000633	GrossProfit	us-gaap/2023	20230331	1	USD			3900653.0000	
+0001410578-24-000633	GrossProfit	us-gaap/2023	20230331	2	USD			9886915.0000	
+0001410578-24-000633	GrossProfit	us-gaap/2023	20240331	1	USD			6239554.0000	
+0001410578-24-000633	GrossProfit	us-gaap/2023	20240331	2	USD			17078515.0000	
+0001410578-24-000633	IncreaseDecreaseInContractWithCustomerLiabilityDecreaseInBillingsInExcessOfCostsAndEstimatedEarningsOnUncompletedProjects	0001410578-24-000633	20230331	2	USD			1016632.0000	
+0001410578-24-000633	IncreaseDecreaseInOtherReceivables	us-gaap/2023	20230331	2	USD			309085.0000	
+0001410578-24-000633	Liabilities	us-gaap/2023	20230930	0	USD			107920160.0000	
+0001410578-24-000633	Liabilities	us-gaap/2023	20240331	0	USD			101552535.0000	
+0001410578-24-000633	LiabilitiesAndStockholdersEquity	us-gaap/2023	20230930	0	USD			142509149.0000	
+0001410578-24-000633	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			136116416.0000	
+0001410578-24-000633	LiabilitiesCurrent	us-gaap/2023	20230930	0	USD			79904146.0000	
+0001410578-24-000633	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			76768055.0000	
+0001410578-24-000633	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	2	USD			11975216.0000	
+0001410578-24-000633	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	2	USD			183114.0000	
+0001410578-24-000633	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD			-1987094.0000	
+0001410578-24-000633	OperatingIncomeLoss	us-gaap/2023	20230331	2	USD			-1316970.0000	
+0001410578-24-000633	OperatingIncomeLoss	us-gaap/2023	20240331	1	USD			-1082397.0000	
+0001410578-24-000633	OperatingIncomeLoss	us-gaap/2023	20240331	2	USD			2557844.0000	
+0001410578-24-000633	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	2	USD			5774905.0000	
+0001410578-24-000633	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	2	USD			3586106.0000	
+0001410578-24-000633	ProceedsFromRepaymentsOfShortTermDebt	us-gaap/2023	20230331	2	USD			-1618718.0000	
+0001410578-24-000633	ProceedsFromSaleOfPropertyPlantAndEquipment	us-gaap/2023	20240331	2	USD			943938.0000	
+0001410578-24-000633	RevenueFromContractWithCustomerIncludingAssessedTax	us-gaap/2023	20240331	1	USD			71127655.0000	
+0001410578-24-000633	RevenueFromContractWithCustomerIncludingAssessedTax	us-gaap/2023	20240331	2	USD			161290842.0000	
+0001410578-24-000633	StockholdersEquity	us-gaap/2023	20220930	0	USD	EquityComponents=AdditionalPaidInCapital;		60508350.0000	
+0001410578-24-000633	StockholdersEquity	us-gaap/2023	20220930	0	USD	EquityComponents=TreasuryStockCommon;		-122.0000	
+0001410578-24-000633	StockholdersEquity	us-gaap/2023	20220930	0	USD			28240544.0000	
+0001410578-24-000633	StockholdersEquity	us-gaap/2023	20221231	0	USD			28378918.0000	
+0001410578-24-000633	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=RetainedEarnings;		-34838059.0000	
+0001410578-24-000633	StockholdersEquity	us-gaap/2023	20230331	0	USD			25600303.0000	
+0001410578-24-000633	StockholdersEquity	us-gaap/2023	20230930	0	USD	EquityComponents=AdditionalPaidInCapital;		60288745.0000	
+0001410578-24-000633	StockholdersEquity	us-gaap/2023	20230930	0	USD			34588989.0000	
+0001410578-24-000633	StockholdersEquity	us-gaap/2023	20231231	0	USD			35637153.0000	
+0001410578-24-000633	StockholdersEquity	us-gaap/2023	20240331	0	USD	EquityComponents=TreasuryStockCommon;		-132.0000	
+0001410578-24-000633	StockholdersEquity	us-gaap/2023	20240331	0	USD			34563881.0000	
+0001437749-24-011432	AdministrativeFeesExpense	us-gaap/2023	20221231	4	USD			118009.0000	
+0001437749-24-011432	Assets	us-gaap/2023	20221231	0	USD			40203857.0000	
+0001437749-24-011432	Assets	us-gaap/2023	20231231	0	USD			8808354.0000	
+0001437749-24-011432	CashHeldInForeignCurrency	us-gaap/2023	20231231	0	USD			2765.0000	
+0001437749-24-011432	CommonStockParOrStatedValuePerShare	us-gaap/2023	20231231	0	USD			0.0010	
+0001437749-24-011432	IncreaseDecreaseInOtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	20231231	4	USD			-41878.0000	
+0001437749-24-011432	IncreaseDecreaseInOtherOperatingAssets	us-gaap/2023	20231231	4	USD			-417.0000	
+0001437749-24-011432	InvestmentCompanyComplianceExpense	0001437749-24-011432	20221231	4	USD			118777.0000	
+0001437749-24-011432	InvestmentCompanyFeeWaivedOrReimbursed	0001437749-24-011432	20211231	4	USD			0.0000	
+0001437749-24-011432	Liabilities	us-gaap/2023	20221231	0	USD			9594266.0000	
+0001437749-24-011432	Liabilities	us-gaap/2023	20231231	0	USD			7547983.0000	
+0001437749-24-011432	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20211231	4	USD			-729.0000	
+0001437749-24-011432	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20221231	4	USD			3404.0000	
+0001437749-24-011432	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20231231	4	USD			-639.0000	
+0001437749-24-011432	NetIncomeLoss	us-gaap/2023	20211231	4	USD			-7387744.0000	
+0001437749-24-011432	NetIncomeLoss	us-gaap/2023	20221231	4	USD			-64145033.0000	
+0001437749-24-011432	NetIncomeLoss	us-gaap/2023	20231231	4	USD			-29349220.0000	
+0001437749-24-011432	OtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	20231231	0	USD			307310.0000	
+0001437749-24-011432	RealizedAndUnrealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2023	20221231	4	USD			-51697566.0000	
+0001437749-24-011432	RealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2023	20231231	4	USD			-7864982.0000	
+0001437749-24-011886	AdministrativeFeesExpense	us-gaap/2023	20221231	4	USD			118009.0000	
+0001437749-24-011886	Assets	us-gaap/2023	20221231	0	USD			40203857.0000	
+0001437749-24-011886	Assets	us-gaap/2023	20231231	0	USD			8808354.0000	
+0001437749-24-011886	CashHeldInForeignCurrency	us-gaap/2023	20231231	0	USD			2765.0000	
+0001437749-24-011886	CommonStockParOrStatedValuePerShare	us-gaap/2023	20231231	0	USD			0.0010	
+0001437749-24-011886	ForeignCurrencyTransactionGainLossBeforeTax	us-gaap/2023	20221231	4	USD			1914.0000	
+0001437749-24-011886	IncreaseDecreaseInOtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	20231231	4	USD			-41878.0000	
+0001437749-24-011886	IncreaseDecreaseInOtherOperatingAssets	us-gaap/2023	20231231	4	USD			-417.0000	
+0001437749-24-011886	InvestmentCompanyRegistrationExpense	us-gaap/2023	20221231	4	USD			33800.0000	
+0001437749-24-011886	Liabilities	us-gaap/2023	20221231	0	USD			9594266.0000	
+0001437749-24-011886	Liabilities	us-gaap/2023	20231231	0	USD			7547983.0000	
+0001437749-24-011886	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20211231	4	USD			-729.0000	
+0001437749-24-011886	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20221231	4	USD			3404.0000	
+0001437749-24-011886	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20231231	4	USD			-639.0000	
+0001437749-24-011886	NetIncomeLoss	us-gaap/2023	20211231	4	USD			-7387744.0000	
+0001437749-24-011886	NetIncomeLoss	us-gaap/2023	20221231	4	USD			-64145033.0000	
+0001437749-24-011886	NetIncomeLoss	us-gaap/2023	20231231	4	USD			-29349220.0000	
+0001437749-24-011886	OtherAccountsPayableAndAccruedLiabilities	us-gaap/2023	20231231	0	USD			307310.0000	
+0001437749-24-011886	RealizedAndUnrealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2023	20221231	4	USD			-51697566.0000	
+0001437749-24-011886	RealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2023	20231231	4	USD			-7864982.0000	
+0001437749-24-016607	AccruedProfessionalFeesCurrentAndNoncurrent	us-gaap/2024	20240331	0	USD			37504.0000	
+0001437749-24-016607	Assets	us-gaap/2024	20231231	0	USD			8808354.0000	
+0001437749-24-016607	Assets	us-gaap/2024	20240331	0	USD			4747181.0000	
+0001437749-24-016607	CommonStockSharesOutstanding	us-gaap/2024	20221231	0	shares			6893056.0000	
+0001437749-24-016607	InvestmentCompanyFeeWaivedOrReimbursed	0001437749-24-016607	20240331	1	USD			3033703.0000	
+0001437749-24-016607	Liabilities	us-gaap/2024	20231231	0	USD			7547983.0000	
+0001437749-24-016607	Liabilities	us-gaap/2024	20240331	0	USD			4579261.0000	
+0001437749-24-016607	NetAssetValuePerShare	us-gaap/2024	20181231	0	USD			26.6900	
+0001437749-24-016607	NetAssetValuePerShare	us-gaap/2024	20191231	0	USD			17.7000	
+0001437749-24-016607	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20230331	1	USD			-62.0000	
+0001437749-24-016607	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20240331	1	USD			-121.0000	
+0001437749-24-016607	NetIncomeLoss	us-gaap/2024	20230331	1	USD			-4742224.0000	
+0001437749-24-016607	NetIncomeLoss	us-gaap/2024	20240331	1	USD			-1092451.0000	
+0001437749-24-016607	PaymentsForProceedsFromShortTermInvestments	us-gaap/2024	20230331	1	USD			282470.0000	
+0001437749-24-016607	ProfessionalFees	us-gaap/2024	20230331	1	USD			65769.0000	
+0001437749-24-016607	RealizedAndUnrealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2024	20240331	1	USD			-3907923.0000	
+0001437749-24-016607	TreasuryStockCommonShares	us-gaap/2024	20231231	0	shares			123376.0000	
+0001437749-24-016607	UnrealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax	us-gaap/2024	20240331	1	USD			-3907923.0000	
+0001493152-24-014609	Assets	us-gaap/2023	20221231	0	USD			287200000.0000	
+0001493152-24-014609	Assets	us-gaap/2023	20231231	0	USD	BusinessSegments=Gaming;		130000000.0000	
+0001493152-24-014609	Assets	us-gaap/2023	20231231	0	USD			340900000.0000	
+0001493152-24-014609	AssetsCurrent	us-gaap/2023	20221231	0	USD			126900000.0000	
+0001493152-24-014609	AssetsCurrent	us-gaap/2023	20231231	0	USD			152500000.0000	
+0001493152-24-014609	CommitmentsAndContingencies	us-gaap/2023	20231231	0	USD				
+0001493152-24-014609	ContractCostExpense	0001493152-24-014609	20211231	4	USD			6300000.0000	
+0001493152-24-014609	CostOfGoodsAndServicesSold	us-gaap/2023	20211231	4	USD			51800000.0000	
+0001493152-24-014609	CostOfGoodsAndServicesSold	us-gaap/2023	20221231	4	USD			71400000.0000	
+0001493152-24-014609	CostOfGoodsAndServicesSold	us-gaap/2023	20231231	4	USD	BusinessSegments=CorporateFunctions;			
+0001493152-24-014609	CostOfGoodsAndServicesSold	us-gaap/2023	20231231	4	USD	BusinessSegments=Interactive;		1700000.0000	
+0001493152-24-014609	CostOfGoodsAndServicesSold	us-gaap/2023	20231231	4	USD			75100000.0000	
+0001493152-24-014609	EarningsPerShareDiluted	us-gaap/2023	20211231	4	USD			-1.6600	
+0001493152-24-014609	EarningsPerShareDiluted	us-gaap/2023	20221231	4	USD			0.7100	
+0001493152-24-014609	EarningsPerShareDiluted	us-gaap/2023	20231231	4	USD			0.2600	
+0001493152-24-014609	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	20221231	4	USD			22700000.0000	
+0001493152-24-014609	Liabilities	us-gaap/2023	20221231	0	USD			372800000.0000	
+0001493152-24-014609	Liabilities	us-gaap/2023	20231231	0	USD			418900000.0000	
+0001493152-24-014609	LiabilitiesAndStockholdersEquity	us-gaap/2023	20221231	0	USD			287200000.0000	
+0001493152-24-014609	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			340900000.0000	
+0001493152-24-014609	LiabilitiesCurrent	us-gaap/2023	20221231	0	USD			74900000.0000	
+0001493152-24-014609	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			100700000.0000	
+0001493152-24-014609	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20211231	4	USD			2400000.0000	
+0001493152-24-014609	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20221231	4	USD			24700000.0000	
+0001493152-24-014609	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20231231	4	USD			45500000.0000	
+0001493152-24-014609	NetIncomeLoss	us-gaap/2023	20211231	4	USD			-40600000.0000	
+0001493152-24-014609	NetIncomeLoss	us-gaap/2023	20221231	4	USD			20600000.0000	
+0001493152-24-014609	NetIncomeLoss	us-gaap/2023	20231231	4	USD			7600000.0000	
+0001493152-24-014609	NonCashInterestExpenseRelatingToSeniorDebt	0001493152-24-014609	20221231	4	USD			1800000.0000	
+0001493152-24-014609	OperatingIncomeLoss	us-gaap/2023	20211231	4	USD			-4500000.0000	
+0001493152-24-014609	OperatingIncomeLoss	us-gaap/2023	20221231	4	USD			46000000.0000	
+0001493152-24-014609	OperatingIncomeLoss	us-gaap/2023	20231231	4	USD			39900000.0000	
+0001493152-24-014609	OtherComprehensiveIncomeDefinedBenefitPlansNetUnamortizedGainLossArisingDuringPeriodNetOfTax	us-gaap/2023	20211231	4	USD			10500000.0000	
+0001493152-24-014609	OtherPaymentsToAcquireBusinesses	us-gaap/2023	20221231	4	USD				
+0001493152-24-014609	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20211231	4	USD			11300000.0000	
+0001493152-24-014609	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20221231	4	USD			22200000.0000	
+0001493152-24-014609	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20231231	4	USD			32800000.0000	
+0001493152-24-014609	ProceedsFromIssuanceOfLongTermDebt	us-gaap/2023	20211231	4	USD			333100000.0000	
+0001493152-24-014609	ReclassificationOfGainOnHedgingInstrumentToComprehensiveIncome	0001493152-24-014609	20221231	4	USD			700000.0000	
+0001493152-24-014609	RepaymentsOfLongTermDebt	us-gaap/2023	20221231	4	USD				
+0001493152-24-014609	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20211231	4	USD	ProductOrService=ProductSales;		25600000.0000	
+0001493152-24-014609	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20211231	4	USD			205800000.0000	
+0001493152-24-014609	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20221231	4	USD			281600000.0000	
+0001493152-24-014609	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20231231	4	USD	Geographical=RestOfWorld;		47800000.0000	
+0001493152-24-014609	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20231231	4	USD			323000000.0000	
+0001493152-24-014609	StockholdersEquity	us-gaap/2023	20201231	0	USD			-128800000.0000	
+0001493152-24-014609	StockholdersEquity	us-gaap/2023	20211231	0	USD			-108700000.0000	
+0001493152-24-014609	StockholdersEquity	us-gaap/2023	20221231	0	USD			-85600000.0000	
+0001493152-24-014609	StockholdersEquity	us-gaap/2023	20231231	0	USD			-78000000.0000	
+0001493152-24-014609	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	20221231	4	shares			28049918.0000	
+0001493152-24-016262	Assets	us-gaap/2024	20230331	0	USD			97629.0000	
+0001493152-24-016262	Assets	us-gaap/2024	20240331	0	USD			107308.0000	
+0001493152-24-016262	AssetsCurrent	us-gaap/2024	20230331	0	USD			7429.0000	
+0001493152-24-016262	AssetsCurrent	us-gaap/2024	20240331	0	USD			1708.0000	
+0001493152-24-016262	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20230331	0	USD			7429.0000	
+0001493152-24-016262	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20240331	0	USD			1708.0000	
+0001493152-24-016262	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect	us-gaap/2024	20240331	4	USD			-5721.0000	
+0001493152-24-016262	EarningsPerShareBasic	us-gaap/2024	20240331	4	USD			-0.0200	
+0001493152-24-016262	EarningsPerShareDiluted	us-gaap/2024	20230331	4	USD			-0.0300	
+0001493152-24-016262	EarningsPerShareDiluted	us-gaap/2024	20240331	4	USD			-0.0200	
+0001493152-24-016262	ImpairmentReserve	0001493152-24-016262	20230331	0	USD			261303.0000	
+0001493152-24-016262	IncomeTaxesPaidNet	us-gaap/2024	20230331	4	USD				
+0001493152-24-016262	LaborAndRelatedExpense	us-gaap/2024	20240331	4	USD			60000.0000	
+0001493152-24-016262	Liabilities	us-gaap/2024	20230331	0	USD			1424709.0000	
+0001493152-24-016262	Liabilities	us-gaap/2024	20240331	0	USD			1683528.0000	
+0001493152-24-016262	LiabilitiesAndStockholdersEquity	us-gaap/2024	20230331	0	USD			97629.0000	
+0001493152-24-016262	LiabilitiesAndStockholdersEquity	us-gaap/2024	20240331	0	USD			107308.0000	
+0001493152-24-016262	NetCashProvidedByUsedInInvestingActivities	us-gaap/2024	20240331	4	USD				
+0001493152-24-016262	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20230331	4	USD			-20135.0000	
+0001493152-24-016262	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20240331	4	USD			-42690.0000	
+0001493152-24-016262	NetIncomeLoss	us-gaap/2024	20230331	4	USD			-453942.0000	
+0001493152-24-016262	NetIncomeLoss	us-gaap/2024	20240331	4	USD			-249140.0000	
+0001493152-24-016262	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20230331	4	USD			5411.0000	
+0001493152-24-016262	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20240331	4	USD				
+0001493152-24-016262	PreferredStockSharesOutstanding	us-gaap/2024	20230331	0	shares			0.0000	
+0001493152-24-016262	PrepaidExpenseCurrent	us-gaap/2024	20230331	0	USD				
+0001493152-24-016262	ProfessionalFees	us-gaap/2024	20230331	4	USD			109750.0000	
+0001493152-24-016262	RepaymentsOfRelatedPartyDebt	us-gaap/2024	20230331	4	USD				
+0001493152-24-016262	StockholdersEquity	us-gaap/2024	20220331	0	USD	EquityComponents=AdditionalPaidInCapital;		24541.0000	
+0001493152-24-016262	StockholdersEquity	us-gaap/2024	20220331	0	USD	EquityComponents=CommonStock;		16200.0000	
+0001493152-24-016262	StockholdersEquity	us-gaap/2024	20220331	0	USD			-880188.0000	
+0001493152-24-016262	StockholdersEquity	us-gaap/2024	20230331	0	USD	EquityComponents=AdditionalPaidInCapital;		31520.0000	
+0001493152-24-016262	StockholdersEquity	us-gaap/2024	20230331	0	USD	EquityComponents=RetainedEarnings;		-1374871.0000	
+0001493152-24-016262	StockholdersEquity	us-gaap/2024	20230331	0	USD			-1327080.0000	
+0001493152-24-016262	StockholdersEquity	us-gaap/2024	20240331	0	USD	EquityComponents=RetainedEarnings;		-1624011.0000	
+0001493152-24-016262	StockholdersEquity	us-gaap/2024	20240331	0	USD			-1576220.0000	
+0001493152-24-018572	AccumulatedOtherComprehensiveIncomeLossNetOfTax	us-gaap/2024	20230331	0	USD			48300000.0000	
+0001493152-24-018572	Assets	us-gaap/2024	20231231	0	USD			340900000.0000	
+0001493152-24-018572	Assets	us-gaap/2024	20240331	0	USD			331100000.0000	
+0001493152-24-018572	AssetsCurrent	us-gaap/2024	20231231	0	USD			152500000.0000	
+0001493152-24-018572	AssetsCurrent	us-gaap/2024	20240331	0	USD			144100000.0000	
+0001493152-24-018572	CapitalizedComputerSoftwareNet	us-gaap/2024	20231231	0	USD			21800000.0000	
+0001493152-24-018572	Cash	us-gaap/2024	20231231	0	USD			40000000.0000	
+0001493152-24-018572	CostOfGoodsAndServicesSold	us-gaap/2024	20230331	1	USD			15000000.0000	
+0001493152-24-018572	CostOfGoodsAndServicesSold	us-gaap/2024	20240331	1	USD			15900000.0000	
+0001493152-24-018572	EarningsPerShareDiluted	us-gaap/2024	20230331	1	USD			-0.0500	
+0001493152-24-018572	EarningsPerShareDiluted	us-gaap/2024	20240331	1	USD			-0.2000	
+0001493152-24-018572	EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2024	20240331	1	USD			-400000.0000	
+0001493152-24-018572	GeneralAndAdministrativeExpense	us-gaap/2024	20230331	1	USD			29200000.0000	
+0001493152-24-018572	IncreaseDecreaseInOtherCurrentLiabilities	us-gaap/2024	20240331	1	USD			-1000000.0000	
+0001493152-24-018572	InterestExpense	us-gaap/2024	20230331	1	USD			6300000.0000	
+0001493152-24-018572	Liabilities	us-gaap/2024	20231231	0	USD			418900000.0000	
+0001493152-24-018572	Liabilities	us-gaap/2024	20240331	0	USD			412300000.0000	
+0001493152-24-018572	LiabilitiesAndStockholdersEquity	us-gaap/2024	20231231	0	USD			340900000.0000	
+0001493152-24-018572	LiabilitiesAndStockholdersEquity	us-gaap/2024	20240331	0	USD			331100000.0000	
+0001493152-24-018572	LiabilitiesCurrent	us-gaap/2024	20231231	0	USD			100700000.0000	
+0001493152-24-018572	LiabilitiesCurrent	us-gaap/2024	20240331	0	USD			94100000.0000	
+0001493152-24-018572	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20230331	1	USD			11600000.0000	
+0001493152-24-018572	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20240331	1	USD			3600000.0000	
+0001493152-24-018572	NetIncomeLoss	us-gaap/2024	20230331	1	USD			-1400000.0000	
+0001493152-24-018572	NetIncomeLoss	us-gaap/2024	20240331	1	USD			-5700000.0000	
+0001493152-24-018572	OperatingIncomeLoss	us-gaap/2024	20230331	1	USD			4600000.0000	
+0001493152-24-018572	OperatingIncomeLoss	us-gaap/2024	20240331	1	USD			-1400000.0000	
+0001493152-24-018572	OtherComprehensiveIncomeDefinedBenefitPlansNetUnamortizedGainLossArisingDuringPeriodNetOfTax	us-gaap/2024	20240331	1	USD			300000.0000	
+0001493152-24-018572	OtherIntangibleAssetsNet	us-gaap/2024	20240331	0	USD			12900000.0000	
+0001493152-24-018572	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20230331	1	USD			5500000.0000	
+0001493152-24-018572	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20240331	1	USD			4400000.0000	
+0001493152-24-018572	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20230331	1	USD	ProductOrService=ProductSales;		7400000.0000	
+0001493152-24-018572	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20230331	1	USD	ProductOrService=Service;		57500000.0000	
+0001493152-24-018572	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20230331	1	USD			64900000.0000	
+0001493152-24-018572	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20240331	1	USD	BusinessSegments=Leisure;ProductOrService=Service;		18000000.0000	
+0001493152-24-018572	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20240331	1	USD	Geographical=GR;		6100000.0000	
+0001493152-24-018572	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20240331	1	USD			63100000.0000	
+0001493152-24-018572	ShareBasedCompensation	us-gaap/2024	20230331	1	USD			2900000.0000	
+0001493152-24-018572	StockholdersEquity	us-gaap/2024	20221231	0	USD			-85600000.0000	
+0001493152-24-018572	StockholdersEquity	us-gaap/2024	20230331	0	USD			-86500000.0000	
+0001493152-24-018572	StockholdersEquity	us-gaap/2024	20231231	0	USD			-78000000.0000	
+0001493152-24-018572	StockholdersEquity	us-gaap/2024	20240331	0	USD	EquityComponents=RetainedEarnings;		-514300000.0000	
+0001493152-24-018572	StockholdersEquity	us-gaap/2024	20240331	0	USD			-81200000.0000	
+0001493152-24-019927	AccountsReceivableNetCurrent	us-gaap/2024	20240331	0	USD				
+0001493152-24-019927	Assets	us-gaap/2024	20231231	0	USD			43682659.0000	
+0001493152-24-019927	Assets	us-gaap/2024	20240331	0	USD			37698653.0000	
+0001493152-24-019927	AssetsCurrent	us-gaap/2024	20231231	0	USD			29714656.0000	
+0001493152-24-019927	AssetsCurrent	us-gaap/2024	20240331	0	USD			17707027.0000	
+0001493152-24-019927	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20231231	0	USD			29549927.0000	
+0001493152-24-019927	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20240331	0	USD			17529465.0000	
+0001493152-24-019927	CostOfRevenue	us-gaap/2024	20230331	1	USD				
+0001493152-24-019927	CostOfRevenue	us-gaap/2024	20240331	1	USD			102067.0000	
+0001493152-24-019927	DeferredConsiderationFromRoyaltiesSold	0001493152-24-019927	20231231	0	USD			18600000.0000	
+0001493152-24-019927	EarningsPerShareDiluted	us-gaap/2024	20230331	1	USD			-0.6000	
+0001493152-24-019927	EarningsPerShareDiluted	us-gaap/2024	20240331	1	USD			-1.2900	
+0001493152-24-019927	FinanceCostsRevenue	0001493152-24-019927	20240331	1	USD			186882.0000	
+0001493152-24-019927	GeneralAndAdministrativeExpense	us-gaap/2024	20230331	1	USD			2321698.0000	
+0001493152-24-019927	GrossProfit	us-gaap/2024	20230331	1	USD				
+0001493152-24-019927	GrossProfit	us-gaap/2024	20240331	1	USD			84639.0000	
+0001493152-24-019927	IntangibleAssetsPurchasesPayables	0001493152-24-019927	20240331	1	USD				
+0001493152-24-019927	InterestExpense	us-gaap/2024	20230331	1	USD				
+0001493152-24-019927	Liabilities	us-gaap/2024	20231231	0	USD			34368415.0000	
+0001493152-24-019927	Liabilities	us-gaap/2024	20240331	0	USD			35098243.0000	
+0001493152-24-019927	LiabilitiesAndStockholdersEquity	us-gaap/2024	20231231	0	USD			43682659.0000	
+0001493152-24-019927	LiabilitiesAndStockholdersEquity	us-gaap/2024	20240331	0	USD			37698653.0000	
+0001493152-24-019927	LiabilitiesCurrent	us-gaap/2024	20231231	0	USD			5669725.0000	
+0001493152-24-019927	LiabilitiesCurrent	us-gaap/2024	20240331	0	USD			6426905.0000	
+0001493152-24-019927	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20230331	1	USD			-3663428.0000	
+0001493152-24-019927	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20240331	1	USD			-6103264.0000	
+0001493152-24-019927	NetIncomeLoss	us-gaap/2024	20230331	1	USD			-3965938.0000	
+0001493152-24-019927	NetIncomeLoss	us-gaap/2024	20240331	1	USD			-12963467.0000	
+0001493152-24-019927	NonoperatingIncomeExpense	us-gaap/2024	20240331	1	USD			-2375.0000	
+0001493152-24-019927	OperatingIncomeLoss	us-gaap/2024	20230331	1	USD			-4479368.0000	
+0001493152-24-019927	OperatingIncomeLoss	us-gaap/2024	20240331	1	USD			-13181821.0000	
+0001493152-24-019927	PaymentsToAcquireIntangibleAssets	us-gaap/2024	20230331	1	USD			1270182.0000	
+0001493152-24-019927	PaymentsToAcquireIntangibleAssets	us-gaap/2024	20240331	1	USD			382964.0000	
+0001493152-24-019927	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20230331	1	USD			5790.0000	
+0001493152-24-019927	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20240331	1	USD			5672571.0000	
+0001493152-24-019927	ProfitLoss	us-gaap/2024	20230331	1	USD	EquityComponents=CommonStock;			
+0001493152-24-019927	ProfitLoss	us-gaap/2024	20230331	1	USD			-4465353.0000	
+0001493152-24-019927	ProfitLoss	us-gaap/2024	20240331	1	USD	EquityComponents=CommonStock;			
+0001493152-24-019927	ProfitLoss	us-gaap/2024	20240331	1	USD			-13184196.0000	
+0001493152-24-019927	Revenues	us-gaap/2024	20230331	1	USD				
+0001493152-24-019927	Revenues	us-gaap/2024	20240331	1	USD			186707.0000	
+0001493152-24-019927	ShareBasedCompensation	us-gaap/2024	20230331	1	USD			1128845.0000	
+0001493152-24-019927	StockholdersEquity	us-gaap/2024	20231231	0	USD			8890997.0000	
+0001493152-24-019927	StockholdersEquity	us-gaap/2024	20240331	0	USD			2205081.0000	
+0001493152-24-019927	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20221231	0	USD			2807300.0000	
+0001493152-24-019927	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20230331	0	USD	EquityComponents=CommonStock;		6739.0000	
+0001493152-24-019927	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20230331	0	USD	EquityComponents=RetainedEarnings;		-64236932.0000	
+0001493152-24-019927	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20230331	0	USD			9851432.0000	
+0001493152-24-019927	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20231231	0	USD			9314244.0000	
+0001493152-24-019927	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20240331	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		-1050726.0000	
+0001493152-24-019927	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20240331	0	USD			2600410.0000	
+0001493152-24-024160	Assets	us-gaap/2024	20231031	0	USD			42191901.0000	
+0001493152-24-024160	Assets	us-gaap/2024	20240430	0	USD			34922627.0000	
+0001493152-24-024160	AssetsCurrent	us-gaap/2024	20231031	0	USD			33978936.0000	
+0001493152-24-024160	AssetsCurrent	us-gaap/2024	20240430	0	USD			26968450.0000	
+0001493152-24-024160	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20231031	0	USD			2733977.0000	
+0001493152-24-024160	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20240430	0	USD			2427689.0000	
+0001493152-24-024160	CommonStockSharesIssued	us-gaap/2024	20240430	0	shares			6633930.0000	
+0001493152-24-024160	CostOfRevenue	us-gaap/2024	20230430	1	USD			12488522.0000	
+0001493152-24-024160	CostOfRevenue	us-gaap/2024	20230430	2	USD			28494333.0000	
+0001493152-24-024160	CostOfRevenue	us-gaap/2024	20240430	1	USD			15291933.0000	
+0001493152-24-024160	CostOfRevenue	us-gaap/2024	20240430	2	USD			31352036.0000	
+0001493152-24-024160	DepreciationDepletionAndAmortization	us-gaap/2024	20240430	2	USD			306706.0000	
+0001493152-24-024160	EarningsPerShareDiluted	us-gaap/2024	20230430	1	USD			-0.0600	
+0001493152-24-024160	EarningsPerShareDiluted	us-gaap/2024	20230430	2	USD			-0.1600	
+0001493152-24-024160	EarningsPerShareDiluted	us-gaap/2024	20240430	1	USD				
+0001493152-24-024160	EarningsPerShareDiluted	us-gaap/2024	20240430	2	USD			0.0600	
+0001493152-24-024160	GrossProfit	us-gaap/2024	20230430	1	USD			2832181.0000	
+0001493152-24-024160	GrossProfit	us-gaap/2024	20230430	2	USD			5152485.0000	
+0001493152-24-024160	GrossProfit	us-gaap/2024	20240430	1	USD			3703980.0000	
+0001493152-24-024160	GrossProfit	us-gaap/2024	20240430	2	USD			7184279.0000	
+0001493152-24-024160	InventoryNet	us-gaap/2024	20231031	0	USD			18986539.0000	
+0001493152-24-024160	Liabilities	us-gaap/2024	20231031	0	USD			18476810.0000	
+0001493152-24-024160	Liabilities	us-gaap/2024	20240430	0	USD			10878353.0000	
+0001493152-24-024160	LiabilitiesAndStockholdersEquity	us-gaap/2024	20231031	0	USD			42191901.0000	
+0001493152-24-024160	LiabilitiesAndStockholdersEquity	us-gaap/2024	20240430	0	USD			34922627.0000	
+0001493152-24-024160	LiabilitiesCurrent	us-gaap/2024	20231031	0	USD			15378674.0000	
+0001493152-24-024160	LiabilitiesCurrent	us-gaap/2024	20240430	0	USD			8245300.0000	
+0001493152-24-024160	LongTermNotesPayable	us-gaap/2024	20240430	0	USD			4325.0000	
+0001493152-24-024160	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20230430	2	USD			1234180.0000	
+0001493152-24-024160	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20240430	2	USD			3390694.0000	
+0001493152-24-024160	NetIncomeLoss	us-gaap/2024	20230131	1	USD	EquityComponents=NoncontrollingInterest;			
+0001493152-24-024160	NetIncomeLoss	us-gaap/2024	20230131	1	USD			-532103.0000	
+0001493152-24-024160	NetIncomeLoss	us-gaap/2024	20230430	1	USD			-359840.0000	
+0001493152-24-024160	NetIncomeLoss	us-gaap/2024	20230430	2	USD			-891943.0000	
+0001493152-24-024160	NetIncomeLoss	us-gaap/2024	20240131	1	USD			351024.0000	
+0001493152-24-024160	NetIncomeLoss	us-gaap/2024	20240430	1	USD			-21841.0000	
+0001493152-24-024160	NetIncomeLoss	us-gaap/2024	20240430	2	USD			329183.0000	
+0001493152-24-024160	OperatingIncomeLoss	us-gaap/2024	20230430	1	USD			-384454.0000	
+0001493152-24-024160	OperatingIncomeLoss	us-gaap/2024	20230430	2	USD			-1185478.0000	
+0001493152-24-024160	OperatingIncomeLoss	us-gaap/2024	20240430	1	USD			-66650.0000	
+0001493152-24-024160	OperatingIncomeLoss	us-gaap/2024	20240430	2	USD			550261.0000	
+0001493152-24-024160	OperatingLeaseLiabilityNoncurrent	us-gaap/2024	20240430	0	USD			2501749.0000	
+0001493152-24-024160	OtherNonoperatingIncome	us-gaap/2024	20230430	2	USD			234041.0000	
+0001493152-24-024160	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20230430	2	USD			609131.0000	
+0001493152-24-024160	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20240430	2	USD			224073.0000	
+0001493152-24-024160	ProceedsFromLinesOfCredit	us-gaap/2024	20230430	2	USD			934783.0000	
+0001493152-24-024160	ProceedsFromLinesOfCredit	us-gaap/2024	20240430	2	USD				
+0001493152-24-024160	ProfitLoss	us-gaap/2024	20230430	2	USD			-891943.0000	
+0001493152-24-024160	ProfitLoss	us-gaap/2024	20240430	2	USD			329183.0000	
+0001493152-24-024160	PropertyPlantAndEquipmentNet	us-gaap/2024	20231031	0	USD			3494450.0000	
+0001493152-24-024160	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20230430	1	USD			15320703.0000	
+0001493152-24-024160	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20230430	2	USD	IncomeStatementLocation=GreenCoffee;		14432796.0000	
+0001493152-24-024160	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20230430	2	USD	IncomeStatementLocation=PackagedCoffee;		19214022.0000	
+0001493152-24-024160	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20230430	2	USD			33646818.0000	
+0001493152-24-024160	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20240430	1	USD			18995913.0000	
+0001493152-24-024160	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2024	20240430	2	USD			38536315.0000	
+0001493152-24-024160	StockholdersEquity	us-gaap/2024	20231031	0	USD			23959553.0000	
+0001493152-24-024160	StockholdersEquity	us-gaap/2024	20240430	0	USD			24288736.0000	
+0001493152-24-024160	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20221031	0	USD			24550667.0000	
+0001493152-24-024160	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20230131	0	USD	EquityComponents=NoncontrollingInterest;		-244462.0000	
+0001493152-24-024160	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20230131	0	USD	EquityComponents=TreasuryStockCommon;		-4633560.0000	
+0001493152-24-024160	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20230131	0	USD			24018564.0000	
+0001493152-24-024160	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20230430	0	USD			23658724.0000	
+0001493152-24-024160	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20231031	0	USD			23715091.0000	
+0001493152-24-024160	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20240131	0	USD			24066115.0000	
+0001493152-24-024160	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2024	20240430	0	USD			24044274.0000	
+0001493152-24-024160	UnrealizedGainLossOnCommodityContracts	us-gaap/2024	20240430	2	USD			470702.0000	
+0001558370-24-007606	Assets	us-gaap/2023	20231231	0	USD			159913000.0000	
+0001558370-24-007606	Assets	us-gaap/2023	20240331	0	USD			162115000.0000	
+0001558370-24-007606	AssetsCurrent	us-gaap/2023	20231231	0	USD			107667000.0000	
+0001558370-24-007606	AssetsCurrent	us-gaap/2023	20240331	0	USD			110044000.0000	
+0001558370-24-007606	BusinessCombinationContingentConsiderationArrangementsChangeInAmountOfContingentConsiderationLiability1	us-gaap/2023	20230331	1	USD			281000.0000	
+0001558370-24-007606	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			21392000.0000	
+0001558370-24-007606	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			35098000.0000	
+0001558370-24-007606	CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations	us-gaap/2023	20230331	0	USD			26117000.0000	
+0001558370-24-007606	CommitmentsAndContingencies	us-gaap/2023	20231231	0	USD				
+0001558370-24-007606	CommonStockParOrStatedValuePerShare	us-gaap/2023	20231231	0	USD			0.0001	
+0001558370-24-007606	CommonStockValue	us-gaap/2023	20240331	0	USD			16000.0000	
+0001558370-24-007606	CostOfRevenue	us-gaap/2023	20230331	1	USD			510000.0000	
+0001558370-24-007606	CostOfRevenue	us-gaap/2023	20240331	1	USD			1552000.0000	
+0001558370-24-007606	DebtSecuritiesAvailableForSaleUnrealizedGainLoss	us-gaap/2023	20240331	1	USD			855000.0000	
+0001558370-24-007606	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			-0.1900	
+0001558370-24-007606	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			-0.1400	
+0001558370-24-007606	GrossProfit	us-gaap/2023	20230331	1	USD			1691000.0000	
+0001558370-24-007606	GrossProfit	us-gaap/2023	20240331	1	USD			1500000.0000	
+0001558370-24-007606	Liabilities	us-gaap/2023	20231231	0	USD			50325000.0000	
+0001558370-24-007606	Liabilities	us-gaap/2023	20240331	0	USD			46538000.0000	
+0001558370-24-007606	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			159913000.0000	
+0001558370-24-007606	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			162115000.0000	
+0001558370-24-007606	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			29052000.0000	
+0001558370-24-007606	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			24876000.0000	
+0001558370-24-007606	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	1	USD			-15548000.0000	
+0001558370-24-007606	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	1	USD			-13139000.0000	
+0001558370-24-007606	NetIncomeLoss	us-gaap/2023	20230331	1	USD			-23354000.0000	
+0001558370-24-007606	NetIncomeLoss	us-gaap/2023	20240331	1	USD			-20773000.0000	
+0001558370-24-007606	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD			-22020000.0000	
+0001558370-24-007606	OperatingIncomeLoss	us-gaap/2023	20240331	1	USD			-16585000.0000	
+0001558370-24-007606	OperatingLeaseRightOfUseAsset	us-gaap/2023	20231231	0	USD			7634000.0000	
+0001558370-24-007606	OtherComprehensiveIncomeLossTax	us-gaap/2023	20240331	1	USD			0.0000	
+0001558370-24-007606	OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodNetOfTax	us-gaap/2023	20240331	1	USD			-18000.0000	
+0001558370-24-007606	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	1	USD			4804000.0000	
+0001558370-24-007606	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	1	USD			5493000.0000	
+0001558370-24-007606	ProfitLoss	us-gaap/2023	20230331	1	USD			-23354000.0000	
+0001558370-24-007606	ProfitLoss	us-gaap/2023	20240331	1	USD			-20773000.0000	
+0001558370-24-007606	RevenueFromContractWithCustomerIncludingAssessedTax	us-gaap/2023	20240331	1	USD			3052000.0000	
+0001558370-24-007606	StockholdersEquity	us-gaap/2023	20221231	0	USD	EquityComponents=RetainedEarnings;		-278652000.0000	
+0001558370-24-007606	StockholdersEquity	us-gaap/2023	20221231	0	USD			150224000.0000	
+0001558370-24-007606	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=CommonStock;		12000.0000	
+0001558370-24-007606	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=RetainedEarnings;		-302006000.0000	
+0001558370-24-007606	StockholdersEquity	us-gaap/2023	20230331	0	USD			129466000.0000	
+0001558370-24-007606	StockholdersEquity	us-gaap/2023	20231231	0	USD	EquityComponents=CommonStock;		14000.0000	
+0001558370-24-007606	StockholdersEquity	us-gaap/2023	20231231	0	USD			109588000.0000	
+0001558370-24-007606	StockholdersEquity	us-gaap/2023	20240331	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		138000.0000	
+0001558370-24-007606	StockholdersEquity	us-gaap/2023	20240331	0	USD			115577000.0000	
+0001628280-24-015804	AccountsPayableCurrent	us-gaap/2023	20230131	0	USD			24576000.0000	
+0001628280-24-015804	AdjustmentsRelatedToTaxWithholdingForShareBasedCompensation	us-gaap/2023	20240131	4	USD			3675000.0000	
+0001628280-24-015804	AmortizationOfIntangibleAssets	us-gaap/2023	20220131	4	USD			705000.0000	
+0001628280-24-015804	Assets	us-gaap/2023	20230131	0	USD			408626000.0000	
+0001628280-24-015804	Assets	us-gaap/2023	20240131	0	USD			482180000.0000	
+0001628280-24-015804	AssetsCurrent	us-gaap/2023	20230131	0	USD			187715000.0000	
+0001628280-24-015804	AssetsCurrent	us-gaap/2023	20240131	0	USD			214448000.0000	
+0001628280-24-015804	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230131	0	USD			43533000.0000	
+0001628280-24-015804	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240131	0	USD			87036000.0000	
+0001628280-24-015804	CostOfGoodsAndServicesSold	us-gaap/2023	20220131	4	USD			224707000.0000	
+0001628280-24-015804	CostOfGoodsAndServicesSold	us-gaap/2023	20230131	4	USD			307528000.0000	
+0001628280-24-015804	CostOfGoodsAndServicesSold	us-gaap/2023	20240131	4	USD			299222000.0000	
+0001628280-24-015804	EarningsPerShareBasic	us-gaap/2023	20240131	4	USD			1.5500	
+0001628280-24-015804	EarningsPerShareDiluted	us-gaap/2023	20220131	4	USD			2.9600	
+0001628280-24-015804	EarningsPerShareDiluted	us-gaap/2023	20230131	4	USD			1.6600	
+0001628280-24-015804	EarningsPerShareDiluted	us-gaap/2023	20240131	4	USD			1.4500	
+0001628280-24-015804	GrossProfit	us-gaap/2023	20220131	4	USD			273532000.0000	
+0001628280-24-015804	GrossProfit	us-gaap/2023	20230131	4	USD			343651000.0000	
+0001628280-24-015804	GrossProfit	us-gaap/2023	20240131	4	USD			401043000.0000	
+0001628280-24-015804	IncreaseDecreaseInAccountsPayableAndAccruedLiabilities	us-gaap/2023	20230131	4	USD			-31338000.0000	
+0001628280-24-015804	IncreaseDecreaseInContractWithCustomerLiability	us-gaap/2023	20230131	4	USD			-6556000.0000	
+0001628280-24-015804	IncreaseDecreaseInOperatingLeaseLiability	us-gaap/2023	20230131	4	USD			-22263000.0000	
+0001628280-24-015804	IncreaseDecreaseInRetailRelatedInventories	us-gaap/2023	20240131	4	USD			-21187000.0000	
+0001628280-24-015804	Liabilities	us-gaap/2023	20230131	0	USD			215532000.0000	
+0001628280-24-015804	Liabilities	us-gaap/2023	20240131	0	USD			264684000.0000	
+0001628280-24-015804	LiabilitiesAndStockholdersEquity	us-gaap/2023	20230131	0	USD			408626000.0000	
+0001628280-24-015804	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240131	0	USD			482180000.0000	
+0001628280-24-015804	LiabilitiesCurrent	us-gaap/2023	20230131	0	USD			82041000.0000	
+0001628280-24-015804	LiabilitiesCurrent	us-gaap/2023	20240131	0	USD			106356000.0000	
+0001628280-24-015804	NetCashProvidedByUsedInFinancingActivities	us-gaap/2023	20230131	4	USD			-1935000.0000	
+0001628280-24-015804	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20220131	4	USD			32648000.0000	
+0001628280-24-015804	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230131	4	USD			-21375000.0000	
+0001628280-24-015804	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240131	4	USD			76441000.0000	
+0001628280-24-015804	NetIncomeLoss	us-gaap/2023	20220131	4	USD			47488000.0000	
+0001628280-24-015804	NetIncomeLoss	us-gaap/2023	20230131	4	USD			26488000.0000	
+0001628280-24-015804	NetIncomeLoss	us-gaap/2023	20240131	4	USD			23861000.0000	
+0001628280-24-015804	OperatingIncomeLoss	us-gaap/2023	20220131	4	USD			40578000.0000	
+0001628280-24-015804	OperatingIncomeLoss	us-gaap/2023	20230131	4	USD			36966000.0000	
+0001628280-24-015804	OperatingIncomeLoss	us-gaap/2023	20240131	4	USD			30076000.0000	
+0001628280-24-015804	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20220131	4	USD			14615000.0000	
+0001628280-24-015804	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230131	4	USD			25242000.0000	
+0001628280-24-015804	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240131	4	USD			28736000.0000	
+0001628280-24-015804	RepaymentsOfLinesOfCredit	us-gaap/2023	20230131	4	USD			0.0000	
+0001628280-24-015804	Revenues	us-gaap/2023	20220131	4	USD			498239000.0000	
+0001628280-24-015804	Revenues	us-gaap/2023	20230131	4	USD	BusinessSegments=AllOtherSegments;		11585000.0000	
+0001628280-24-015804	Revenues	us-gaap/2023	20230131	4	USD			651179000.0000	
+0001628280-24-015804	Revenues	us-gaap/2023	20240131	4	USD	BusinessSegments=AllOtherSegments;		11158000.0000	
+0001628280-24-015804	Revenues	us-gaap/2023	20240131	4	USD			700265000.0000	
+0001628280-24-015804	StockholdersEquity	us-gaap/2023	20210131	0	USD	EquityComponents=CommonStock;		0.0000	
+0001628280-24-015804	StockholdersEquity	us-gaap/2023	20210131	0	USD			107946000.0000	
+0001628280-24-015804	StockholdersEquity	us-gaap/2023	20220131	0	USD			157814000.0000	
+0001628280-24-015804	StockholdersEquity	us-gaap/2023	20230131	0	USD			193094000.0000	
+0001628280-24-015804	StockholdersEquity	us-gaap/2023	20240131	0	USD	EquityComponents=CommonStock;		0.0000	
+0001628280-24-015804	StockholdersEquity	us-gaap/2023	20240131	0	USD	EquityComponents=RetainedEarnings;		34401000.0000	
+0001628280-24-015804	StockholdersEquity	us-gaap/2023	20240131	0	USD			217496000.0000	
+0001628280-24-020629	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20230331	1	USD			783000.0000	
+0001628280-24-020629	AmortizationOfDeferredCharges	us-gaap/2023	20230930	1	USD			3000.0000	
+0001628280-24-020629	Assets	us-gaap/2023	20220930	0	USD			358042000.0000	
+0001628280-24-020629	Assets	us-gaap/2023	20221231	0	USD			383501000.0000	
+0001628280-24-020629	Assets	us-gaap/2023	20230930	0	USD			379250000.0000	
+0001628280-24-020629	AssetsCurrent	us-gaap/2023	20221231	0	USD			35648000.0000	
+0001628280-24-020629	AssetsCurrent	us-gaap/2023	20230930	0	USD			50499000.0000	
+0001628280-24-020629	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20221231	0	USD			17004000.0000	
+0001628280-24-020629	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20230930	0	USD			33469000.0000	
+0001628280-24-020629	EarningsPerShareDiluted	us-gaap/2023	20220930	1	USD			0.0500	
+0001628280-24-020629	EarningsPerShareDiluted	us-gaap/2023	20220930	3	USD			0.1400	
+0001628280-24-020629	EarningsPerShareDiluted	us-gaap/2023	20230930	1	USD			0.0500	
+0001628280-24-020629	EarningsPerShareDiluted	us-gaap/2023	20230930	3	USD			0.0100	
+0001628280-24-020629	EquityMethodInvestments	us-gaap/2023	20221231	0	USD			347793000.0000	
+0001628280-24-020629	ExplorationExpense	us-gaap/2023	20230930	1	USD			0.0000	
+0001628280-24-020629	IncomeTaxExpenseBenefit	us-gaap/2023	20220930	1	USD			525000.0000	
+0001628280-24-020629	IncomeTaxExpenseBenefit	us-gaap/2023	20220930	3	USD			865000.0000	
+0001628280-24-020629	IncomeTaxExpenseBenefit	us-gaap/2023	20230930	3	USD			0.0000	
+0001628280-24-020629	LiabilitiesAndStockholdersEquity	us-gaap/2023	20221231	0	USD			383501000.0000	
+0001628280-24-020629	LiabilitiesAndStockholdersEquity	us-gaap/2023	20230930	0	USD			379250000.0000	
+0001628280-24-020629	LongTermLineOfCredit	us-gaap/2023	20230930	0	USD			0.0000	
+0001628280-24-020629	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20220930	3	USD			8680000.0000	
+0001628280-24-020629	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230930	3	USD			25465000.0000	
+0001628280-24-020629	NetIncomeLoss	us-gaap/2023	20220331	1	USD			1050000.0000	
+0001628280-24-020629	NetIncomeLoss	us-gaap/2023	20220630	1	USD			5231000.0000	
+0001628280-24-020629	NetIncomeLoss	us-gaap/2023	20220930	1	USD	EquityComponents=RetainedEarnings;		3504000.0000	
+0001628280-24-020629	NetIncomeLoss	us-gaap/2023	20220930	1	USD	EquityMethodInvestmentNonconsolidatedInvestee=EquityMethodInvestmentNonconsolidatedInvesteeOrGroupOfInvestees;		12961000.0000	
+0001628280-24-020629	NetIncomeLoss	us-gaap/2023	20220930	1	USD			3504000.0000	
+0001628280-24-020629	NetIncomeLoss	us-gaap/2023	20220930	3	USD			9785000.0000	
+0001628280-24-020629	NetIncomeLoss	us-gaap/2023	20230331	1	USD			835000.0000	
+0001628280-24-020629	NetIncomeLoss	us-gaap/2023	20230630	1	USD			-3593000.0000	
+0001628280-24-020629	NetIncomeLoss	us-gaap/2023	20230930	1	USD			3288000.0000	
+0001628280-24-020629	NetIncomeLoss	us-gaap/2023	20230930	3	USD			530000.0000	
+0001628280-24-020629	NonoperatingIncomeExpense	us-gaap/2023	20230930	1	USD			1348000.0000	
+0001628280-24-020629	OtherAssetsCurrent	us-gaap/2023	20221231	0	USD			16871000.0000	
+0001628280-24-020629	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20220930	3	USD			27000.0000	
+0001628280-24-020629	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230930	3	USD			0.0000	
+0001628280-24-020629	StockholdersEquity	us-gaap/2023	20211231	0	USD			331222000.0000	
+0001628280-24-020629	StockholdersEquity	us-gaap/2023	20220331	0	USD			333754000.0000	
+0001628280-24-020629	StockholdersEquity	us-gaap/2023	20220630	0	USD			338735000.0000	
+0001628280-24-020629	StockholdersEquity	us-gaap/2023	20220930	0	USD	EquityComponents=AdditionalPaidInCapital;		546354000.0000	
+0001628280-24-020629	StockholdersEquity	us-gaap/2023	20220930	0	USD			342978000.0000	
+0001628280-24-020629	StockholdersEquity	us-gaap/2023	20221231	0	USD			348482000.0000	
+0001628280-24-020629	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=RetainedEarnings;		-197914000.0000	
+0001628280-24-020629	StockholdersEquity	us-gaap/2023	20230331	0	USD			350100000.0000	
+0001628280-24-020629	StockholdersEquity	us-gaap/2023	20230630	0	USD			346923000.0000	
+0001628280-24-020629	StockholdersEquity	us-gaap/2023	20230930	0	USD	EquityComponents=AdditionalPaidInCapital;		550989000.0000	
+0001628280-24-020629	StockholdersEquity	us-gaap/2023	20230930	0	USD			352887000.0000	
+0001628280-24-020639	Assets	us-gaap/2023	20221231	0	USD	BusinessSegments=MexicoSegment;		109081000.0000	
+0001628280-24-020639	Assets	us-gaap/2023	20221231	0	USD			383501000.0000	
+0001628280-24-020639	Assets	us-gaap/2023	20231231	0	USD			400904000.0000	
+0001628280-24-020639	AssetsCurrent	us-gaap/2023	20221231	0	USD			35648000.0000	
+0001628280-24-020639	AssetsCurrent	us-gaap/2023	20231231	0	USD			78686000.0000	
+0001628280-24-020639	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20221231	0	USD			17004000.0000	
+0001628280-24-020639	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			55484000.0000	
+0001628280-24-020639	CommonStockParOrStatedValuePerShare	us-gaap/2023	20231231	0	USD			0.0010	
+0001628280-24-020639	EarningsPerShareDiluted	us-gaap/2023	20221231	4	USD			0.2100	
+0001628280-24-020639	EarningsPerShareDiluted	us-gaap/2023	20231231	4	USD			0.1800	
+0001628280-24-020639	EquityMethodInvestments	us-gaap/2023	20221231	0	USD			347793000.0000	
+0001628280-24-020639	IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest	us-gaap/2023	20221231	4	USD			16094000.0000	
+0001628280-24-020639	IncreaseDecreaseInDueFromRelatedPartiesCurrent	us-gaap/2023	20231231	4	USD			-1213000.0000	
+0001628280-24-020639	InvestmentIncomeInterest	us-gaap/2023	20221231	4	USD			154000.0000	
+0001628280-24-020639	LiabilitiesAndStockholdersEquity	us-gaap/2023	20221231	0	USD			383501000.0000	
+0001628280-24-020639	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD	EquityMethodInvestmentNonconsolidatedInvestee=EquityMethodInvestmentNonconsolidatedInvesteeOrGroupOfInvestees;		513895000.0000	
+0001628280-24-020639	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			400904000.0000	
+0001628280-24-020639	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20221231	4	USD			14554000.0000	
+0001628280-24-020639	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20231231	4	USD			47480000.0000	
+0001628280-24-020639	NetIncomeLoss	us-gaap/2023	20221231	4	USD			14529000.0000	
+0001628280-24-020639	NetIncomeLoss	us-gaap/2023	20231231	4	USD			12860000.0000	
+0001628280-24-020639	NonoperatingIncomeExpense	us-gaap/2023	20231231	4	USD			38767000.0000	
+0001628280-24-020639	OtherAssetsCurrent	us-gaap/2023	20221231	0	USD			16871000.0000	
+0001628280-24-020639	OtherAssetsNoncurrent	us-gaap/2023	20231231	0	USD			38000.0000	
+0001628280-24-020639	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20221231	4	USD			60000.0000	
+0001628280-24-020639	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20231231	4	USD	EquityMethodInvestmentNonconsolidatedInvestee=EquityMethodInvestmentNonconsolidatedInvesteeOrGroupOfInvestees;		19850000.0000	
+0001628280-24-020639	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20231231	4	USD			0.0000	
+0001628280-24-020639	ShareBasedCompensation	us-gaap/2023	20231231	4	USD			5336000.0000	
+0001628280-24-020639	StockholdersEquity	us-gaap/2023	20211231	0	USD			331222000.0000	
+0001628280-24-020639	StockholdersEquity	us-gaap/2023	20221231	0	USD	EquityComponents=RetainedEarnings;		-198749000.0000	
+0001628280-24-020639	StockholdersEquity	us-gaap/2023	20221231	0	USD			348482000.0000	
+0001628280-24-020639	StockholdersEquity	us-gaap/2023	20231231	0	USD	EquityComponents=CommonStock;		117000.0000	
+0001628280-24-020639	StockholdersEquity	us-gaap/2023	20231231	0	USD			367547000.0000	
+0001628280-24-020639	WeightedAverageNumberOfSharesOutstandingBasic	us-gaap/2023	20221231	4	shares			69162223.0000	
+0001628280-24-020650	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20230331	1	USD			783000.0000	
+0001628280-24-020650	Assets	us-gaap/2023	20230331	0	USD			382830000.0000	
+0001628280-24-020650	Assets	us-gaap/2023	20231231	0	USD			400904000.0000	
+0001628280-24-020650	Assets	us-gaap/2023	20240331	0	USD	BusinessSegments=Corporate;		321383000.0000	
+0001628280-24-020650	Assets	us-gaap/2023	20240331	0	USD	EquityMethodInvestmentNonconsolidatedInvestee=EquityMethodInvestmentNonconsolidatedInvesteeOrGroupOfInvestees;		495201000.0000	
+0001628280-24-020650	Assets	us-gaap/2023	20240331	0	USD			382399000.0000	
+0001628280-24-020650	AssetsCurrent	us-gaap/2023	20231231	0	USD			78686000.0000	
+0001628280-24-020650	AssetsCurrent	us-gaap/2023	20240331	0	USD			73536000.0000	
+0001628280-24-020650	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			55484000.0000	
+0001628280-24-020650	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			70586000.0000	
+0001628280-24-020650	CommonStockParOrStatedValuePerShare	us-gaap/2023	20231231	0	USD			0.0010	
+0001628280-24-020650	CommonStockValue	us-gaap/2023	20240331	0	USD			117000.0000	
+0001628280-24-020650	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			0.0100	
+0001628280-24-020650	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			0.0400	
+0001628280-24-020650	EquityMethodInvestments	us-gaap/2023	20240331	0	USD			308202000.0000	
+0001628280-24-020650	ExplorationExpense	us-gaap/2023	20230331	1	USD			26000.0000	
+0001628280-24-020650	FinanceLeasePrincipalPayments	us-gaap/2023	20230331	1	USD			0.0000	
+0001628280-24-020650	FinanceLeasePrincipalPayments	us-gaap/2023	20240331	1	USD			34000.0000	
+0001628280-24-020650	IncreaseDecreaseInAccountsPayableAndAccruedLiabilities	us-gaap/2023	20240331	1	USD			-23053000.0000	
+0001628280-24-020650	InterestEarnedExcludingCapitalizedInterestOperatingActivities	0001628280-24-020650	20230331	1	USD			161000.0000	
+0001628280-24-020650	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			400904000.0000	
+0001628280-24-020650	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			382399000.0000	
+0001628280-24-020650	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	1	USD			-4103000.0000	
+0001628280-24-020650	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	1	USD			15136000.0000	
+0001628280-24-020650	NetIncomeLoss	us-gaap/2023	20230331	1	USD			835000.0000	
+0001628280-24-020650	NetIncomeLoss	us-gaap/2023	20240331	1	USD	EquityMethodInvestmentNonconsolidatedInvestee=EquityMethodInvestmentNonconsolidatedInvesteeOrGroupOfInvestees;		10172000.0000	
+0001628280-24-020650	NetIncomeLoss	us-gaap/2023	20240331	1	USD			2532000.0000	
+0001628280-24-020650	OtherAssetsNoncurrent	us-gaap/2023	20231231	0	USD			38000.0000	
+0001628280-24-020650	StockholdersEquity	us-gaap/2023	20221231	0	USD			348482000.0000	
+0001628280-24-020650	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=CommonStock;		117000.0000	
+0001628280-24-020650	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=RetainedEarnings;		-197914000.0000	
+0001628280-24-020650	StockholdersEquity	us-gaap/2023	20230331	0	USD			350100000.0000	
+0001628280-24-020650	StockholdersEquity	us-gaap/2023	20231231	0	USD			367547000.0000	
+0001628280-24-020650	StockholdersEquity	us-gaap/2023	20240331	0	USD			371768000.0000	
+0001628280-24-028040	AmortizationOfIntangibleAssets	us-gaap/2024	20230430	1	USD			125000.0000	
+0001628280-24-028040	Assets	us-gaap/2024	20240131	0	USD			482180000.0000	
+0001628280-24-028040	Assets	us-gaap/2024	20240430	0	USD			477189000.0000	
+0001628280-24-028040	AssetsCurrent	us-gaap/2024	20240131	0	USD			214448000.0000	
+0001628280-24-028040	AssetsCurrent	us-gaap/2024	20240430	0	USD			190791000.0000	
+0001628280-24-028040	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20240131	0	USD			87036000.0000	
+0001628280-24-028040	CashAndCashEquivalentsAtCarryingValue	us-gaap/2024	20240430	0	USD			72362000.0000	
+0001628280-24-028040	CommonStockSharesIssued	us-gaap/2024	20240430	0	shares			15525689.0000	
+0001628280-24-028040	CostOfGoodsAndServicesSold	us-gaap/2024	20230430	1	USD			70618000.0000	
+0001628280-24-028040	CostOfGoodsAndServicesSold	us-gaap/2024	20240430	1	USD	ProductOrService=ShippingAndHandling;		28400000.0000	
+0001628280-24-028040	CostOfGoodsAndServicesSold	us-gaap/2024	20240430	1	USD			60598000.0000	
+0001628280-24-028040	EarningsPerShareDiluted	us-gaap/2024	20230430	1	USD			-0.2700	
+0001628280-24-028040	EarningsPerShareDiluted	us-gaap/2024	20240430	1	USD			-0.8300	
+0001628280-24-028040	GainLossOnSaleOfPropertyPlantEquipment	us-gaap/2024	20240430	1	USD			-43000.0000	
+0001628280-24-028040	GrossProfit	us-gaap/2024	20230430	1	USD			70575000.0000	
+0001628280-24-028040	GrossProfit	us-gaap/2024	20240430	1	USD			72045000.0000	
+0001628280-24-028040	IncreaseDecreaseInOperatingLeaseLiability	us-gaap/2024	20230430	1	USD			-2511000.0000	
+0001628280-24-028040	IncreaseDecreaseInOperatingLeaseLiability	us-gaap/2024	20240430	1	USD			-3874000.0000	
+0001628280-24-028040	Liabilities	us-gaap/2024	20240131	0	USD			264684000.0000	
+0001628280-24-028040	Liabilities	us-gaap/2024	20240430	0	USD			271857000.0000	
+0001628280-24-028040	LiabilitiesAndStockholdersEquity	us-gaap/2024	20240131	0	USD			482180000.0000	
+0001628280-24-028040	LiabilitiesAndStockholdersEquity	us-gaap/2024	20240430	0	USD			477189000.0000	
+0001628280-24-028040	LiabilitiesCurrent	us-gaap/2024	20240131	0	USD			106356000.0000	
+0001628280-24-028040	LiabilitiesCurrent	us-gaap/2024	20240430	0	USD			105526000.0000	
+0001628280-24-028040	NetCashProvidedByUsedInInvestingActivities	us-gaap/2024	20230430	1	USD			-4177000.0000	
+0001628280-24-028040	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20230430	1	USD			6291000.0000	
+0001628280-24-028040	NetCashProvidedByUsedInOperatingActivities	us-gaap/2024	20240430	1	USD			-7014000.0000	
+0001628280-24-028040	NetIncomeLoss	us-gaap/2024	20230430	1	USD			-4115000.0000	
+0001628280-24-028040	NetIncomeLoss	us-gaap/2024	20240430	1	USD			-12960000.0000	
+0001628280-24-028040	OperatingIncomeLoss	us-gaap/2024	20230430	1	USD			-5706000.0000	
+0001628280-24-028040	OperatingIncomeLoss	us-gaap/2024	20240430	1	USD			-17856000.0000	
+0001628280-24-028040	OperatingLeaseLiabilityNoncurrent	us-gaap/2024	20240430	0	USD			165879000.0000	
+0001628280-24-028040	OperatingLeaseRightOfUseAsset	us-gaap/2024	20240131	0	USD			155856000.0000	
+0001628280-24-028040	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20230430	1	USD			4177000.0000	
+0001628280-24-028040	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2024	20240430	1	USD			7296000.0000	
+0001628280-24-028040	PreferredStockParOrStatedValuePerShare	us-gaap/2024	20240131	0	USD			0.0000	
+0001628280-24-028040	PreferredStockValue	us-gaap/2024	20240131	0	USD			0.0000	
+0001628280-24-028040	Revenues	us-gaap/2024	20230430	1	USD			141193000.0000	
+0001628280-24-028040	Revenues	us-gaap/2024	20240430	1	USD	BusinessSegments=AllOtherSegments;		1961000.0000	
+0001628280-24-028040	Revenues	us-gaap/2024	20240430	1	USD			132643000.0000	
+0001628280-24-028040	StockholdersEquity	us-gaap/2024	20230131	0	USD			193094000.0000	
+0001628280-24-028040	StockholdersEquity	us-gaap/2024	20230430	0	USD	EquityComponents=AdditionalPaidInCapital;		182831000.0000	
+0001628280-24-028040	StockholdersEquity	us-gaap/2024	20230430	0	USD	EquityComponents=CommonStock;		0.0000	
+0001628280-24-028040	StockholdersEquity	us-gaap/2024	20230430	0	USD			189256000.0000	
+0001628280-24-028040	StockholdersEquity	us-gaap/2024	20240131	0	USD			217496000.0000	
+0001628280-24-028040	StockholdersEquity	us-gaap/2024	20240430	0	USD	EquityComponents=RetainedEarnings;		21441000.0000	
+0001628280-24-028040	StockholdersEquity	us-gaap/2024	20240430	0	USD			205332000.0000	
+0001632127-24-000056	AccountsPayableAndAccruedLiabilitiesCurrent	us-gaap/2023	20240331	0	USD			140589000.0000	
+0001632127-24-000056	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20230331	1	USD			5585000.0000	
+0001632127-24-000056	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20240331	1	USD			7465000.0000	
+0001632127-24-000056	Assets	us-gaap/2023	20231231	0	USD			6846933000.0000	
+0001632127-24-000056	Assets	us-gaap/2023	20240331	0	USD			6840183000.0000	
+0001632127-24-000056	AssetsCurrent	us-gaap/2023	20231231	0	USD			342378000.0000	
+0001632127-24-000056	AssetsCurrent	us-gaap/2023	20240331	0	USD			347305000.0000	
+0001632127-24-000056	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20231231	0	USD			190289000.0000	
+0001632127-24-000056	CashAndCashEquivalentsAtCarryingValue	us-gaap/2023	20240331	0	USD			210733000.0000	
+0001632127-24-000056	CommitmentsAndContingencies	us-gaap/2023	20231231	0	USD				
+0001632127-24-000056	DepreciationAndAmortization	us-gaap/2023	20230331	1	USD			85428000.0000	
+0001632127-24-000056	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			9.6200	
+0001632127-24-000056	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			8.1100	
+0001632127-24-000056	GainLossOnDispositionOfAssets1	us-gaap/2023	20240331	1	USD			-1907000.0000	
+0001632127-24-000056	Liabilities	us-gaap/2023	20231231	0	USD			4973788000.0000	
+0001632127-24-000056	Liabilities	us-gaap/2023	20240331	0	USD			4913442000.0000	
+0001632127-24-000056	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			6846933000.0000	
+0001632127-24-000056	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			6840183000.0000	
+0001632127-24-000056	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			202837000.0000	
+0001632127-24-000056	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			186686000.0000	
+0001632127-24-000056	LongTermDebtAndCapitalLeaseObligationsCurrent	us-gaap/2023	20231231	0	USD			19023000.0000	
+0001632127-24-000056	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	1	USD			161787000.0000	
+0001632127-24-000056	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	1	USD			164750000.0000	
+0001632127-24-000056	NetIncomeLoss	us-gaap/2023	20230331	1	USD			57426000.0000	
+0001632127-24-000056	NetIncomeLoss	us-gaap/2023	20240331	1	USD			47342000.0000	
+0001632127-24-000056	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD			132104000.0000	
+0001632127-24-000056	OperatingIncomeLoss	us-gaap/2023	20240331	1	USD			119862000.0000	
+0001632127-24-000056	OtherComprehensiveIncomeLossDeferredGainLossOnCashFlowHedgesAndOtherNetOfTax	0001632127-24-000056	20230331	1	USD			-17942000.0000	
+0001632127-24-000056	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	1	USD			96106000.0000	
+0001632127-24-000056	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	1	USD			65887000.0000	
+0001632127-24-000056	ProceedsFromIssuanceOfLongTermDebt	us-gaap/2023	20240331	1	USD			0.0000	
+0001632127-24-000056	SharesPaidForTaxWithholdingForShareBasedCompensation	us-gaap/2023	20240331	1	shares			2328.0000	
+0001632127-24-000056	StockholdersEquity	us-gaap/2023	20221231	0	USD			1757973000.0000	
+0001632127-24-000056	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=CommonStock;		62000.0000	
+0001632127-24-000056	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=RetainedEarnings;		1665334000.0000	
+0001632127-24-000056	StockholdersEquity	us-gaap/2023	20230331	0	USD			1742613000.0000	
+0001632127-24-000056	StockholdersEquity	us-gaap/2023	20231231	0	USD	EquityComponents=CommonStock;		62000.0000	
+0001632127-24-000056	StockholdersEquity	us-gaap/2023	20231231	0	USD			1873145000.0000	
+0001632127-24-000056	StockholdersEquity	us-gaap/2023	20240331	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		55019000.0000	
+0001632127-24-000056	StockholdersEquity	us-gaap/2023	20240331	0	USD	EquityComponents=TreasuryStockCommon;		-599433000.0000	
+0001632127-24-000056	StockholdersEquity	us-gaap/2023	20240331	0	USD			1926741000.0000	
+0001680873-24-000029	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20230331	1	USD			1096000.0000	
+0001680873-24-000029	AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue	us-gaap/2023	20240331	1	USD			738000.0000	
+0001680873-24-000029	Assets	us-gaap/2023	20231231	0	USD			596520000.0000	
+0001680873-24-000029	Assets	us-gaap/2023	20240331	0	USD			603065000.0000	
+0001680873-24-000029	AssetsCurrent	us-gaap/2023	20231231	0	USD			178827000.0000	
+0001680873-24-000029	AssetsCurrent	us-gaap/2023	20240331	0	USD			185486000.0000	
+0001680873-24-000029	CommitmentsAndContingencies	us-gaap/2023	20231231	0	USD				
+0001680873-24-000029	CommonStockParOrStatedValuePerShare	us-gaap/2023	20231231	0	USD			0.0001	
+0001680873-24-000029	CostOfRevenue	us-gaap/2023	20230331	1	USD			243683000.0000	
+0001680873-24-000029	CostOfRevenue	us-gaap/2023	20240331	1	USD			245243000.0000	
+0001680873-24-000029	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			-0.1100	
+0001680873-24-000029	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			-0.0100	
+0001680873-24-000029	GrossProfit	us-gaap/2023	20230331	1	USD			50172000.0000	
+0001680873-24-000029	GrossProfit	us-gaap/2023	20240331	1	USD			50411000.0000	
+0001680873-24-000029	IncreaseDecreaseInOperatingLeaseLiability	us-gaap/2023	20240331	1	USD			-897000.0000	
+0001680873-24-000029	LeaseGuaranteeExpense	0001680873-24-000029	20230331	1	USD			-120000.0000	
+0001680873-24-000029	Liabilities	us-gaap/2023	20231231	0	USD			308537000.0000	
+0001680873-24-000029	Liabilities	us-gaap/2023	20240331	0	USD			314903000.0000	
+0001680873-24-000029	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			596520000.0000	
+0001680873-24-000029	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			603065000.0000	
+0001680873-24-000029	LiabilitiesCurrent	us-gaap/2023	20231231	0	USD			143264000.0000	
+0001680873-24-000029	LiabilitiesCurrent	us-gaap/2023	20240331	0	USD			150635000.0000	
+0001680873-24-000029	LinesOfCreditCurrent	us-gaap/2023	20231231	0	USD			58564000.0000	
+0001680873-24-000029	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	1	USD			12570000.0000	
+0001680873-24-000029	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	1	USD			7055000.0000	
+0001680873-24-000029	NetIncomeLoss	us-gaap/2023	20230331	1	USD			-5933000.0000	
+0001680873-24-000029	NetIncomeLoss	us-gaap/2023	20240331	1	USD			-694000.0000	
+0001680873-24-000029	OperatingIncomeLoss	us-gaap/2023	20230331	1	USD			-2757000.0000	
+0001680873-24-000029	OperatingIncomeLoss	us-gaap/2023	20240331	1	USD			-85000.0000	
+0001680873-24-000029	OperatingLeaseRightOfUseAsset	us-gaap/2023	20231231	0	USD			12714000.0000	
+0001680873-24-000029	OtherAssetsNoncurrent	us-gaap/2023	20231231	0	USD			6531000.0000	
+0001680873-24-000029	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	1	USD			629000.0000	
+0001680873-24-000029	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	1	USD			2585000.0000	
+0001680873-24-000029	ProceedsFromLinesOfCredit	us-gaap/2023	20230331	1	USD			298195000.0000	
+0001680873-24-000029	ProfitLoss	us-gaap/2023	20230331	1	USD			-5797000.0000	
+0001680873-24-000029	ProfitLoss	us-gaap/2023	20240331	1	USD	EquityComponents=Parent;		-694000.0000	
+0001680873-24-000029	ProfitLoss	us-gaap/2023	20240331	1	USD			-559000.0000	
+0001680873-24-000029	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20230331	1	USD			293855000.0000	
+0001680873-24-000029	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20240331	1	USD	ProductOrService=CommodityProduct;		14843000.0000	
+0001680873-24-000029	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20240331	1	USD			295654000.0000	
+0001680873-24-000029	StockholdersEquity	us-gaap/2023	20231231	0	USD			286661000.0000	
+0001680873-24-000029	StockholdersEquity	us-gaap/2023	20240331	0	USD			286705000.0000	
+0001680873-24-000029	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20221231	0	USD			296249000.0000	
+0001680873-24-000029	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20230331	0	USD			291514000.0000	
+0001680873-24-000029	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD	EquityComponents=Parent;		286661000.0000	
+0001680873-24-000029	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD	EquityComponents=RetainedEarnings;		-308688000.0000	
+0001680873-24-000029	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20231231	0	USD			287983000.0000	
+0001680873-24-000029	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD	EquityComponents=RetainedEarnings;		-309382000.0000	
+0001680873-24-000029	StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest	us-gaap/2023	20240331	0	USD			288162000.0000	
+0001730984-24-000044	Assets	us-gaap/2023	20231231	0	USD			2551960000.0000	
+0001730984-24-000044	Assets	us-gaap/2023	20240331	0	USD			2560709000.0000	
+0001730984-24-000044	CommitmentsAndContingencies	us-gaap/2023	20231231	0	USD				
+0001730984-24-000044	EarningsPerShareDiluted	us-gaap/2023	20230331	1	USD			0.5700	
+0001730984-24-000044	EarningsPerShareDiluted	us-gaap/2023	20240331	1	USD			0.5100	
+0001730984-24-000044	EquitySecuritiesFvNiCurrentAndNoncurrent	us-gaap/2023	20231231	0	USD			12585000.0000	
+0001730984-24-000044	GainLossOnRepaymentOfSubordinatedDebt	0001730984-24-000044	20240331	1	USD			34000.0000	
+0001730984-24-000044	InterestAndDividendIncomeOperating	us-gaap/2023	20240331	1	USD			31744000.0000	
+0001730984-24-000044	InterestReceivableAndOtherAssets	us-gaap/2023	20240331	0	USD			46530000.0000	
+0001730984-24-000044	Liabilities	us-gaap/2023	20231231	0	USD			2239091000.0000	
+0001730984-24-000044	Liabilities	us-gaap/2023	20240331	0	USD			2246474000.0000	
+0001730984-24-000044	LiabilitiesAndStockholdersEquity	us-gaap/2023	20231231	0	USD			2551960000.0000	
+0001730984-24-000044	LiabilitiesAndStockholdersEquity	us-gaap/2023	20240331	0	USD			2560709000.0000	
+0001730984-24-000044	MarkToMarketAccretionOnAcquiredLoans	0001730984-24-000044	20240331	1	USD			-38000.0000	
+0001730984-24-000044	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20230331	1	USD			8188000.0000	
+0001730984-24-000044	NetCashProvidedByUsedInOperatingActivities	us-gaap/2023	20240331	1	USD			5083000.0000	
+0001730984-24-000044	NetIncomeLoss	us-gaap/2023	20230331	1	USD			7191000.0000	
+0001730984-24-000044	NetIncomeLoss	us-gaap/2023	20240331	1	USD			5877000.0000	
+0001730984-24-000044	OtherComprehensiveIncomeLossTax	us-gaap/2023	20240331	1	USD			212000.0000	
+0001730984-24-000044	OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodNetOfTax	us-gaap/2023	20240331	1	USD			696000.0000	
+0001730984-24-000044	PaymentsForProceedsFromFederalReserveBankStock	us-gaap/2023	20240331	1	USD			4000.0000	
+0001730984-24-000044	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20230331	1	USD			148000.0000	
+0001730984-24-000044	PaymentsToAcquirePropertyPlantAndEquipment	us-gaap/2023	20240331	1	USD			1143000.0000	
+0001730984-24-000044	ProfitLoss	us-gaap/2023	20230331	1	USD			7191000.0000	
+0001730984-24-000044	ProfitLoss	us-gaap/2023	20240331	1	USD			5877000.0000	
+0001730984-24-000044	RealEstateAcquiredThroughForeclosure	us-gaap/2023	20231231	0	USD			0.0000	
+0001730984-24-000044	RevenueFromContractWithCustomerExcludingAssessedTax	us-gaap/2023	20230331	1	USD	ProductOrService=BankServicingAndOther;		885000.0000	
+0001730984-24-000044	StockholdersEquity	us-gaap/2023	20221231	0	USD			317149000.0000	
+0001730984-24-000044	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=CommonStock;		196485000.0000	
+0001730984-24-000044	StockholdersEquity	us-gaap/2023	20230331	0	USD	EquityComponents=RetainedEarnings;		129558000.0000	
+0001730984-24-000044	StockholdersEquity	us-gaap/2023	20230331	0	USD			313472000.0000	
+0001730984-24-000044	StockholdersEquity	us-gaap/2023	20231231	0	USD	EquityComponents=CommonStock;		180913000.0000	
+0001730984-24-000044	StockholdersEquity	us-gaap/2023	20231231	0	USD			312869000.0000	
+0001730984-24-000044	StockholdersEquity	us-gaap/2023	20240331	0	USD	EquityComponents=AccumulatedOtherComprehensiveIncome;		-14108000.0000	
+0001730984-24-000044	StockholdersEquity	us-gaap/2023	20240331	0	USD			314235000.0000	

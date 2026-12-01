@@ -1,5 +1,7 @@
 # filing-signals
 
+[![pipeline](https://github.com/jordicassar/filing-signals/actions/workflows/pipeline.yml/badge.svg)](https://github.com/jordicassar/filing-signals/actions/workflows/pipeline.yml)
+
 A PostgreSQL pipeline that cleans raw SEC XBRL filings, standardizes 15 core financial metrics across thousands of public companies, links them to daily stock prices, and tests whether reported results and filing quality (failed checks, amendments, custom tags) predict post-filing stock returns. Covers 2023–2024.
 
 ## Contents
@@ -123,6 +125,9 @@ filing-signals/
 ├── scripts/    download.py: downloads and unzips the source data
 │               publish_supabase.sh: copies the published tables to Supabase
 ├── sql/        numbered pipeline scripts
+│   └── fixture/    build_fixture.sql: builds the test fixture from the full data
+├── fixtures/   a small copy of the source files for continuous integration
+├── .github/    workflow that runs the pipeline on the fixture
 ├── data/       raw source files (local only, git-ignored)
 └── exports/    CSV exports of the published outputs (generated, git-ignored)
 ```
@@ -202,6 +207,16 @@ bash scripts/publish_supabase.sh
 ```
 
 The password is asked for at a hidden prompt (or read from `~/.pgpass`), so it never appears in a command or a file. The script replaces the earlier copy in one transaction, revokes access for Supabase's API roles, and checks that every table has the same row count as the local copy. The `published` schema isn't `public`, so Supabase's Data API doesn't expose it.
+
+### 5. Continuous integration
+
+Every push to `main` and every pull request runs the whole pipeline, `00_setup.sql` to `08_analyze.sql`, on PostgreSQL 17 in GitHub Actions. It uses `fixtures/raw/`, a 6 MB copy of the source files in the same layout as `data/raw/`, and fails if any script errors, any stage's row counts don't reconcile, or the event study stops reproducing the 60-day returns. The run takes a few seconds.
+
+The fixture holds the real SEC filings and tickers of 25 companies, chosen by fixed rules to cover every path through the pipeline: priced tickers in each industry, filers with no ticker or no prices, a SPAC, an amended filing, a validation failure and a filer with no industry code. Each filing keeps its consolidated facts for the mapped tags, plus small fixed samples of other facts and segment rows. Prices are synthetic random walks on the real trading calendar, with one planted gap and one planted jump, so the fixture republishes no market data. To rebuild it from the full database:
+
+```bash
+psql -d filing_signals -f sql/fixture/build_fixture.sql
+```
 
 ## Documentation
 
