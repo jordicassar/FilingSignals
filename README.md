@@ -197,7 +197,7 @@ Each script can be re-run on its own, but its drops cascade to the later scripts
 
 `07_publish.sql` writes the published outputs to `exports/` as CSV (`company_financials.csv`, `filing_returns.csv`, `data_quality_report.csv` and `data_dictionary.csv`). The folder is not committed; running the script regenerates it.
 
-### 4. Publish to Supabase (optional)
+### 4. Publish to Supabase
 
 `07_publish.sql` also copies the published outputs into tables in a `published` schema, about 35 MB. To host them on Supabase, create a project, copy its **Session pooler** connection string without the password, and run:
 
