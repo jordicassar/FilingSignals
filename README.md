@@ -1,4 +1,4 @@
-# filing-signals
+# FilingSignals
 
 [![pipeline](https://github.com/jordicassar/filing-signals/actions/workflows/pipeline.yml/badge.svg)](https://github.com/jordicassar/filing-signals/actions/workflows/pipeline.yml)
 
