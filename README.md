@@ -121,7 +121,7 @@ The `analyst` role can read `reporting` and `analysis` but not `staging` or `cle
 
 ```
 filing-signals/
-├── docs/       proposal, build plan, discovery findings, benchmarks, analysis
+├── docs/       discovery findings, benchmarks, analysis
 ├── scripts/    download.py: downloads and unzips the source data
 │               publish_supabase.sh: copies the published tables to Supabase
 ├── sql/        numbered pipeline scripts
@@ -222,8 +222,6 @@ psql -d filing_signals -f sql/fixture/build_fixture.sql
 
 | Document | Contents |
 |---|---|
-| [Proposal](docs/proposal.md) | Objective, datasets, methodology, risks and deliverables |
-| [Build plan](docs/plan.md) | Phase-by-phase checklist and corrections to the proposal |
 | [Discovery](docs/discovery.md) | What profiling the raw data revealed, and the decisions it led to |
 | [Benchmarks](docs/benchmarks.md) | Load and query timings, and what made them faster |
 | [Analysis](docs/analysis.md) | Answers to the four research questions, with the queries behind them and their limitations |

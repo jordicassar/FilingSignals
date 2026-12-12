@@ -8,7 +8,7 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 2. [0. Source file formats](#0-source-file-formats)
 3. [1. Row counts and missing values](#1-row-counts-and-missing-values)
 4. [2. Distinct values](#2-distinct-values)
-5. [3. Corrections to the proposal](#3-corrections-to-the-proposal)
+5. [3. Assumptions checked against the data](#3-assumptions-checked-against-the-data)
 6. [4. Tags](#4-tags)
 7. [5. Tag definitions and coverage](#5-tag-definitions-and-coverage)
 8. [6. Prices](#6-prices)
@@ -19,7 +19,7 @@ Findings from profiling the raw data before any cleaning. Every number comes fro
 
 ## Summary
 
-- Every identifier is complete in all four SEC tables. Rejects in Phase 3 will come from bad formats and values, not missing keys.
+- Every identifier is complete in all four SEC tables. Rejects in `03_structure.sql` will come from bad formats and values, not missing keys.
 - 49,084 of 55,635 filings (88.2%) are in scope (10-K, 10-Q and their amendments).
 - More than half of all facts (53.8%) are segment breakdowns, which the consolidated filter removes.
 - 1,243,800 facts (4.4%) have no value. They are treated as missing, never zero.
@@ -134,7 +134,7 @@ I counted missing values in every column of the four SEC staging tables:
 - **`crdr`:** expected, since debit and credit only apply to balances. Section 5 confirms it for the candidate tags: only diluted EPS (a per-share amount) and operating cash flow (which can go either way) have no `crdr`.
 - **`doc`:** almost entirely custom tags: 93,019 of the 93,021 missing definitions (see section 4).
 
-**Decision:** no action for Phase 3. The `doc` gap is followed up in section 4 and the `crdr` gap in section 5.
+**Decision:** no action in `03_structure.sql`. The `doc` gap is followed up in section 4 and the `crdr` gap in section 5.
 
 ---
 
@@ -201,9 +201,9 @@ There is no `Q4`: companies file 10-Qs for the first three quarters only, and th
 
 ---
 
-## 3. Corrections to the proposal
+## 3. Assumptions checked against the data
 
-**Question:** do the assumptions corrected after review hold in the data: CIK format, date formats and the amendment flag?
+**Question:** do the expected formats hold in the data: CIK format, date formats and the amendment flag?
 
 ### CIK format
 
@@ -223,7 +223,7 @@ CIKs are stored as plain numbers without zero-padding on both sides, although th
 | `sub.period` | 0 (plus the 6 missing values from section 1) |
 | `num.ddate` | 0 |
 
-Matching 8 digits doesn't prove a date is valid (for example `20230231`); the conversion to `DATE` in Phase 3 is the final check.
+Matching 8 digits doesn't prove a date is valid (for example `20230231`); the conversion to `DATE` in `03_structure.sql` is the final check.
 
 ### Amendment flag (`sub.prevrpt`)
 
@@ -251,7 +251,7 @@ The share later amended falls steadily with filing date, because later filings h
 
 **Decisions:**
 - Store CIK as `BIGINT` with a range check, not as 10-digit text. A 10-digit format check would reject every row. The CIK-to-ticker bridge joins on the numeric value.
-- Convert `filed`, `period` and `ddate` with `to_date(x, 'YYYYMMDD')` in Phase 3; any value that fails goes to `rejects`.
+- In `03_structure.sql`, check `filed`, `period` and `ddate` with `pg_input_is_valid(x, 'date')`, then cast them with `x::date`; any value that fails the check goes to `rejects`. The check and the cast use the same date parser, so every value that passes converts; `to_date` is more lenient and would accept some invalid dates.
 - The RQ3 amendment flag is `prevrpt = 1`, not the `/A` form types. Because the flag depends on how much time a filing had to be amended, RQ3 compares amended and non-amended filings within the same filing quarter, or limits the comparison to quarters with enough follow-up time.
 
 ---
@@ -300,7 +300,7 @@ Almost every distinct tag is custom, but custom tags carry less than a tenth of 
 This closes the follow-up from section 1: the missing definitions are almost entirely custom tags.
 
 **Decisions:**
-- Always deduplicate `staging.tag` on `(tag, version)` before joining or counting; in Phase 3, `clean.tag` holds one row per pair.
+- Always deduplicate `staging.tag` on `(tag, version)` before joining or counting; in `03_structure.sql`, `clean.tag` holds one row per pair.
 - Investment-schedule facts need no special handling: the consolidated filter removes 99.7% of them, and none of their tags map to a dictionary metric.
 - RQ4 measures custom-tag use by share of facts, not share of distinct tags, which would overstate it.
 - For the 13.8% of custom tags with no definition, RQ4 relies on the tag name and label (`tlabel`) to describe what they're used for.
@@ -311,7 +311,7 @@ This closes the follow-up from section 1: the missing definitions are almost ent
 
 **Question:** does each candidate tag in the metric dictionary mean what its metric needs, and how many in-scope filers actually report it?
 
-The candidate tags are the 20 US-GAAP tags listed in the proposal's metric dictionary, with up to three per metric. Coverage is measured against the 6,867 companies with at least one in-scope filing, counting consolidated facts only (`segments IS NULL AND coreg IS NULL`).
+The candidate tags are the 20 US-GAAP tags first considered for the metric dictionary, with up to three per metric. Coverage is measured against the 6,867 companies with at least one in-scope filing, counting consolidated facts only (`segments IS NULL AND coreg IS NULL`).
 
 ### Definitions
 
@@ -387,7 +387,7 @@ Many companies report both tags of a pair, so the coverage of a metric with seve
 **Decisions:**
 - Remove `SalesRevenueNet` from the tag map. Revenue uses `RevenueFromContractWithCustomerExcludingAssessedTax`, then `Revenues`.
 - Net income and equity use the parent-only tags first (`NetIncomeLoss`, `StockholdersEquity`). The consolidated tags are fallbacks only, and facts taken from them are flagged.
-- The sign rule follows the definitions, not `crdr` alone: total assets and liabilities and equity must be positive, as in the proposal; current assets, liabilities, cash, revenue, costs and capital expenditures must be zero or positive; net income, operating income, gross profit, equity, EPS and operating cash flow may take either sign.
+- The sign rule follows the definitions, not `crdr` alone: total assets and liabilities and equity must be positive; current assets, liabilities, cash, revenue, costs and capital expenditures must be zero or positive; net income, operating income, gross profit, equity, EPS and operating cash flow may take either sign.
 - Metrics with no candidate tag for a filer stay missing and are counted per industry. They are not derived from other metrics (for example gross profit as revenue minus cost, or liabilities as liabilities and equity minus equity), which keeps every value as reported.
 
 ---
@@ -437,7 +437,7 @@ Found while building `clean.prices`. Stooq's history is adjusted for dividends a
 - `volume` is `NUMERIC`, not an integer type, because adjusted volumes have decimals.
 - Returns are computed from the adjusted closes, so they are total returns including dividends, for SPY and companies alike.
 - `SPY.US` is the benchmark for every return window; no fallback is needed.
-- Gaps in individual tickers' histories are counted in Phase 4, where a window that runs past a ticker's last trading day produces a NULL return.
+- Gaps in individual tickers' histories are counted in `04_clean.sql`, and in `05_improve.sql` a window that runs past a ticker's last trading day produces a NULL return.
 
 ---
 
@@ -484,7 +484,7 @@ Matching joins the SEC ticker to the Stooq symbol with `.US` removed. By exchang
 Every SIC code present is a four-digit number. A SPAC that merges with an operating company takes on that company's code, which explains about half of the changes.
 
 **Decisions:**
-- The bridge joins on the numeric CIK and on the Stooq symbol with `.US` removed. Filers without a ticker or without prices are counted at each step and kept for the survivorship comparison in Phase 6.
+- The bridge joins on the numeric CIK and on the Stooq symbol with `.US` removed. Filers without a ticker or without prices are counted at each step and kept for the survivorship comparison in `06_validate.sql`.
 - The return analysis covers exchange-listed companies only. This limitation is stated with the results in `analysis.md`.
 - Industry comes from each filing's own `sub.sic`, not one code per company, so a SPAC's filings before its merger are classified as SPAC and its later filings by the new industry.
 - SPAC filings are flagged and excluded from the division margins (RQ1), or reported separately; filings with no SIC are grouped as "Unclassified".
@@ -528,7 +528,7 @@ Balance-sheet metrics are missing more often here than their filer coverage in s
 | Manufacturing | 31,981 | 56.0% | 36.4% | 40.8% |
 | Services | 15,565 | 63.0% | 38.8% | 32.0% |
 
-- **Finance:** banks and insurers don't present gross profit or a current/non-current split, as expected in the proposal.
+- **Finance:** banks and insurers don't present gross profit or a current/non-current split, as expected.
 - **No SIC code:** all 172 such filers are business development companies, private credit funds and similar investment vehicles (166 have a word such as *BDC*, *lending*, *credit*, *capital* or *fund* in their name, and the other six are similar lenders). They report investment income, which none of the revenue tags covers, so revenue, gross profit and current assets are absent by design.
 
 ### Quarterly cash flows
@@ -565,7 +565,7 @@ Expected days are SPY's trading days between each ticker's first and last price,
 
 **Decisions:**
 - Gross profit, current assets and revenue missing for finance and no-SIC filers are reported as structurally missing, not as data-quality failures.
-- Missing-value shares are read against the quarters a filing reports as its own period; the prior-year comparative quarters are kept, because they supply the year-over-year comparisons in Phase 5.
+- Missing-value shares are read against the quarters a filing reports as its own period; the prior-year comparative quarters are kept, because they supply the year-over-year comparisons in `05_improve.sql`.
 - Quarterly operating cash flow and capex aren't derived for Q2 and Q3 from differences of year-to-date values: they stay missing, which keeps every value as reported.
 - A return window that runs past a ticker's last price is NULL and counted, never computed over a shorter window.
 - Return windows that contain a flagged price move are excluded from the return analysis. Outliers stay in the clean tables.
@@ -609,7 +609,7 @@ Discovery counted 3,858 filers with priced tickers over the full price history; 
 | 20 days | +1.0% | −1.5% |
 | 60 days | +1.7% | −3.8% |
 
-The average excess return is negative, as is common for a sample dominated by small companies; Phase 8 compares it across groups rather than reading it in isolation.
+The average excess return is negative, as is common for a sample dominated by small companies; `08_analyze.sql` compares it across groups rather than reading it in isolation.
 
 ### Flags and metrics per filing
 
@@ -625,13 +625,13 @@ The average excess return is negative, as is common for a sample dominated by sm
 **Decisions:**
 - Returns are computed only over exact 20- and 60-day market windows; filings that can't fill one keep a NULL return with its reason, so the analysis can count them and test whether they differ.
 - The return analysis joins each filing to the original version of its own quarter's metrics, since restated values weren't known on the filing date.
-- Filers without a ticker (2,277) stay in `clean.v_filings`, so Phase 6 can compare their financials with matched filers to size the survivorship bias.
+- Filers without a ticker (2,277) stay in `clean.v_filings`, so `06_validate.sql` can compare their financials with matched filers to size the survivorship bias.
 
 ---
 
 ## 10. Validation
 
-**Question:** how many values break the proposal's validation rules, what causes the failures, and how different are the filers the return analysis can't cover?
+**Question:** how many values break the validation rules, what causes the failures, and how different are the filers the return analysis can't cover?
 
 Measured by `sql/06_validate.sql`. Its 13 rules are listed in `clean.validation_rules`.
 

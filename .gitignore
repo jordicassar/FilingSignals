@@ -229,3 +229,7 @@ exports/
 # OS clutter
 .DS_Store
 Thumbs.db
+
+# Database dumps and documents
+*.dump
+*.docx
