@@ -121,7 +121,7 @@ SELECT count(DISTINCT uom) AS distinct_units
 FROM staging.num;
 
 
--- Confirm the corrections to the proposal
+-- Check assumptions against the data: CIK format, date formats and the amendment flag
 
 -- CIK format in the filings
 SELECT

@@ -164,7 +164,7 @@ Counts in-scope filers per candidate tag, from discovery's tag coverage check.
 | Rows kept by the filter | 1,705,695 of 28,176,038 |
 | Sort spill | About 70 MB across three processes |
 
-**Finding:** unlike the custom-tag join, this query doesn't use the `num(tag, version)` index. The filter also needs `segments`, `coreg` and `adsh`, which the index doesn't hold, so every match would cost a visit to the table, and the 1.7M matches are spread across most of its pages. Reading the whole table once, in parallel, is cheaper, and the scan accounts for about 3.2 s of the total. An index that includes those columns could serve this query; Phase 3 instead indexes consolidated facts in `clean.num` directly, so later queries on them don't scan the segment rows.
+**Finding:** unlike the custom-tag join, this query doesn't use the `num(tag, version)` index. The filter also needs `segments`, `coreg` and `adsh`, which the index doesn't hold, so every match would cost a visit to the table, and the 1.7M matches are spread across most of its pages. Reading the whole table once, in parallel, is cheaper, and the scan accounts for about 3.2 s of the total. An index that includes those columns could serve this query; `03_structure.sql` instead indexes consolidated facts in `clean.num` directly, so later queries on them don't scan the segment rows.
 
 ## Queries: prices and bridge
 
@@ -309,7 +309,7 @@ The full run of `sql/06_validate.sql` took 1.95 s.
 | Coverage and survivorship | 7 and 3 rows | 0.30 s |
 | Reconciliation: 71 checks over the latest run of every script | 71 | 0.18 s |
 
-**Finding:** every check reads the Phase 4 and 5 tables, which hold at most about 700,000 rows, so the whole script runs in under two seconds. As in Phase 3, each sign-rule audit row takes as long as its insert, because both re-read the temporary check view.
+**Finding:** every check reads the tables built by `04_clean.sql` and `05_improve.sql`, which hold at most about 700,000 rows, so the whole script runs in under two seconds. As in `03_structure.sql`, each sign-rule audit row takes as long as its insert, because both re-read the temporary check view.
 
 ## Tuning: returns and audit rows
 

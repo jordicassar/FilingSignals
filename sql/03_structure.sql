@@ -438,7 +438,7 @@ CREATE TABLE clean.metric_dictionary (
     unit            TEXT COLLATE "C"    NOT NULL
 );
 
--- The 15 metrics from the proposal's metric dictionary
+-- The 15 metrics: definition, period type, sign rule and expected unit
 INSERT INTO clean.metric_dictionary (metric, description, period_type, sign_rule, unit) VALUES
     ('revenue',                 'Sales from normal operations',                     'D', 'non_negative', 'USD'),
     ('cost_of_revenue',         'Direct cost of goods and services sold',           'D', 'non_negative', 'USD'),
@@ -465,7 +465,7 @@ CREATE TABLE clean.sic_division (
     CHECK (sic_from <= sic_to)
 );
 
--- The 10 SIC division ranges from the proposal
+-- The 10 SIC division ranges
 INSERT INTO clean.sic_division (sic_from, sic_to, division) VALUES
     (100,   999,    'Agriculture, forestry, fishing'),
     (1000,  1499,   'Mining'),

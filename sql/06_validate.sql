@@ -14,7 +14,7 @@ DROP TABLE IF EXISTS clean.coverage CASCADE;
 DROP TABLE IF EXISTS clean.validation_failures CASCADE;
 DROP TABLE IF EXISTS clean.validation_rules CASCADE;
 
--- clean.validation_rules: every check from the proposal, how it is enforced and where
+-- clean.validation_rules: every validation check, how it is enforced and where
 CREATE TABLE clean.validation_rules (
     rule_id         TEXT COLLATE "C"    PRIMARY KEY CHECK (rule_id ~ '^R\d{2}$'),
     check_name      TEXT                NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE clean.validation_rules (
     enforced_in     TEXT                NOT NULL
 );
 
--- One row per line of the proposal's validation table, with the script and object that enforce it
+-- One row per validation rule, with the script and object that enforce it
 INSERT INTO clean.validation_rules (rule_id, check_name, description, method, enforced_in) VALUES
     ('R01', 'Identifier format',
      'CIK is a number from 1 to 9999999999; adsh matches nnnnnnnnnn-nn-nnnnnn',
@@ -516,8 +516,8 @@ ANALYZE clean.survivorship;
 
 -- clean.reconciliation: R12, every stage's row counts from the latest run of each script.
 -- Three kinds of check: each stage's rows in = kept + rejected + filtered; what one stage keeps is what the
--- next takes in (handoff); and each logged count still matches the table (live). Zero unexplained rows
--- in every check is the Phase 6 "Done when".
+-- next takes in (handoff); and each logged count still matches the table (live). Every check should
+-- show zero unexplained rows.
 CREATE TABLE clean.reconciliation (
     check_type      TEXT COLLATE "C"    NOT NULL CHECK (check_type IN ('stage', 'handoff', 'live')),
     description     TEXT                NOT NULL,
