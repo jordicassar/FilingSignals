@@ -1,6 +1,6 @@
 # FilingSignals
 
-[![pipeline](https://github.com/jordicassar/filing-signals/actions/workflows/pipeline.yml/badge.svg)](https://github.com/jordicassar/filing-signals/actions/workflows/pipeline.yml)
+[![pipeline](https://github.com/jordicassar/FilingSignals/actions/workflows/pipeline.yml/badge.svg)](https://github.com/jordicassar/FilingSignals/actions/workflows/pipeline.yml)
 
 A PostgreSQL pipeline that cleans raw SEC XBRL filings, standardizes 15 core financial metrics across thousands of public companies, links them to daily stock prices, and tests whether reported results and filing quality (failed checks, amendments, custom tags) predict post-filing stock returns. Covers 2023–2024.
 
@@ -120,7 +120,7 @@ The `analyst` role can read `reporting` and `analysis` but not `staging` or `cle
 ## Repository layout
 
 ```
-filing-signals/
+FilingSignals/
 ├── docs/       discovery findings, benchmarks, analysis
 ├── scripts/    download.py: downloads and unzips the source data
 │               publish_supabase.sh: copies the published tables to Supabase
